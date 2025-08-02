@@ -1,0 +1,6 @@
+@BRS.WebFramework_HostAddress = http://localhost:5181
+
+GET {{BRS.WebFramework_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
