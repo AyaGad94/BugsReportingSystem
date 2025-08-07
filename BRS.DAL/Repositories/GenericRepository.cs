@@ -50,5 +50,7 @@ namespace BRS.DAL.Repositories
         {
             return await _dbSet.Where(predicate).ToListAsync();
         }
+ 
+    
     }
 }
