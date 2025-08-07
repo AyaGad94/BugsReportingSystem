@@ -1,6 +1,8 @@
 ﻿
 using BRS.DAL.Data;
+using BRS.DAL.Interfaces.Projects;
 using BRS.DAL.Models;
+using BRS.DAL.Repositories; 
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
@@ -8,30 +10,15 @@ using System.Linq;
 using System.Linq.Expressions;
 using System.Threading.Tasks;
 
-public class ProjectStatusRepository : IProjectStatusRepository
+namespace BRS.DAL.Repositories.Projects
 {
-    private readonly AppDbContext _context;
-
-    public ProjectStatusRepository(AppDbContext context)
+    public class ProjectStatusRepository : GenericRepository<ProjectStatus>, IProjectStatusRepository
     {
-        _context = context;
+        public ProjectStatusRepository(AppDbContext context) : base(context) { }
+
+        public async Task<IEnumerable<ProjectStatus>> FindAsync(Expression<Func<ProjectStatus, bool>> predicate)
+        {
+            return await _dbSet.Where(predicate).ToListAsync();
+        }
     }
-
-    public async Task<IEnumerable<ProjectStatus>> GetAllAsync()
-        => await _context.ProjectStatuses.ToListAsync();
-
-    public async Task<ProjectStatus?> GetByIdAsync(int id)
-        => await _context.ProjectStatuses.FindAsync(id);
-
-    public async Task AddAsync(ProjectStatus projectStatus)
-        => await _context.ProjectStatuses.AddAsync(projectStatus);
-
-    public void Update(ProjectStatus projectStatus)
-        => _context.ProjectStatuses.Update(projectStatus);
-    public async Task<IEnumerable<ProjectStatus>> FindAsync(Expression<Func<ProjectStatus, bool>> predicate)
-    {
-        return await _context.ProjectStatuses.Where(predicate).ToListAsync();
-    }
-    public void Delete(ProjectStatus projectStatus)
-        => _context.ProjectStatuses.Remove(projectStatus);
 }

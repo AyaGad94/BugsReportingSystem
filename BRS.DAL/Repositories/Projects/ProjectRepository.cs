@@ -1,4 +1,5 @@
-﻿using BRS.DAL.Data;
+﻿
+using BRS.DAL.Data;
 using BRS.DAL.Interfaces.Projects;
 using BRS.DAL.Models;
 using Microsoft.EntityFrameworkCore;
@@ -13,8 +14,7 @@ namespace BRS.DAL.Repositories.Projects
 
         public async Task<IEnumerable<Project>> GetProjectsWithStatusAsync()
         {
-            return await _context.Projects.Include(p => p.ProjectStatus).ToListAsync();
+            return await _dbSet.Include(p => p.ProjectStatus).ToListAsync();//Gets all projects Includes their related ProjectStatus (joined using foreign key Project.ProjectStatusId)
         }
-  
     }
 }
