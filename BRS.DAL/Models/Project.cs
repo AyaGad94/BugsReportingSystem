@@ -1,0 +1,14 @@
+﻿using System.ComponentModel.DataAnnotations.Schema;
+
+namespace BRS.DAL.Models
+{
+    public class Project : BaseEntity
+    {
+        public string Name { get; set; }
+        public string Description { get; set; }
+
+        public int ProjectStatusId { get; set; }
+        public ProjectStatus ProjectStatus { get; set; } = null!;
+
+    }
+}
