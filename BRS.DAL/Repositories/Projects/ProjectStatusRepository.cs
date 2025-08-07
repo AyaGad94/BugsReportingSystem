@@ -15,10 +15,6 @@ namespace BRS.DAL.Repositories.Projects
     public class ProjectStatusRepository : GenericRepository<ProjectStatus>, IProjectStatusRepository
     {
         public ProjectStatusRepository(AppDbContext context) : base(context) { }
-
-        public async Task<IEnumerable<ProjectStatus>> FindAsync(Expression<Func<ProjectStatus, bool>> predicate)
-        {
-            return await _dbSet.Where(predicate).ToListAsync();
-        }
+   
     }
 }

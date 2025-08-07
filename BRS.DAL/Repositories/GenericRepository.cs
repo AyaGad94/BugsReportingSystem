@@ -2,7 +2,10 @@
 using BRS.DAL.Interfaces;
 using BRS.DAL.Models;
 using Microsoft.EntityFrameworkCore;
+using System;
 using System.Collections.Generic;
+using System.Linq;
+using System.Linq.Expressions;
 using System.Threading.Tasks;
 
 namespace BRS.DAL.Repositories
@@ -17,10 +20,35 @@ namespace BRS.DAL.Repositories
             _context = context;
             _dbSet = context.Set<T>();
         }
-        public virtual async Task<IEnumerable<T>> GetAllAsync() => await _dbSet.ToListAsync();
-        public virtual async Task<T> GetByIdAsync(int id) => await _dbSet.FindAsync(id);
-        public virtual async Task AddAsync(T entity) => await _dbSet.AddAsync(entity);
-        public virtual void Update(T entity) => _dbSet.Update(entity);
-        public virtual void Delete(T entity) => _dbSet.Remove(entity);
+
+        public async Task<IEnumerable<T>> GetAllAsync()
+        {
+            return await _dbSet.ToListAsync();
+        }
+
+        public async Task<T> GetByIdAsync(int id)
+        {
+            return await _dbSet.FindAsync(id);
+        }
+
+        public async Task AddAsync(T entity)
+        {
+            await _dbSet.AddAsync(entity);
+        }
+
+        public void Update(T entity)
+        {
+            _dbSet.Update(entity);
+        }
+
+        public void Delete(T entity)
+        {
+            _dbSet.Remove(entity);
+        }
+
+        public async Task<IEnumerable<T>> FindAsync(Expression<Func<T, bool>> predicate) 
+        {
+            return await _dbSet.Where(predicate).ToListAsync();
+        }
     }
 }
