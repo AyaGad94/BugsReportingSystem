@@ -1,13 +1,13 @@
-﻿using System;
+
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
+using System;
 
 namespace BRS.DAL.Models
 {
-
     public abstract class BaseEntity
     {
         public int Id { get; set; }
@@ -17,5 +17,8 @@ namespace BRS.DAL.Models
 
         public string? UpdatedBy { get; set; }
         public DateTime? UpdatedDate { get; set; }
+
+        public bool IsDeleted { get; set; } = false;
     }
 }
+

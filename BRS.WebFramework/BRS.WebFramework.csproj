@@ -1,26 +1,35 @@
-﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+using BRS.DAL.Data;
+using BRS.DAL.Interfaces;
+using BRS.DAL.Interfaces.Projects;
+using BRS.DAL.Repositories;
+using BRS.DAL.Repositories.Projects;
+using System;
+using System.Threading.Tasks;
 
-  <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
-    <Nullable>enable</Nullable>
-    <ImplicitUsings>enable</ImplicitUsings>
-  </PropertyGroup>
+namespace BRS.DAL.UnitOfWork
+{
+    public class UnitOfWork : IUnitOfWork, IDisposable
+    {
+        private readonly AppDbContext _context;
 
-  <ItemGroup>
-    <ProjectReference Include="..\BRS.BLL\BRS.BLL.csproj" />
-    <ProjectReference Include="..\BRS.DAL\BRS.DAL.csproj" />
-  </ItemGroup>
+        public IUserRepository Users { get; }
+        public IRoleRepository Roles { get; }
+        public IProjectRepository Projects { get; }
+        public IProjectStatusRepository ProjectStatuses { get; }
 
-  <ItemGroup>
-  <PackageReference Include="Microsoft.EntityFrameworkCore" Version="9.0.8" />
-  <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="9.0.8" />
-  <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="9.0.8" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="9.0.8" PrivateAssets="all" />
-<PackageReference Include="AutoMapper.Extensions.Microsoft.DependencyInjection" Version="12.0.1" />
-    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.5.0" />
-  </ItemGroup>
+        public UnitOfWork(AppDbContext context)
+        {
+            _context = context;
+            Users = new UserRepository(_context);
+            Roles = new RoleRepository(_context);
+            Projects = new ProjectRepository(_context);
+            ProjectStatuses = new ProjectStatusRepository(_context);
+        }
 
-	
-	
-	
-</Project>
+        public async Task<int> SaveChangesAsync() =>
+            await _context.SaveChangesAsync();
+
+        public void Dispose() =>
+            _context.Dispose();
+    }
+}
