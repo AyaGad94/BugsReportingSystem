@@ -1,5 +1,4 @@
-﻿
-using BRS.DAL.Data;
+﻿using BRS.DAL.Data;
 using BRS.DAL.Interfaces.Projects;
 using BRS.DAL.Models;
 using Microsoft.EntityFrameworkCore;

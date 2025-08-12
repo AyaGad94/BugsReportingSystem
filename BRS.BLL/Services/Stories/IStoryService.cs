@@ -1,0 +1,15 @@
+﻿using BRS.BLL.DTOs.Stories;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+
+namespace BRS.BLL.Services.Stories
+{
+    public interface IStoryService
+    {
+        Task<IEnumerable<StoryDto>> GetAllAsync();
+        Task<StoryDto?> GetByIdAsync(int id);
+        Task<StoryDto> CreateAsync(CreateStoryDto dto);
+        Task<bool> UpdateAsync(int id, CreateStoryDto dto);
+        Task<bool> DeleteAsync(int id);
+    }
+}

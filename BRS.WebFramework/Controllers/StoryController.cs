@@ -1,0 +1,56 @@
+﻿using BRS.BLL.DTOs.Stories;
+using BRS.BLL.Services.Stories;
+using Microsoft.AspNetCore.Mvc;
+using System.Threading.Tasks;
+
+namespace BRS.API.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class StoryController : ControllerBase
+    {
+        private readonly IStoryService _storyService;
+
+        public StoryController(IStoryService storyService)
+        {
+            _storyService = storyService;
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> GetAll()
+        {
+            return Ok(await _storyService.GetAllAsync());
+        }
+
+        [HttpGet("{id}")]
+        public async Task<IActionResult> GetById(int id)
+        {
+            var story = await _storyService.GetByIdAsync(id);
+            if (story == null) return NotFound();
+            return Ok(story);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Create(CreateStoryDto dto)
+        {
+            var created = await _storyService.CreateAsync(dto);
+            return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
+        }
+
+        [HttpPut("{id}")]
+        public async Task<IActionResult> Update(int id, CreateStoryDto dto)
+        {
+            var updated = await _storyService.UpdateAsync(id, dto);
+            if (!updated) return NotFound();
+            return NoContent();
+        }
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> Delete(int id)
+        {
+            var deleted = await _storyService.DeleteAsync(id);
+            if (!deleted) return NotFound();
+            return NoContent();
+        }
+    }
+}

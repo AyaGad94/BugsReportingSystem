@@ -1,0 +1,12 @@
+﻿using BRS.DAL.Models;
+
+public class Story
+{
+    public int Id { get; set; }
+    public string Name { get; set; } = null!;
+    public string Description { get; set; } = null!;
+    public int ProjectId { get; set; }
+    public int StatusId { get; set; }
+    public Project Project { get; set; } = null!;
+    public StoryStatus Status { get; set; } = null!;
+}

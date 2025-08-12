@@ -9,5 +9,40 @@ namespace BRS.DAL.Data
 
         public DbSet<Project> Projects { get; set; }
         public DbSet<ProjectStatus> ProjectStatuses { get; set; }
+        public DbSet<StoryStatus> StoryStatuses { get; set; }
+        public DbSet<Story> Stories { get; set; }
+        public DbSet<Role> Roles { get; set; }
+        public DbSet<User> Users { get; set; }
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+            modelBuilder.Entity<Story>(entity =>
+            {
+                entity.ToTable("Stories");
+
+                entity.HasKey(e => e.Id);
+
+                entity.Property(e => e.Name).IsRequired();
+                entity.Property(e => e.Description).IsRequired();
+
+                entity.HasOne(e => e.Project)
+                      .WithMany(p => p.Stories)
+                      .HasForeignKey(e => e.ProjectId)
+                      .OnDelete(DeleteBehavior.Cascade);
+
+                entity.HasOne(e => e.Status) 
+                      .WithMany()
+                      .HasForeignKey(e => e.StatusId)
+                      .OnDelete(DeleteBehavior.Cascade);
+            });
+
+            modelBuilder.Entity<StoryStatus>().HasData(
+                new StoryStatus { Id = 1, Name = "New" },
+                new StoryStatus { Id = 2, Name = "In Progress" },
+                new StoryStatus { Id = 3, Name = "Completed" }
+            );
+
+   
+        }
     }
 }

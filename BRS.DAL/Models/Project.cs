@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations.Schema;
+﻿using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace BRS.DAL.Models
 {
@@ -9,6 +10,8 @@ namespace BRS.DAL.Models
 
         public int ProjectStatusId { get; set; }
         public ProjectStatus ProjectStatus { get; set; } = null!;
+        public ICollection<Story> Stories { get; set; } = new List<Story>();
+
 
     }
 }
