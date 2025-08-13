@@ -1,28 +1,12 @@
-﻿using BRS.DAL.Data;
-using BRS.DAL.Interfaces;
-using BRS.DAL.Interfaces.Projects;
-using BRS.DAL.Repositories;
-using BRS.DAL.Repositories.Projects;
-using System;
-using System.Threading.Tasks;
+<Project Sdk="Microsoft.NET.Sdk.Web">
 
-namespace BRS.DAL.UnitOfWork
-{
-    public class UnitOfWork : IUnitOfWork, IDisposable
-    {
-        private readonly AppDbContext _context;
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
 
-        public IUserRepository Users { get; }
-        public IRoleRepository Roles { get; }
-        public IProjectRepository Projects { get; }
-        public IProjectStatusRepository ProjectStatuses { get; }
-
-  <ItemGroup>
-    <ProjectReference Include="..\BRS.BLL\BRS.BLL.csproj" />
-    <ProjectReference Include="..\BRS.DAL\BRS.DAL.csproj" />
-  </ItemGroup>
-
-  <ItemGroup>
+ <ItemGroup>
   <PackageReference Include="MailKit" Version="4.13.0" />
   <PackageReference Include="Microsoft.EntityFrameworkCore" Version="9.0.8" />
   <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="9.0.8" />
@@ -32,7 +16,9 @@ namespace BRS.DAL.UnitOfWork
     <PackageReference Include="Swashbuckle.AspNetCore" Version="6.5.0" />
   </ItemGroup>
 
-	
-	
-	
+  <ItemGroup>
+    <ProjectReference Include="..\BRS.BLL\BRS.BLL.csproj" />
+	<ProjectReference Include="..\BRS.DAL\BRS.DAL.csproj" />
+  </ItemGroup>
+
 </Project>
