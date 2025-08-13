@@ -1,4 +1,5 @@
 ﻿using BRS.DAL.Models;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
 
 public class User : BaseEntity
@@ -12,4 +13,6 @@ public class User : BaseEntity
     public int RoleId { get; set; }
     [ForeignKey(nameof(RoleId))]
     public Role Role { get; set; }
+    public ICollection<ProjectMember> ProjectMembers { get; set; } = new List<ProjectMember>();
+
 }

@@ -1,0 +1,34 @@
+﻿using BRS.DAL.Data;
+using BRS.DAL.Interfaces.Tasks;
+using BRS.DAL.Models;
+using Microsoft.EntityFrameworkCore;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+
+namespace BRS.DAL.Repositories.Tasks
+{
+    public class TaskRepository : GenericRepository<TaskEntity>, ITaskRepository
+    {
+        public TaskRepository(AppDbContext context) : base(context) { }
+
+        public async Task<IEnumerable<TaskEntity>> GetAllWithDetailsAsync()
+        {
+            return await _context.Tasks
+                .Include(t => t.Story)
+                .Include(t => t.User)
+                .Include(t => t.Priority)
+                .Include(t => t.ProjectStatus)
+                .ToListAsync();
+        }
+
+        public async Task<TaskEntity> GetByIdWithDetailsAsync(int id)
+        {
+            return await _context.Tasks
+                .Include(t => t.Story)
+                .Include(t => t.User)
+                .Include(t => t.Priority)
+                .Include(t => t.ProjectStatus)
+                .FirstOrDefaultAsync(t => t.Id == id);
+        }
+    }
+}

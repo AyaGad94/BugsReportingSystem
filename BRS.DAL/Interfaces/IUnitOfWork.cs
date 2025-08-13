@@ -1,5 +1,6 @@
 ﻿using BRS.DAL.Interfaces.Projects;
 using BRS.DAL.Interfaces.Stories;
+using BRS.DAL.Interfaces.Tasks;
 using BRS.DAL.Interfaces.Users;
 using System;
 using System.Threading.Tasks;
@@ -13,6 +14,9 @@ namespace BRS.DAL.Interfaces
         IStoryRepository StoryRepository { get; }
         IRoleRepository Roles { get; }
         IUserRepository Users { get; }
+        ITaskRepository Tasks { get; }
+        IProjectMemberRepository ProjectMembers { get; }
         Task<int> CompleteAsync();
+     
     }
 }

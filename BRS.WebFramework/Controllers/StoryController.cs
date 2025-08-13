@@ -42,7 +42,7 @@ namespace BRS.API.Controllers
         {
             var updated = await _storyService.UpdateAsync(id, dto);
             if (!updated) return NotFound();
-            return NoContent();
+            return Ok();
         }
 
         [HttpDelete("{id}")]
@@ -50,7 +50,7 @@ namespace BRS.API.Controllers
         {
             var deleted = await _storyService.DeleteAsync(id);
             if (!deleted) return NotFound();
-            return NoContent();
+            return Ok();
         }
     }
 }

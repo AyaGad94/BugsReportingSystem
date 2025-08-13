@@ -5,6 +5,7 @@ using BRS.BLL.Interfaces.Projects;
 using BRS.BLL.Services.Notifications;
 using BRS.BLL.Services.Projects;
 using BRS.BLL.Services.Stories;
+using BRS.BLL.Services.Tasks;
 using BRS.BLL.Services.Users;
 using BRS.DAL.Data;
 using BRS.DAL.Interfaces;
@@ -32,7 +33,9 @@ builder.Services.AddScoped<IStoryRepository, StoryRepository>();
 builder.Services.AddAutoMapper(typeof(RoleProfile).Assembly);
 builder.Services.AddScoped<IRoleService, RoleService>();
 builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<ITaskService, TaskService>();
 builder.Services.AddAutoMapper(typeof(UserProfile).Assembly);
+builder.Services.AddScoped<IProjectMemberService, ProjectMemberService>();
 
 
 

@@ -1,5 +1,6 @@
-﻿using Microsoft.EntityFrameworkCore;
-using BRS.DAL.Models;
+﻿using BRS.DAL.Models;
+using Microsoft.EntityFrameworkCore;
+using System;
 
 namespace BRS.DAL.Data
 {
@@ -13,6 +14,9 @@ namespace BRS.DAL.Data
         public DbSet<Story> Stories { get; set; }
         public DbSet<Role> Roles { get; set; }
         public DbSet<User> Users { get; set; }
+        public DbSet<Priority> Priorities { get; set; }
+        public DbSet<TaskEntity> Tasks { get; set; }
+        public DbSet<ProjectMember> ProjectMembers { get; set; } = null!;
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
@@ -42,7 +46,52 @@ namespace BRS.DAL.Data
                 new StoryStatus { Id = 3, Name = "Completed" }
             );
 
-   
+         
+            modelBuilder.Entity<Priority>().HasData(
+             new Priority { Id = 1, Name = "High", CreatedDate = new DateTime(2025, 8, 13) },
+             new Priority { Id = 2, Name = "Medium", CreatedDate = new DateTime(2025, 8, 13) },
+             new Priority { Id = 3, Name = "Low", CreatedDate = new DateTime(2025, 8, 13) }
+         );
+
+
+            modelBuilder.Entity<TaskEntity>(entity =>
+            {
+                entity.HasOne(t => t.Story)
+                      .WithMany()
+                      .HasForeignKey(t => t.StoryId)
+                      .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(t => t.User)
+                      .WithMany()
+                      .HasForeignKey(t => t.UserId)
+                      .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(t => t.Priority)
+                      .WithMany()
+                      .HasForeignKey(t => t.PriorityId)
+                      .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(t => t.ProjectStatus)
+                      .WithMany()
+                      .HasForeignKey(t => t.ProjectStatusId)
+                      .OnDelete(DeleteBehavior.Restrict);
+            });
+
+            modelBuilder.Entity<ProjectMember>(e =>
+            {
+                e.HasIndex(pm => new { pm.ProjectId, pm.UserId }).IsUnique();
+
+                e.HasOne(pm => pm.Project)
+                    .WithMany(p => p.ProjectMembers)
+                    .HasForeignKey(pm => pm.ProjectId)
+                    .OnDelete(DeleteBehavior.Cascade);
+
+                e.HasOne(pm => pm.User)
+                    .WithMany(u => u.ProjectMembers)
+                    .HasForeignKey(pm => pm.UserId)
+                    .OnDelete(DeleteBehavior.Cascade);
+            });
+
         }
     }
 }

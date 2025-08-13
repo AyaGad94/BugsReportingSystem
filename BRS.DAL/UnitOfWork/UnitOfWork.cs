@@ -2,11 +2,14 @@
 using BRS.DAL.Interfaces;
 using BRS.DAL.Interfaces.Projects;
 using BRS.DAL.Interfaces.Stories;
+using BRS.DAL.Interfaces.Tasks;
+using BRS.DAL.Interfaces.Users;
 using BRS.DAL.Repositories.Projects;
 using BRS.DAL.Repositories.Stories;
+using BRS.DAL.Repositories.Tasks;
 using BRS.DAL.Repositories.Users;
-using BRS.DAL.Interfaces.Users;
 using System.Threading.Tasks;
+
 
 namespace BRS.DAL.UnitOfWork
 {
@@ -20,6 +23,8 @@ namespace BRS.DAL.UnitOfWork
         public IUserRepository Users { get; }
 
         public IRoleRepository Roles { get; }
+        public ITaskRepository Tasks { get; private set; }
+        public IProjectMemberRepository ProjectMembers { get; }
 
         public UnitOfWork(AppDbContext context)
         {
@@ -29,6 +34,8 @@ namespace BRS.DAL.UnitOfWork
             StoryRepository = new StoryRepository(_context);
             Roles = new RoleRepository(_context);
             Users = new UserRepository(_context);
+            Tasks = new TaskRepository(_context);
+            ProjectMembers = new ProjectMemberRepository(_context);
         }
 
         public async Task<int> CompleteAsync()
