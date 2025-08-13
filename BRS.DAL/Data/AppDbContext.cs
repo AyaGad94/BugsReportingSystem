@@ -34,6 +34,35 @@ namespace BRS.DAL.Data
                       .WithMany()
                       .HasForeignKey(e => e.StatusId)
                       .OnDelete(DeleteBehavior.Cascade);
+
+                modelBuilder.Entity<User>()
+              .HasKey(u => u.Id);
+
+                modelBuilder.Entity<Role>()
+                    .HasKey(r => r.Id);
+
+
+                modelBuilder.Entity<User>()
+                .HasOne(u => u.Role)
+                .WithMany(r => r.Users)
+                .HasForeignKey(u => u.RoleId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+                modelBuilder.Entity<User>(entity =>
+                {
+                    entity.Property(e => e.CreatedDate).HasColumnName("CreatedAt");
+                    entity.Property(e => e.UpdatedDate).HasColumnName("UpdatedAt");
+
+
+                });
+
+                modelBuilder.Entity<User>().Ignore(u => u.CreatedBy);
+                modelBuilder.Entity<User>().Ignore(u => u.UpdatedBy);
+
+                modelBuilder.Entity<Role>().Ignore(r => r.CreatedDate);
+                modelBuilder.Entity<Role>().Ignore(r => r.CreatedBy);
+
+
             });
 
             modelBuilder.Entity<StoryStatus>().HasData(
@@ -42,7 +71,11 @@ namespace BRS.DAL.Data
                 new StoryStatus { Id = 3, Name = "Completed" }
             );
 
-   
+            modelBuilder.Entity<Role>().Property(r => r.UpdatedDate).HasColumnName("UpdatedAt");
+            modelBuilder.Entity<Role>().Ignore(r => r.UpdatedBy); 
+
+
+
         }
     }
 }

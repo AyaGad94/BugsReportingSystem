@@ -1,4 +1,6 @@
-﻿namespace BRS.BLL.DTOs.Users
+﻿
+
+namespace BRS.BLL.DTOs.Users
 {
     public class UserDto
     {
@@ -9,5 +11,9 @@
         public string FirstName { get; set; }
         public string LastName { get; set; }
         public int RoleId { get; set; }
+       
+        public string? ProfilePicturePath { get; set; }
+
+
     }
 }

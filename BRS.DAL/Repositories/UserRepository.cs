@@ -1,18 +1,17 @@
 ﻿using BRS.DAL.Interfaces;
 using BRS.DAL.Models;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
 using BRS.DAL.Data;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using BRS.DAL.Interfaces.Users;
 
 namespace BRS.DAL.Repositories
 {
     public class UserRepository : GenericRepository<User>, IUserRepository
     {
-        public UserRepository(BDSDbContext context) : base(context) { }
+        public UserRepository(AppDbContext context) : base(context) { }
 
         public async Task<User?> GetByUsernameAsync(string username)
         {
@@ -35,4 +34,3 @@ namespace BRS.DAL.Repositories
         }
     }
 }
-

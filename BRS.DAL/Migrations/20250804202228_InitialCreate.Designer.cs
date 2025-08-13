@@ -12,7 +12,7 @@ using BRS.DAL.Data;
 
 namespace BRS.DAL.Migrations
 {
-    [DbContext(typeof(BDSDbContext))]
+    [DbContext(typeof(AppDbContext))]
     [Migration("20250804202228_InitialCreate")]
     partial class InitialCreate
     {

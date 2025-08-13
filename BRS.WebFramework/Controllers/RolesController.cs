@@ -3,6 +3,7 @@ using BRS.BLL.Services.Users;
 using Microsoft.AspNetCore.Mvc;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using BRS.BLL.Interfaces;
 
 
 namespace BRS.WebFramework.Controllers
@@ -43,21 +44,21 @@ namespace BRS.WebFramework.Controllers
             if (!ModelState.IsValid) return BadRequest(ModelState);
 
             var createdRole = await _roleService.CreateRoleAsync(roleDto);
-            return CreatedAtAction(nameof(Get), new { id = createdRole.Id }, createdRole);
+            return CreatedAtAction(nameof(Get), new { Roleid = createdRole.RoleId }, createdRole);
         }
 
         // PUT: api/roles/{id}
-        [HttpPut("{id}")]
+        [HttpPut("{Roleid}")]
         public async Task<IActionResult> Update(int id, [FromBody] RoleDto roleDto)
         {
             if (!ModelState.IsValid) return BadRequest(ModelState);
 
-            if (id != roleDto.Id) return BadRequest("ID mismatch");
+            if (id != roleDto.RoleId) return BadRequest("ID mismatch");
 
             var updated = await _roleService.UpdateRoleAsync(roleDto);
             if (!updated) return NotFound();
 
-            await _roleService.UpdateAsync(id, dto);
+           
             return NoContent();
         }
 
@@ -68,7 +69,7 @@ namespace BRS.WebFramework.Controllers
             var deleted = await _roleService.DeleteRoleAsync(id);
             if (!deleted) return NotFound();
 
-            await _roleService.DeleteAsync(id);
+            
             return NoContent();
         }
     }

@@ -3,12 +3,15 @@ using BRS.BLL.Services.Users;
 using Microsoft.AspNetCore.Mvc;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using BRS.BLL.Interfaces;
+using BRS.WebFramework.Requests;
+
 
 namespace BRS.WebFramework.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
-    [ApiController]
+    
     public class UsersController : ControllerBase
     {
         private readonly IUserService _userService;
@@ -47,17 +50,42 @@ namespace BRS.WebFramework.Controllers
 
         // PUT: api/Users/5
         [HttpPut("{id}")]
-        public async Task<IActionResult> Update(int id, UserDto userDto)
+        public async Task<IActionResult> Update(int id, [FromForm] UserUpdateRequest request)
         {
-            if (id != userDto.Id)
+            if (id != request.Id)
                 return BadRequest("User ID mismatch");
 
-            var updated = await _userService.UpdateUserAsync(userDto);
+            string? profilePicturePath = null;
+
+            if (request.ProfilePicture is not null)
+            {
+                var fileName = $"{Guid.NewGuid()}{Path.GetExtension(request.ProfilePicture.FileName)}";
+                var filePath = Path.Combine("wwwroot", "uploads", fileName);
+
+                Directory.CreateDirectory(Path.GetDirectoryName(filePath)!);
+
+                using var stream = new FileStream(filePath, FileMode.Create);
+                await request.ProfilePicture.CopyToAsync(stream);
+
+                profilePicturePath = $"/uploads/{fileName}";
+            }
+
+            var userDto = new UserDto
+            {
+                Id = request.Id,
+                Username = request.Username,
+                Email = request.Email
+            };
+
+            var updated = await _userService.UpdateUserAsync(userDto, profilePicturePath);
             if (!updated)
                 return NotFound();
 
             return Ok();
         }
+
+
+
 
         // DELETE: api/Users/5
         [HttpDelete("{id}")]

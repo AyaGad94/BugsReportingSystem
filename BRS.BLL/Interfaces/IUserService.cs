@@ -1,4 +1,4 @@
-﻿using BRS.BLL.DTOs;
+﻿using BRS.BLL.DTOs.Users;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,10 +9,13 @@ namespace BRS.BLL.Interfaces
 {
     public interface IUserService
     {
-        Task<IEnumerable<UserDto>> GetAllAsync();
-        Task<UserDto?> GetByIdAsync(int id);
-        Task CreateAsync(UserDto dto);
-        Task UpdateAsync(int id, UserDto dto);
-        Task DeleteAsync(int id);
+        Task<IEnumerable<UserDto>> GetAllUsersAsync();
+        Task<UserDto?> GetUserByIdAsync(int id);
+        Task<UserDto> CreateUserAsync(UserDto dto);
+        Task<bool> UpdateUserAsync(UserDto userDto, string? profilePicturePath);
+
+
+        Task<bool> DeleteUserAsync(int id);
+
     }
 }

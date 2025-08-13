@@ -11,7 +11,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 namespace BRS.DAL.Migrations
 {
-    [DbContext(typeof(BDSDbContext))]
+    [DbContext(typeof(AppDbContext))]
     [Migration("20250811125322_AddBaseEntityFields")]
     partial class AddBaseEntityFields
     {
