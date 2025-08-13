@@ -13,6 +13,7 @@ using BRS.DAL.Interfaces.Stories;
 using BRS.DAL.Repositories.Projects;
 using BRS.DAL.Repositories.Stories;
 using BRS.DAL.UnitOfWork;
+git checkout -b new- full - project
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Migrations;
 
