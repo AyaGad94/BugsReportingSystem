@@ -11,4 +11,5 @@ namespace BRS.DAL.Models
         public string Type { get; set; }
         public string Description { get; set; }
     }
+
 }

@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 
 namespace BRS.WebFramework.Controllers
 {
+    [ApiController]
     [Route("api/[controller]")]
     [ApiController]
     public class UsersController : ControllerBase

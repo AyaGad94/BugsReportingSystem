@@ -14,6 +14,8 @@ namespace BRS.DAL.UnitOfWork
     {
         private readonly AppDbContext _context;
 
+        public IUserRepository Users { get; }
+        public IRoleRepository Roles { get; }
         public IProjectRepository Projects { get; }
         public IProjectStatusRepository ProjectStatuses { get; }
         public IStoryRepository StoryRepository { get; }
@@ -24,6 +26,8 @@ namespace BRS.DAL.UnitOfWork
         public UnitOfWork(AppDbContext context)
         {
             _context = context;
+            Users = new UserRepository(_context);
+            Roles = new RoleRepository(_context);
             Projects = new ProjectRepository(_context);
             ProjectStatuses = new ProjectStatusRepository(_context);
             StoryRepository = new StoryRepository(_context);
@@ -39,6 +43,6 @@ namespace BRS.DAL.UnitOfWork
         public void Dispose()
         {
             _context.Dispose();
-        }
     }
+}
 }

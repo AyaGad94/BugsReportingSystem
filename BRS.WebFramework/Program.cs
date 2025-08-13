@@ -18,6 +18,19 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Migrations;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddScoped<IProjectStatusService, ProjectStatusService>();
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+// Register AutoMapper
+builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
+
+// Register UnitOfWork and Repositories
+builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+builder.Services.AddScoped<IProjectRepository, ProjectRepository>();
+builder.Services.AddScoped<IProjectStatusRepository, ProjectStatusRepository>();
+
+// Register Services
+builder.Services.AddScoped<IProjectService, ProjectService>();
 
 builder.Services.AddScoped<IProjectStatusService, ProjectStatusService>();
 builder.Services.AddDbContext<AppDbContext>(options =>

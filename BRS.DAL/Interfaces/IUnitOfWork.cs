@@ -3,6 +3,7 @@ using BRS.DAL.Interfaces.Stories;
 using BRS.DAL.Interfaces.Users;
 using System;
 using System.Threading.Tasks;
+using BRS.DAL.Interfaces.Projects;
 
 namespace BRS.DAL.Interfaces
 {
