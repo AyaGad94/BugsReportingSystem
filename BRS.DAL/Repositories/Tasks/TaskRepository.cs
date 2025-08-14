@@ -3,6 +3,7 @@ using BRS.DAL.Interfaces.Tasks;
 using BRS.DAL.Models;
 using Microsoft.EntityFrameworkCore;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace BRS.DAL.Repositories.Tasks
@@ -29,6 +30,14 @@ namespace BRS.DAL.Repositories.Tasks
                 .Include(t => t.Priority)
                 .Include(t => t.ProjectStatus)
                 .FirstOrDefaultAsync(t => t.Id == id);
+        }
+
+
+        public async Task<IEnumerable<TaskEntity>> GetTasksByStoryIdAsync(int storyId)
+        {
+            return await _context.Tasks
+                                 .Where(t => t.StoryId == storyId)
+                                 .ToListAsync();
         }
     }
 }

@@ -22,7 +22,11 @@ namespace BRS.BLL.Services.Tasks
             var tasks = await _unitOfWork.Tasks.GetAllWithDetailsAsync();
             return _mapper.Map<IEnumerable<TaskDto>>(tasks);
         }
-
+        public async Task<IEnumerable<TaskDto>> GetTasksByStoryIdAsync(int storyId)
+        {
+            var tasks = await _unitOfWork.Tasks.GetTasksByStoryIdAsync(storyId);
+            return _mapper.Map<IEnumerable<TaskDto>>(tasks);
+        }
         public async Task<TaskDto> GetByIdAsync(int id)
         {
             var task = await _unitOfWork.Tasks.GetByIdWithDetailsAsync(id);

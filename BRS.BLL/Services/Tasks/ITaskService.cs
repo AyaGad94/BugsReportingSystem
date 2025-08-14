@@ -11,5 +11,7 @@ namespace BRS.BLL.Services.Tasks
         Task<TaskDto> CreateAsync(TaskCreateDto dto);
         Task<bool> UpdateAsync(int id, TaskUpdateDto dto);
         Task<bool> DeleteAsync(int id);
+        Task<IEnumerable<TaskDto>> GetTasksByStoryIdAsync(int storyId);
+
     }
 }
