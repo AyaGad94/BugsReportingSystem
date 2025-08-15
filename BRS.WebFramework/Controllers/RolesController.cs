@@ -44,11 +44,12 @@ namespace BRS.WebFramework.Controllers
             if (!ModelState.IsValid) return BadRequest(ModelState);
 
             var createdRole = await _roleService.CreateRoleAsync(roleDto);
-            return CreatedAtAction(nameof(Get), new { Roleid = createdRole.RoleId }, createdRole);
+            return CreatedAtAction(nameof(Get), new { id = createdRole.RoleId }, createdRole);
+
         }
 
         // PUT: api/roles/{id}
-        [HttpPut("{Roleid}")]
+        [HttpPut("{id}")]
         public async Task<IActionResult> Update(int id, [FromBody] RoleDto roleDto)
         {
             if (!ModelState.IsValid) return BadRequest(ModelState);

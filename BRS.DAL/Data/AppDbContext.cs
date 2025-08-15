@@ -50,17 +50,13 @@ namespace BRS.DAL.Data
 
                 modelBuilder.Entity<User>(entity =>
                 {
-                    entity.Property(e => e.CreatedDate).HasColumnName("CreatedAt");
-                    entity.Property(e => e.UpdatedDate).HasColumnName("UpdatedAt");
+                    entity.Property(e => e.CreatedDate);
+                    entity.Property(e => e.UpdatedDate);
 
 
                 });
 
-                modelBuilder.Entity<User>().Ignore(u => u.CreatedBy);
-                modelBuilder.Entity<User>().Ignore(u => u.UpdatedBy);
-
-                modelBuilder.Entity<Role>().Ignore(r => r.CreatedDate);
-                modelBuilder.Entity<Role>().Ignore(r => r.CreatedBy);
+               
 
 
             });
@@ -71,8 +67,8 @@ namespace BRS.DAL.Data
                 new StoryStatus { Id = 3, Name = "Completed" }
             );
 
-            modelBuilder.Entity<Role>().Property(r => r.UpdatedDate).HasColumnName("UpdatedAt");
-            modelBuilder.Entity<Role>().Ignore(r => r.UpdatedBy); 
+            modelBuilder.Entity<Role>().Property(r => r.UpdatedDate);
+            
 
 
 
