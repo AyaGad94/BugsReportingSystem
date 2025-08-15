@@ -6,14 +6,12 @@ using System.Threading.Tasks;
 
 namespace BRS.DAL.Models
 {
-    public class Role : BaseEntity
+    public class Role //: BaseEntity
     {
-        public string Type { get; set; }
-        public string Description { get; set; }
-        public ICollection<User> Users { get; set; } = new List<User>();
-
+        public int RoleId { get; set; } // PK
+        public DateTime CreatedAt { get; set; }
+        public string Type { get; set; }// = string.Empty;
+        public string Description { get; set; }// = string.Empty;
+        public ICollection<User> Users { get; set; } = [];
     }
-
-
-
 }
