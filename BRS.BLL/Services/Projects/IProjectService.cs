@@ -9,5 +9,7 @@ namespace BRS.BLL.Interfaces.Projects
         Task<bool> UpdateAsync(ProjectDto projectDto); 
         Task<ProjectDto> AddAsync(CreateProjectDto createDto);
         Task<bool> DeleteAsync(int id);
+        Task<IEnumerable<ProjectDto>> GetProjectsForUserAsync(int userId);
+
     }
 }

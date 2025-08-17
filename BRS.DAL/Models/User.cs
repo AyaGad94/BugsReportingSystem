@@ -13,6 +13,7 @@ public class User : BaseEntity
     public int RoleId { get; set; }
     [ForeignKey(nameof(RoleId))]
     public Role Role { get; set; }
+
     public ICollection<ProjectMember> ProjectMembers { get; set; } = new List<ProjectMember>();
 
 }

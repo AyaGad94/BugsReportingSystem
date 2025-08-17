@@ -25,6 +25,8 @@ namespace BRS.DAL.UnitOfWork
         public IRoleRepository Roles { get; }
         public ITaskRepository Tasks { get; private set; }
         public IProjectMemberRepository ProjectMembers { get; }
+        public IProjectRepository ProjectRepository { get; }
+
 
         public UnitOfWork(AppDbContext context)
         {
@@ -36,6 +38,7 @@ namespace BRS.DAL.UnitOfWork
             Users = new UserRepository(_context);
             Tasks = new TaskRepository(_context);
             ProjectMembers = new ProjectMemberRepository(_context);
+            ProjectRepository = new ProjectRepository(_context);
         }
 
         public async Task<int> CompleteAsync()

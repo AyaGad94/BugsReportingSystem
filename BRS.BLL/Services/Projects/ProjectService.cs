@@ -3,13 +3,16 @@ using BRS.BLL.DTOs.Project;
 using BRS.BLL.Interfaces.Notifications; //  Needed for IEmailService
 using BRS.BLL.Interfaces.Projects;
 using BRS.DAL.Interfaces;
+using BRS.DAL.Interfaces.Projects;
 using BRS.DAL.Models;
+using BRS.DAL.Repositories.Projects;
 
 namespace BRS.BLL.Services.Projects
 {
     public class ProjectService : IProjectService
     {
         private readonly IUnitOfWork _unitOfWork;
+        private readonly IProjectRepository _projectRepository;
         private readonly IMapper _mapper;
         private readonly IEmailService _emailService; //  Injected email service
 
@@ -17,6 +20,7 @@ namespace BRS.BLL.Services.Projects
         public ProjectService(IUnitOfWork unitOfWork, IMapper mapper, IEmailService emailService)
         {
             _unitOfWork = unitOfWork;
+           // _projectRepository = projectRepository;
             _mapper = mapper;
             _emailService = emailService;
         }
@@ -92,5 +96,13 @@ namespace BRS.BLL.Services.Projects
 
             return true;
         }
+
+        public async Task<IEnumerable<ProjectDto>> GetProjectsForUserAsync(int userId)
+        {
+            var projects = await _unitOfWork.ProjectRepository.GetProjectsForUserAsync(userId);
+            return _mapper.Map<IEnumerable<ProjectDto>>(projects);
+        }
+
+
     }
 }

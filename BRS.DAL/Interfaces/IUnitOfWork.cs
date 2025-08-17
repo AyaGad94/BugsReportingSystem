@@ -16,6 +16,7 @@ namespace BRS.DAL.Interfaces
         IUserRepository Users { get; }
         ITaskRepository Tasks { get; }
         IProjectMemberRepository ProjectMembers { get; }
+        IProjectRepository ProjectRepository { get; }
         Task<int> CompleteAsync();
      
     }

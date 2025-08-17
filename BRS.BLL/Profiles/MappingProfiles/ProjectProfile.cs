@@ -12,7 +12,10 @@ namespace BRS.BLL.Profiles.MappingProfiles
             CreateMap<Project, ProjectDto>()
             .ForMember(dest => dest.ProjectStatusName, opt => opt.MapFrom(src => src.ProjectStatus.Name));
             CreateMap<CreateProjectDto, Project>()
-            .ForMember(dest => dest.ProjectStatusId, opt => opt.Ignore()); 
+            .ForMember(dest => dest.ProjectStatusId, opt => opt.Ignore());
+            CreateMap<Project, ProjectDto>()
+    .ForMember(dest => dest.ProjectStatusName,
+               opt => opt.MapFrom(src => src.ProjectStatus.Name));
         }
     }
 }
