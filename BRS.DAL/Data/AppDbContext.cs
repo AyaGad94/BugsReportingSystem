@@ -77,28 +77,7 @@ namespace BRS.DAL.Data
                       .OnDelete(DeleteBehavior.Restrict);
             });
 
-            //modelBuilder.Entity<ProjectMember>(e =>
-            //{
-            //    e.HasIndex(pm => new { pm.ProjectId, pm.UserId }).IsUnique();
-
-            //    e.HasOne(pm => pm.Project)
-            //        .WithMany(p => p.ProjectMembers)
-            //        .HasForeignKey(pm => pm.ProjectId)
-            //        .OnDelete(DeleteBehavior.Cascade);
-
-            //    e.HasOne(pm => pm.User)
-            //        .WithMany(u => u.ProjectMembers)
-            //        .HasForeignKey(pm => pm.UserId)
-            //        .OnDelete(DeleteBehavior.Cascade);
-            //    e.HasKey(pm => pm.Id);
-            //    e.HasOne(pm => pm.Project)
-            //     .WithMany()                // or .WithMany(p => p.Members) if you added a nav collection
-            //     .HasForeignKey(pm => pm.ProjectId);
-
-            //    e.HasOne(pm => pm.User)
-            //     .WithMany()                // or .WithMany(u => u.ProjectMemberships)
-            //     .HasForeignKey(pm => pm.UserId);
-            //});
+           
 
             modelBuilder.Entity<ProjectMember>(entity =>
             {

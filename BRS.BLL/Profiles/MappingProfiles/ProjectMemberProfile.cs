@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using BRS.BLL.DTOs.Project;
 using BRS.BLL.DTOs.ProjectMember;
 using BRS.DAL.Models;
 
@@ -16,6 +17,8 @@ namespace BRS.BLL.Profiles.MappingProfiles
                            opt => opt.MapFrom(src => src.User.Username));
 
             CreateMap<ProjectMemberCreateDto, ProjectMember>();
+            CreateMap<User, ProjectMemberUserDto>()
+                .ForMember(dest => dest.RoleName, opt => opt.MapFrom(src => src.Role.Type));
         }
 
     }

@@ -1,4 +1,5 @@
-﻿using BRS.BLL.DTOs.ProjectMember;
+﻿using BRS.BLL.DTOs.Project;
+using BRS.BLL.DTOs.ProjectMember;
 using BRS.DAL.Interfaces;
 using BRS.DAL.Models;
 using System;
@@ -16,10 +17,10 @@ namespace BRS.BLL.Services.Projects
         {
             _unitOfWork = unitOfWork;
         }
-    
+
         public async Task<List<ProjectMemberDto>> GetAllMembersAsync()
         {
-      
+
             var members = await _unitOfWork.ProjectMembers.GetAllAsync();
 
             var result = new List<ProjectMemberDto>();
@@ -108,5 +109,34 @@ namespace BRS.BLL.Services.Projects
 
             return result;
         }
+
+
+        public async Task<IEnumerable<ProjectMemberUserDto>> GetUsersByProjectIdAsync(int projectId)
+        {
+            var members = (await _unitOfWork.ProjectMembers.GetAllAsync())
+                .Where(pm => pm.ProjectId == projectId)
+                .ToList();
+
+            var result = new List<ProjectMemberUserDto>();
+
+            foreach (var pm in members)
+            {
+                var user = await _unitOfWork.Users.GetByIdAsync(pm.UserId);
+
+                result.Add(new ProjectMemberUserDto
+                {
+                    UserId = user.Id,
+                    Username = user.Username,
+                    Email = user.Email,
+                    RoleName = (await _unitOfWork.Roles.GetByIdAsync(user.RoleId))?.Type
+                });
+            }
+
+            return result;
+        }
+
+
+
+
     }
 }
