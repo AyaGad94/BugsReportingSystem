@@ -4,6 +4,7 @@ using BRS.DAL.Interfaces;
 using BRS.DAL.Models;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using BRS.BLL.Interfaces;
 
 namespace BRS.BLL.Services.Users
 {
@@ -38,12 +39,24 @@ namespace BRS.BLL.Services.Users
             return _mapper.Map<UserDto>(user);
         }
 
-        public async Task<bool> UpdateUserAsync(UserDto userDto)
+        public async Task<bool> UpdateUserAsync(UserDto userDto, string? profilePicturePath)
         {
-            var user = _mapper.Map<User>(userDto);
-            _unitOfWork.Users.Update(user);
+            var existingUser = await _unitOfWork.Users.GetByIdAsync(userDto.Id);
+            if (existingUser == null) return false;
+
+            _mapper.Map(userDto, existingUser);
+
+            if (!string.IsNullOrEmpty(profilePicturePath))
+            {
+                existingUser.ProfilePicturePath = profilePicturePath;
+            }
+
+            _unitOfWork.Users.Update(existingUser);
             return await _unitOfWork.CompleteAsync() > 0;
         }
+
+
+
 
         public async Task<bool> DeleteUserAsync(int id)
         {

@@ -8,8 +8,8 @@ namespace BRS.BLL.DTOs.Users
 {
     public class RoleDto
     {
-        public int Id { get; set; }
-        public string Type { get; set; }
-        public string Description { get; set; }
+        public int RoleId { get; set; }
+        public string Type { get; set; } = string.Empty;
+        public string Description { get; set; } = string.Empty;
     }
 }

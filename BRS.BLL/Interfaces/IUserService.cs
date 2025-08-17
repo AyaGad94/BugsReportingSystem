@@ -1,0 +1,21 @@
+﻿using BRS.BLL.DTOs.Users;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace BRS.BLL.Interfaces
+{
+    public interface IUserService
+    {
+        Task<IEnumerable<UserDto>> GetAllUsersAsync();
+        Task<UserDto?> GetUserByIdAsync(int id);
+        Task<UserDto> CreateUserAsync(UserDto dto);
+        Task<bool> UpdateUserAsync(UserDto userDto, string? profilePicturePath);
+
+
+        Task<bool> DeleteUserAsync(int id);
+
+    }
+}

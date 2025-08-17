@@ -4,6 +4,8 @@ using BRS.DAL.Interfaces;
 using BRS.DAL.Models;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using BRS.BLL.Interfaces;
+
 
 namespace BRS.BLL.Services.Users
 {
@@ -41,7 +43,10 @@ namespace BRS.BLL.Services.Users
 
         public async Task<bool> UpdateRoleAsync(RoleDto roleDto)
         {
-            var role = _mapper.Map<Role>(roleDto);
+            var role = await _unitOfWork.Roles.GetByIdAsync(roleDto.RoleId);
+            if (role == null) return false;
+
+            _mapper.Map(roleDto, role);
             _unitOfWork.Roles.Update(role);
             return await _unitOfWork.CompleteAsync() > 0;
         }
@@ -51,8 +56,12 @@ namespace BRS.BLL.Services.Users
             var role = await _unitOfWork.Roles.GetByIdAsync(id);
             if (role == null) return false;
 
-            _unitOfWork.Roles.Delete(role);  
+            _unitOfWork.Roles.Delete(role);
             return await _unitOfWork.CompleteAsync() > 0;
         }
+
+
+
+
     }
 }

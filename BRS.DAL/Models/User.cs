@@ -1,19 +1,44 @@
-﻿using BRS.DAL.Models;
+using Microsoft.AspNetCore.Identity;
+using System;
 using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using BRS.DAL.Models;
+
 using System.ComponentModel.DataAnnotations.Schema;
 
-public class User : BaseEntity
+namespace BRS.DAL.Models
 {
-    public string Username { get; set; }
-    public string Email { get; set; }
-    public string Password { get; set; }
-    public string FirstName { get; set; }
-    public string LastName { get; set; }
 
-    public int RoleId { get; set; }
-    [ForeignKey(nameof(RoleId))]
-    public Role Role { get; set; }
+    public class User //: BaseEntity
+    {
+        public int Id { get; set; }
+        public string Email { get; set; }
+        public string Password { get; set; }
 
-    public ICollection<ProjectMember> ProjectMembers { get; set; } = new List<ProjectMember>();
+        //public string Role { get; set; }
 
+        public int RoleId { get; set; } // FK
+
+        public string Username { get; set; } //= string.Empty;
+     
+        public string FirstName { get; set; } //= string.Empty;
+        public string LastName { get; set; } //= string.Empty;
+        
+        [ForeignKey(nameof(RoleId))]
+        public Role Role { get; set; }// = new Role();
+        
+        public string? ProfilePicturePath { get; set; }
+
+        public DateTime CreatedAt { get; set; }
+        public DateTime UpdatedAt { get; set; }
+        public bool IsDeleted { get; set; }
+
+        // Navigation property for refresh tokens
+        public virtual ICollection<RefreshToken> RefreshTokens { get; set; } = [];
+        
+         public ICollection<ProjectMember> ProjectMembers { get; set; } = new List<ProjectMember>();
+    }
 }

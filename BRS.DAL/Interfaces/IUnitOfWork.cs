@@ -4,6 +4,7 @@ using BRS.DAL.Interfaces.Tasks;
 using BRS.DAL.Interfaces.Users;
 using System;
 using System.Threading.Tasks;
+using BRS.DAL.Interfaces.Projects;
 
 namespace BRS.DAL.Interfaces
 {
