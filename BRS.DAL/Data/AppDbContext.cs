@@ -38,6 +38,31 @@ namespace BRS.DAL.Data
                       .WithMany()
                       .HasForeignKey(e => e.StatusId)
                       .OnDelete(DeleteBehavior.Cascade);
+
+                modelBuilder.Entity<User>()
+              .HasKey(u => u.Id);
+
+                modelBuilder.Entity<Role>()
+                    .HasKey(r => r.Id);
+
+
+                modelBuilder.Entity<User>()
+                .HasOne(u => u.Role)
+                .WithMany(r => r.Users)
+                .HasForeignKey(u => u.RoleId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+                modelBuilder.Entity<User>(entity =>
+                {
+                    entity.Property(e => e.CreatedDate);
+                    entity.Property(e => e.UpdatedDate);
+
+
+                });
+
+               
+
+
             });
 
             modelBuilder.Entity<StoryStatus>().HasData(
@@ -45,7 +70,6 @@ namespace BRS.DAL.Data
                 new StoryStatus { Id = 2, Name = "In Progress" },
                 new StoryStatus { Id = 3, Name = "Completed" }
             );
-
          
             modelBuilder.Entity<Priority>().HasData(
              new Priority { Id = 1, Name = "High", CreatedDate = new DateTime(2025, 8, 13) },
@@ -103,7 +127,7 @@ namespace BRS.DAL.Data
             modelBuilder.Entity<ProjectMember>(entity =>
             {
                 entity.ToTable("ProjectMembers");
-
+// https://github.com/OlaMuhammadAbdElwanees/BugsReportingSystem/pull/7/conflict?name=BRS.DAL%252FData%252FAppDbContext.cs&ancestor_oid=ded58727b4f674ba1cdc747fe355cbf1e10927eb&base_oid=9d620c2a45ea126b268c616f71ff0bacdfe0058a&head_oid=636a1310ea3bb750ed55524180b759184feebc96
                 entity.HasKey(pm => pm.Id);
 
                 entity.HasIndex(pm => new { pm.ProjectId, pm.UserId })
@@ -119,9 +143,8 @@ namespace BRS.DAL.Data
                       .HasForeignKey(pm => pm.UserId)
                       .OnDelete(DeleteBehavior.Cascade);
             });
-
-
-
+            modelBuilder.Entity<Role>().Property(r => r.UpdatedDate);
+           
         }
     }
 }

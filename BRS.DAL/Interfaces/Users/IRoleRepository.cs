@@ -9,6 +9,7 @@ namespace BRS.DAL.Interfaces.Users
 {
     public interface IRoleRepository : IGenericRepository<Role>
     {
-        
+        Task<Role?> GetRoleWithUsersAsync(int roleId);
+        Task<bool> RoleTypeExistsAsync(string type);
     }
 }
