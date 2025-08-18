@@ -13,14 +13,12 @@ using BRS.DAL.Interfaces;
 using BRS.DAL.UnitOfWork;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Deployment
 // Load configuration
 builder.Configuration
     .SetBasePath(Directory.GetCurrentDirectory())
@@ -28,119 +26,26 @@ builder.Configuration
     .AddJsonFile($"appsettings.{builder.Environment.EnvironmentName}.json", optional: true)
     .AddEnvironmentVariables();
 
+// Log JWT config values
+Console.WriteLine($"Issuer: {builder.Configuration["Jwt:Issuer"]}");
+Console.WriteLine($"Audience: {builder.Configuration["Jwt:Audience"]}");
+Console.WriteLine($"SecretKey: {builder.Configuration["Jwt:SecretKey"]}");
+
 // SQL
-builder.Services.AddDbContext<BRS.DAL.Data.BRSDbContext>(options =>
+builder.Services.AddDbContext<BRSDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-// API Controllers
-builder.Services.AddControllers();
-builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen(swagger =>
-{
-    swagger.SwaggerDoc("v1", new OpenApiInfo { Title = "BRS Backend API", Version = "v1" });
-
-    // Configure Swagger to use JWT Authentication
-    swagger.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
-    {
-        Description = "JWT Authorization header using the Bearer scheme. Enter 'Bearer' [space] and then your token in the text input below.",
-        Name = "Authorization",
-        In = ParameterLocation.Header,
-        Type = SecuritySchemeType.ApiKey,
-        Scheme = "Bearer",
-        BearerFormat = "JWT"
-    });
-
-    swagger.AddSecurityRequirement(new OpenApiSecurityRequirement
-                {
-                    {
-                        new OpenApiSecurityScheme
-                        {
-                            Reference = new OpenApiReference
-                            {
-                                Type = ReferenceType.SecurityScheme,
-                                Id = "Bearer"
-                            }
-                        },
-                        Array.Empty<string>()
-                    }
-                });
-});
-
-var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
-builder.Services.AddDbContext<BRSDbContext>(options =>
-{
-    options.UseSqlServer(connectionString);
-});
-
-//builder.Services.AddIdentity<User, IdentityRole>()
-//.AddEntityFrameworkStores<BRSDbContext>();
-//.AddDefaultTokenProviders(); // will use it if i will implement forget password 
-
-// to enable that the attribute : // [Authorize] use the JWT token in check Authentication (default cookiee)
-// check the token
-// All work using a valid JWT
-builder.Services.AddAuthentication(options =>
-{
-    options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme; // use JWT token to authenticate (is it valid signature)
-    options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme; // redirect to the login again
-    options.DefaultScheme = JwtBearerDefaults.AuthenticationScheme; // use JWT token as default scheme
-}).AddJwtBearer(options =>
-{
-    options.SaveToken = true; // save the token in the request
-    options.RequireHttpsMetadata = true;
-    options.TokenValidationParameters = new Microsoft.IdentityModel.Tokens.TokenValidationParameters
-    {
-        ValidateIssuer = true, // check the issuer of the token
-        ValidateAudience = true, // check the audience of the token
-        ValidateLifetime = true, // check the lifetime of the token
-        ValidateIssuerSigningKey = true, // check the signature of the token
-        ValidIssuer = builder.Configuration["Jwt:Issuer"], // issuer of the token
-        ValidAudience = builder.Configuration["Jwt:Audience"], // audience of the token
-        IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["Jwt:SecretKey"])), // key to sign the token (reverse of the creat ion)
-        ClockSkew = TimeSpan.Zero, // No tolerance for clock skew - tokens must be exactly valid
-        RequireExpirationTime = true, // Token must have expiration time
-        RequireSignedTokens = true, // Token must be signed
-        ValidateTokenReplay = true // Prevent token replay attacks
-    };
-    
-    // Add events to log JWT validation
-    options.Events = new JwtBearerEvents
-    {
-        OnAuthenticationFailed = context =>
-        {
-            Console.WriteLine($"[JWT] Authentication failed: {context.Exception.Message}");
-            return Task.CompletedTask;
-        },
-        OnTokenValidated = context =>
-        {
-            Console.WriteLine($"[JWT] Token validated successfully for user: {context.Principal?.Identity?.Name}");
-            return Task.CompletedTask;
-        },
-        OnChallenge = context =>
-        {
-            Console.WriteLine($"[JWT] Challenge issued: {context.Error}, {context.ErrorDescription}");
-            return Task.CompletedTask;
-        }
-    };
-});
-
-
 // AutoMapper
-builder.Services.AddAutoMapper(typeof(BRS.BLL.Profiles.UserProfile).Assembly);
-builder.Services.AddAutoMapper(typeof(BRS.BLL.Profiles.TaskProfile).Assembly);
-builder.Services.AddAutoMapper(typeof(BRS.BLL.Profiles.StoryProfile).Assembly);
-builder.Services.AddAutoMapper(typeof(BRS.BLL.Profiles.RoleProfile).Assembly);
-builder.Services.AddAutoMapper(typeof(BRS.BLL.Profiles.ProjectMemberProfile).Assembly);
-builder.Services.AddAutoMapper(typeof(BRS.BLL.Profiles.ProjectStatusProfile).Assembly);
-builder.Services.AddAutoMapper(typeof(BRS.BLL.Profiles.ProjectProfile).Assembly);
-//builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
-//builder.Services.AddAutoMapper(typeof(RoleProfile).Assembly);
-//builder.Services.AddAutoMapper(typeof(UserProfile).Assembly);
+builder.Services.AddAutoMapper(typeof(UserProfile).Assembly);
+builder.Services.AddAutoMapper(typeof(TaskProfile).Assembly);
+builder.Services.AddAutoMapper(typeof(StoryProfile).Assembly);
+builder.Services.AddAutoMapper(typeof(RoleProfile).Assembly);
+builder.Services.AddAutoMapper(typeof(ProjectMemberProfile).Assembly);
+builder.Services.AddAutoMapper(typeof(ProjectStatusProfile).Assembly);
+builder.Services.AddAutoMapper(typeof(ProjectProfile).Assembly);
 
-// Register Unit of Work
+// Services
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
-
-// Register Services
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IRoleService, RoleService>();
 builder.Services.AddScoped<IUserService, UserService>();
@@ -152,32 +57,121 @@ builder.Services.AddScoped<IEmailService, EmailService>();
 builder.Services.AddScoped<ITaskService, TaskService>();
 builder.Services.AddHostedService<RefreshTokenCleanupService>();
 
-// Configurations
 builder.Services.Configure<EmailSettings>(builder.Configuration.GetSection("EmailSettings"));
+
+// JWT Authentication
+builder.Services.AddAuthentication(options =>
+{
+    options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+    options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+    options.DefaultScheme = JwtBearerDefaults.AuthenticationScheme;
+})
+.AddJwtBearer(options =>
+{
+    options.SaveToken = true;
+    options.RequireHttpsMetadata = true;
+    options.TokenValidationParameters = new TokenValidationParameters
+    {
+        ValidateIssuer = true,
+        ValidateAudience = true,
+        ValidateLifetime = true,
+        ValidateIssuerSigningKey = true,
+        ValidIssuer = builder.Configuration["Jwt:Issuer"],
+        ValidAudience = builder.Configuration["Jwt:Audience"],
+        IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["Jwt:SecretKey"] ?? "")),
+        ClockSkew = TimeSpan.Zero,
+        RequireExpirationTime = true,
+        RequireSignedTokens = true,
+        ValidateTokenReplay = true
+    };
+    options.Events = new JwtBearerEvents
+    {
+        OnAuthenticationFailed = context =>
+        {
+            Console.WriteLine($"[JWT] Authentication failed: {context.Exception.Message}");
+            return Task.CompletedTask;
+        },
+        OnTokenValidated = context =>
+        {
+            Console.WriteLine($"[JWT] Token validated for user: {context.Principal?.Identity?.Name}");
+            return Task.CompletedTask;
+        },
+        OnChallenge = context =>
+        {
+            Console.WriteLine($"[JWT] Challenge: {context.Error}, {context.ErrorDescription}");
+            return Task.CompletedTask;
+        }
+    };
+});
+
+// Swagger
+builder.Services.AddControllers();
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen(swagger =>
+{
+    swagger.SwaggerDoc("v1", new OpenApiInfo { Title = "BRS Backend API", Version = "v1" });
+    swagger.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+    {
+        Description = "JWT Authorization header using the Bearer scheme. Enter 'Bearer' [space] and then your token.",
+        Name = "Authorization",
+        In = ParameterLocation.Header,
+        Type = SecuritySchemeType.ApiKey,
+        Scheme = "Bearer",
+        BearerFormat = "JWT"
+    });
+    swagger.AddSecurityRequirement(new OpenApiSecurityRequirement
+    {
+        {
+            new OpenApiSecurityScheme
+            {
+                Reference = new OpenApiReference
+                {
+                    Type = ReferenceType.SecurityScheme,
+                    Id = "Bearer"
+                }
+            },
+            Array.Empty<string>()
+        }
+    });
+});
 
 var app = builder.Build();
 
-// Swagger (enabled in all environments)
-//app.UseSwagger();
-//app.UseSwaggerUI();
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
+//Global Exception Logging
+app.Use(async (context, next) =>
 {
-    app.UseSwagger();
-    app.UseSwaggerUI();
-}
+    try
+    {
+        await next();
+    }
+    catch (Exception ex)
+    {
+        Console.WriteLine($"[Global Exception] {ex.Message}");
+        await context.Response.WriteAsync("Internal Server Error: " + ex.Message);
+        throw;
+    }
+});
+
+// Swagger UI
+app.UseSwagger();
+app.UseSwaggerUI(c =>
+{
+    c.SwaggerEndpoint("/swagger/v1/swagger.json", "BRS Backend API V1");
+    c.RoutePrefix = "swagger";
+});
 
 app.UseHttpsRedirection();
 app.UseRouting();
 
-app.UseAuthentication(); // need to check JWT token
-
+app.UseAuthentication();
 app.UseAuthorization();
 
-// Map API routes
 app.MapControllers();
 
-// Optional: root redirect to Swagger
+//  Simple test endpoint
+app.MapGet("/test", () => "API is alive");
+
+// Optional: redirect root to Swagger
 app.MapGet("/", context =>
 {
     context.Response.Redirect("/swagger");
