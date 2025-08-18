@@ -10,16 +10,16 @@ namespace BRS.DAL.Repositories.Projects
 {
     public class ProjectMemberRepository : GenericRepository<ProjectMember>, IProjectMemberRepository
     {
-        private readonly AppDbContext _ctx;
-        public async Task<ProjectMember> GetByIdWithNamesAsync(int id)
+        private readonly Data.BRSDbContext _ctx;
+        public async Task<ProjectMember?> GetByIdWithNamesAsync(int id)
         {
-            return await _context.ProjectMembers
+            return await _ctx.ProjectMembers
                    .Include(pm => pm.Project)
                   .Include(pm => pm.User)
                   .FirstOrDefaultAsync(pm => pm.Id == id);
         }
 
-        public ProjectMemberRepository(AppDbContext ctx) : base(ctx) => _ctx = ctx;
+        public ProjectMemberRepository(Data.BRSDbContext ctx) : base(ctx) => _ctx = ctx;
 
         public Task<bool> ExistsAsync(int projectId, int userId)
             => _ctx.ProjectMembers.AnyAsync(pm => pm.ProjectId == projectId && pm.UserId == userId);
@@ -35,9 +35,9 @@ namespace BRS.DAL.Repositories.Projects
                              .AsNoTracking()
                              .ToListAsync();
         }
-        public async Task<ProjectMember> GetAsync(int id)
+        public async Task<ProjectMember?> GetAsync(int id)
         {
-            return await _context.ProjectMembers.FindAsync(id);
+            return await _ctx.ProjectMembers.FindAsync(id);
         }
         public async Task<List<Project>> GetProjectsByUserAsync(int userId)
         {
@@ -49,7 +49,7 @@ namespace BRS.DAL.Repositories.Projects
         }
         public async Task<IEnumerable<User>> GetUsersByProjectIdAsync(int projectId)
         {
-            return await _context.ProjectMembers
+            return await _ctx.ProjectMembers
                 .Where(pm => pm.ProjectId == projectId)
                 .Select(pm => pm.User)   // navigation property
                 .Include(u => u.Role)    // include Role if you have Role navigation

@@ -12,6 +12,6 @@ namespace BRS.DAL.Interfaces.Projects
         Task<List<User>> GetUsersByProjectAsync(int projectId);
         Task<IEnumerable<User>> GetUsersByProjectIdAsync(int projectId);
         Task<List<Project>> GetProjectsByUserAsync(int userId);
-        Task<ProjectMember> GetAsync(int id);
+        Task<ProjectMember?> GetAsync(int id);
     }
 }

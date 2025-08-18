@@ -1,5 +1,6 @@
 ﻿using BRS.BLL.DTOs.Project;
 using BRS.BLL.DTOs.ProjectMember;
+using BRS.BLL.Interfaces;
 using BRS.DAL.Interfaces;
 using BRS.DAL.Models;
 using System;
@@ -78,7 +79,7 @@ namespace BRS.BLL.Services.Projects
                 .FirstOrDefault(pm => pm.ProjectId == projectId && pm.UserId == userId);
             if (member != null)
             {
-                _unitOfWork.ProjectMembers.Delete(member);
+                _unitOfWork.ProjectMembers.DeleteAsync(member);
                 await _unitOfWork.CompleteAsync();
             }
         }

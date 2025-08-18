@@ -11,5 +11,6 @@ namespace BRS.DAL.Interfaces.Users
     {
         Task<Role?> GetRoleWithUsersAsync(int roleId);
         Task<bool> RoleTypeExistsAsync(string type);
+        Task<Role?> GetByTypeAsync(string type);
     }
 }

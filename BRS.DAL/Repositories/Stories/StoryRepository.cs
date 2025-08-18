@@ -8,9 +8,9 @@ using System.Threading.Tasks;
 
 namespace BRS.DAL.Repositories.Stories
 {
-    public class StoryRepository : GenericRepositoryNoBase<Story>, IStoryRepository
+    public class StoryRepository : GenericRepository<Story>, IStoryRepository
     {
-        public StoryRepository(AppDbContext context) : base(context)
+        public StoryRepository(Data.BRSDbContext context) : base(context)
         {
         }
         public async Task<IEnumerable<Story>> GetAllWithDetailsAsync()

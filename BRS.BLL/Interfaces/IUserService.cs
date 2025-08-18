@@ -4,6 +4,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using BRS.BLL.DTOs.Auth;
+using BRS.DAL.Models;
 
 namespace BRS.BLL.Interfaces
 {
@@ -13,8 +15,6 @@ namespace BRS.BLL.Interfaces
         Task<UserDto?> GetUserByIdAsync(int id);
         Task<UserDto> CreateUserAsync(UserDto dto);
         Task<bool> UpdateUserAsync(UserDto userDto, string? profilePicturePath);
-
-
         Task<bool> DeleteUserAsync(int id);
 
     }

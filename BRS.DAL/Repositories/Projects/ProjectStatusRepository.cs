@@ -13,7 +13,7 @@ namespace BRS.DAL.Repositories.Projects
 {
     public class ProjectStatusRepository : GenericRepository<ProjectStatus>, IProjectStatusRepository
     {
-        public ProjectStatusRepository(AppDbContext context) : base(context) { }
+        public ProjectStatusRepository(Data.BRSDbContext context) : base(context) { }
    
     }
 }

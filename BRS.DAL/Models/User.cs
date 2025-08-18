@@ -11,34 +11,28 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace BRS.DAL.Models
 {
-
-    public class User //: BaseEntity
+    public class User : BaseEntity
     {
-        public int Id { get; set; }
+        //public int Id { get; set; }
         public string Email { get; set; }
         public string Password { get; set; }
 
         //public string Role { get; set; }
 
         public int RoleId { get; set; } // FK
-
-        public string Username { get; set; } //= string.Empty;
-     
-        public string FirstName { get; set; } //= string.Empty;
-        public string LastName { get; set; } //= string.Empty;
+        public string Username { get; set; } = string.Empty;
+        public string FirstName { get; set; } = string.Empty;
+        public string LastName { get; set; } = string.Empty;
         
         [ForeignKey(nameof(RoleId))]
-        public Role Role { get; set; }// = new Role();
-        
+        public Role Role { get; set; }
         public string? ProfilePicturePath { get; set; }
-
-        public DateTime CreatedAt { get; set; }
-        public DateTime UpdatedAt { get; set; }
+        //public DateTime CreatedAt { get; set; }
+        //public DateTime UpdatedAt { get; set; }
         public bool IsDeleted { get; set; }
 
         // Navigation property for refresh tokens
         public virtual ICollection<RefreshToken> RefreshTokens { get; set; } = [];
-        
-         public ICollection<ProjectMember> ProjectMembers { get; set; } = new List<ProjectMember>();
+        public ICollection<ProjectMember> ProjectMembers { get; set; } = new List<ProjectMember>();
     }
 }

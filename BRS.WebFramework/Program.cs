@@ -1,80 +1,35 @@
 using AutoMapper;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.AspNetCore.Identity;
-using Microsoft.OpenApi.Models;
-using BRS.BLL.Services.Implements;
-using BRS.BLL.Services.Interfaces;
-using BRS.DAL.Models;
-using BRS.DAL.UnitOfWork.Implements;
-using BRS.DAL.UnitOfWork.Interfaces;
-
-using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.IdentityModel.Tokens;
-
-using System.Text;
 using BRS.BLL.Configurations;
-using BRS.BLL.Interfaces.Notifications;
-using BRS.BLL.Interfaces.Projects;
+using BRS.BLL.Interfaces;
+using BRS.BLL.Profiles;
+using BRS.BLL.Services.Auth;
 using BRS.BLL.Services.Notifications;
 using BRS.BLL.Services.Projects;
 using BRS.BLL.Services.Stories;
 using BRS.BLL.Services.Tasks;
 using BRS.BLL.Services.Users;
-using BRS.BLL.Interfaces;
 using BRS.DAL.Data;
 using BRS.DAL.Interfaces;
-using BRS.DAL.Interfaces.Projects;
-using BRS.DAL.Interfaces.Stories;
-using BRS.DAL.Repositories.Projects;
-using BRS.DAL.Repositories.Stories;
 using BRS.DAL.UnitOfWork;
-using DALContracts = BRS.DAL.Interfaces;
-
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.IdentityModel.Tokens;
+using Microsoft.OpenApi.Models;
+using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Load configuration
-builder.Configuration
-    .SetBasePath(Directory.GetCurrentDirectory())
-    .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)
-    .AddJsonFile($"appsettings.{builder.Environment.EnvironmentName}.json", optional: true)
-    .AddEnvironmentVariables();
+//// Load configuration
+//builder.Configuration
+//    .SetBasePath(Directory.GetCurrentDirectory())
+//    .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)
+//    .AddJsonFile($"appsettings.{builder.Environment.EnvironmentName}.json", optional: true)
+//    .AddEnvironmentVariables();
 
-// DbContext
-builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
-
-// AutoMapper
-builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
-builder.Services.AddAutoMapper(typeof(RoleProfile).Assembly);
-builder.Services.AddAutoMapper(typeof(UserProfile).Assembly);
-
-// Repositories
-builder.Services.AddScoped<IProjectRepository, ProjectRepository>();
-builder.Services.AddScoped<IProjectStatusRepository, ProjectStatusRepository>();
-builder.Services.AddScoped<IStoryRepository, StoryRepository>();
-
-builder.Services.AddScoped<IRoleService, RoleService>();
-builder.Services.AddScoped<IUserService, UserService>();
-builder.Services.AddScoped<ITaskService, TaskService>();
-
-builder.Services.AddScoped<IProjectMemberService, ProjectMemberService>();
-
-// UnitOfWork
-builder.Services.AddScoped<DALContracts.IUnitOfWork, UnitOfWork>();
-
-// Services
-builder.Services.AddScoped<IProjectService, ProjectService>();
-builder.Services.AddScoped<IProjectStatusService, ProjectStatusService>();
-builder.Services.AddScoped<IStoryService, StoryService>();
-builder.Services.AddScoped<IRoleService, RoleService>();
-builder.Services.AddScoped<IUserService, UserService>();
-builder.Services.AddScoped<IEmailService, EmailService>();
-
-// Configurations
-builder.Services.Configure<EmailSettings>(builder.Configuration.GetSection("EmailSettings"));
+//// DbContext
+//builder.Services.AddDbContext<BRS.DAL.Data.BRSDbContext>(options =>
+//    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 // API Controllers
 builder.Services.AddControllers();
@@ -117,8 +72,8 @@ builder.Services.AddDbContext<BRSDbContext>(options =>
 });
 
 //builder.Services.AddIdentity<User, IdentityRole>()
-    //.AddEntityFrameworkStores<BRSDbContext>();
-    //.AddDefaultTokenProviders(); // will use it if i will implement forget password 
+//.AddEntityFrameworkStores<BRSDbContext>();
+//.AddDefaultTokenProviders(); // will use it if i will implement forget password 
 
 // to enable that the attribute : // [Authorize] use the JWT token in check Authentication (default cookiee)
 // check the token
@@ -168,24 +123,48 @@ builder.Services.AddAuthentication(options =>
     };
 });
 
+
+// AutoMapper
 builder.Services.AddAutoMapper(typeof(BRS.BLL.Profiles.UserProfile).Assembly);
+builder.Services.AddAutoMapper(typeof(BRS.BLL.Profiles.TaskProfile).Assembly);
+builder.Services.AddAutoMapper(typeof(BRS.BLL.Profiles.StoryProfile).Assembly);
+builder.Services.AddAutoMapper(typeof(BRS.BLL.Profiles.RoleProfile).Assembly);
+builder.Services.AddAutoMapper(typeof(BRS.BLL.Profiles.ProjectMemberProfile).Assembly);
+builder.Services.AddAutoMapper(typeof(BRS.BLL.Profiles.ProjectStatusProfile).Assembly);
+builder.Services.AddAutoMapper(typeof(BRS.BLL.Profiles.ProjectProfile).Assembly);
 //builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
-//builder.Services.AddAutoMapper(typeof(Program).Assembly);
+//builder.Services.AddAutoMapper(typeof(RoleProfile).Assembly);
+//builder.Services.AddAutoMapper(typeof(UserProfile).Assembly);
 
 // Register Unit of Work
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 
-// Register services
+// Register Services
 builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<IRoleService, RoleService>();
 builder.Services.AddScoped<IUserService, UserService>();
-
+builder.Services.AddScoped<IProjectService, ProjectService>();
+builder.Services.AddScoped<IProjectStatusService, ProjectStatusService>();
+builder.Services.AddScoped<IProjectMemberService, ProjectMemberService>();
+builder.Services.AddScoped<IStoryService, StoryService>();
+builder.Services.AddScoped<IEmailService, EmailService>();
+builder.Services.AddScoped<ITaskService, TaskService>();
 builder.Services.AddHostedService<RefreshTokenCleanupService>();
+
+// Configurations
+builder.Services.Configure<EmailSettings>(builder.Configuration.GetSection("EmailSettings"));
 
 var app = builder.Build();
 
 // Swagger (enabled in all environments)
-app.UseSwagger();
-app.UseSwaggerUI();
+//app.UseSwagger();
+//app.UseSwaggerUI();
+// Configure the HTTP request pipeline.
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI();
+}
 
 app.UseHttpsRedirection();
 app.UseRouting();

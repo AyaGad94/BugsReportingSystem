@@ -1,5 +1,5 @@
 ﻿using BRS.BLL.DTOs.ProjectMember;
-using BRS.BLL.Services.Projects;
+using BRS.BLL.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
 

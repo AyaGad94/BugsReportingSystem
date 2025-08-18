@@ -1,5 +1,5 @@
-﻿using BRS.BLL.Services.Implements;
-using BRS.BLL.Services.Interfaces;
+﻿using BRS.BLL.Interfaces;
+using BRS.BLL.Services;
 using BRS.DAL.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;

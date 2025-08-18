@@ -3,6 +3,7 @@ using System.Threading.Tasks;
 using AutoMapper;
 using BRS.DAL.Interfaces;
 using BRS.BLL.DTOs.Tasks;
+using BRS.BLL.Interfaces;
 
 namespace BRS.BLL.Services.Tasks
 {
@@ -47,7 +48,7 @@ namespace BRS.BLL.Services.Tasks
             if (existingTask == null) return false;
 
             _mapper.Map(dto, existingTask);
-            _unitOfWork.Tasks.Update(existingTask);
+            _unitOfWork.Tasks.UpdateAsync(existingTask);
             await _unitOfWork.CompleteAsync();
             return true;
         }
@@ -57,7 +58,7 @@ namespace BRS.BLL.Services.Tasks
             var existingTask = await _unitOfWork.Tasks.GetByIdAsync(id);
             if (existingTask == null) return false;
 
-            _unitOfWork.Tasks.Delete(existingTask);
+            _unitOfWork.Tasks.DeleteAsync(existingTask);
             await _unitOfWork.CompleteAsync();
             return true;
         }

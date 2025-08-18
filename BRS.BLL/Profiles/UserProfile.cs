@@ -1,6 +1,6 @@
 using AutoMapper;
 using BRS.BLL.DTOs.Auth;
-using BRS.BLL.DTOs.User;
+using BRS.BLL.DTOs.Users;
 using BRS.DAL.Models;
 
 namespace BRS.BLL.Profiles
@@ -13,7 +13,7 @@ namespace BRS.BLL.Profiles
             CreateMap<RegisterDto, User>()
                 .ForMember(dest => dest.Id, opt => opt.Ignore())
                 .ForMember(dest => dest.RoleId, opt => opt.Ignore()) // Let the service handle this
-                .ForMember(dest => dest.UserRole, opt => opt.Ignore())
+                .ForMember(dest => dest.Role, opt => opt.Ignore())
                 .ForMember(dest => dest.CreatedAt, opt => opt.MapFrom(src => DateTime.UtcNow))
                 .ForMember(dest => dest.UpdatedAt, opt => opt.MapFrom(src => DateTime.UtcNow))
                 .ForMember(dest => dest.IsDeleted, opt => opt.MapFrom(src => false))
@@ -21,7 +21,7 @@ namespace BRS.BLL.Profiles
 
             // User -> UserDto mapping
             CreateMap<User, UserDto>()
-                .ForMember(dest => dest.RoleName, opt => opt.MapFrom(src => src.UserRole.Type));
+                .ForMember(dest => dest.RoleName, opt => opt.MapFrom(src => src.Role.Type));
 
             // UserDto -> User mapping (for reverse operations)
             CreateMap<UserDto, User>()
@@ -29,6 +29,9 @@ namespace BRS.BLL.Profiles
                 .ForMember(dest => dest.CreatedAt, opt => opt.Ignore())
                 .ForMember(dest => dest.UpdatedAt, opt => opt.Ignore())
                 .ForMember(dest => dest.IsDeleted, opt => opt.Ignore());
+
+            //// Mapping from Entity to DTO and back
+            //CreateMap<User, UserDto>().ReverseMap();
         }
     }
 }

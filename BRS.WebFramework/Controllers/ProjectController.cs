@@ -1,6 +1,5 @@
 ﻿using BRS.BLL.DTOs.Project;
 using BRS.BLL.Interfaces;
-using BRS.BLL.Interfaces.Projects;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BRS.WebFramework.Controllers

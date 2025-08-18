@@ -1,7 +1,7 @@
 ﻿using AutoMapper;
 using BRS.BLL.DTOs.ProjectStatus;
 using BRS.DAL.Interfaces;
-using BRS.BLL.Interfaces.Projects;
+using BRS.BLL.Interfaces;
 
 namespace BRS.BLL.Services.Projects
 {
@@ -42,7 +42,7 @@ namespace BRS.BLL.Services.Projects
             if (entity == null) return null;
 
             _mapper.Map(dto, entity);
-            _unitOfWork.ProjectStatuses.Update(entity);
+            _unitOfWork.ProjectStatuses.UpdateAsync(entity);
             await _unitOfWork.CompleteAsync();
             return _mapper.Map<ProjectStatusDto>(entity);
         }
@@ -52,7 +52,7 @@ namespace BRS.BLL.Services.Projects
             var entity = await _unitOfWork.ProjectStatuses.GetByIdAsync(id);
             if (entity == null) return false;
 
-            _unitOfWork.ProjectStatuses.Delete(entity);
+            _unitOfWork.ProjectStatuses.DeleteAsync(entity);
             await _unitOfWork.CompleteAsync();
             return true;
         }

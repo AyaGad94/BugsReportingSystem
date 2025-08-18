@@ -7,9 +7,6 @@ namespace BRS.DAL.Interfaces.Stories
 {
     public interface IStoryRepository : IGenericRepository<Story>
     {
-        IQueryable<Story> GetQueryable();
-        Task SaveChangesAsync();
-
         Task<IEnumerable<Story>> GetAllWithDetailsAsync();
         Task<Story?> GetByIdWithDetailsAsync(int id);
     }

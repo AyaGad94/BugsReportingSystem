@@ -1,6 +1,6 @@
 ﻿using AutoMapper;
 using BRS.BLL.DTOs.Auth;
-using BRS.BLL.Services.Interfaces;
+using BRS.BLL.Interfaces;
 using BRS.DAL.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;

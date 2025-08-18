@@ -10,7 +10,7 @@ namespace BRS.DAL.Repositories.Tasks
 {
     public class TaskRepository : GenericRepository<TaskEntity>, ITaskRepository
     {
-        public TaskRepository(AppDbContext context) : base(context) { }
+        public TaskRepository(Data.BRSDbContext context) : base(context) { }
 
         public async Task<IEnumerable<TaskEntity>> GetAllWithDetailsAsync()
         {

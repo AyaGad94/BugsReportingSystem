@@ -1,0 +1,215 @@
+﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using BRS.DAL.Models;
+
+namespace BRS.DAL.Data
+{
+    public class BRSDbContext : DbContext
+    {
+        public BRSDbContext()
+        {
+        }
+        public BRSDbContext(DbContextOptions<BRSDbContext> options) : base(options)
+        {
+        }
+        public virtual DbSet<RefreshToken> RefreshTokens { get; set; } = null!;
+        public virtual DbSet<Role> Roles { get; set; } = null!;
+        public virtual DbSet<User> Users { get; set; }
+        public DbSet<Project> Projects { get; set; }
+        public DbSet<ProjectMember> ProjectMembers { get; set; } = null!;
+        public DbSet<ProjectStatus> ProjectStatuses { get; set; }
+        public DbSet<StoryStatus> StoryStatuses { get; set; }
+        public DbSet<Story> Stories { get; set; }
+        public DbSet<Priority> Priorities { get; set; }
+        public DbSet<TaskEntity> Tasks { get; set; }
+       
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+
+            modelBuilder.Entity<RefreshToken>(entity =>
+            {
+                entity.HasKey(e => e.Id);
+                entity.Property(e => e.Id).HasMaxLength(450);
+                entity.Property(e => e.Token)
+                    .IsRequired()
+                    .HasMaxLength(500)
+                    .HasColumnName("token");
+                entity.Property(e => e.UserId).IsRequired().HasColumnName("user_id");
+                entity.Property(e => e.ExpiryDate)
+                    .HasPrecision(0)
+                    .HasColumnName("expiry_date");
+                entity.Property(e => e.IsUsed).HasColumnName("is_used");
+                entity.Property(e => e.IsRevoked).HasColumnName("is_revoked");
+                entity.Property(e => e.CreatedDate)
+                    .HasPrecision(0)
+                    .HasDefaultValueSql("(sysutcdatetime())")
+                    .HasColumnName("created_date");
+                entity.Property(e => e.RevokedDate)
+                    .HasPrecision(0)
+                    .HasColumnName("revoked_date");
+                entity.Property(e => e.RevokedBy)
+                    .HasMaxLength(500)
+                    .HasColumnName("revoked_by");
+                entity.Property(e => e.ReplacedByToken)
+                    .HasMaxLength(500)
+                    .HasColumnName("replaced_by_token");
+                entity.Property(e => e.ReasonRevoked)
+                    .HasMaxLength(500)
+                    .HasColumnName("reason_revoked");
+                //entity.Property(e => e.IsExpired)
+                //    .HasComputedColumnSql("CASE WHEN [expiry_date] <= SYSDATETIME() THEN 1 ELSE 0 END")
+                //    .HasColumnName("is_expired");
+
+                entity.HasOne(e => e.User).WithMany(u => u.RefreshTokens)
+                    .HasForeignKey(e => e.UserId)
+                    .HasConstraintName("FK_RefreshTokens_Users");
+            });
+
+            modelBuilder.Entity<User>(entity =>
+            {
+                entity.HasKey(e => e.Id);
+                entity.HasIndex(e => e.Email, "UQ_Users_Email").IsUnique();
+                entity.Property(e => e.Id).HasColumnName("user_id");
+                entity.Property(e => e.CreatedAt)
+                    .HasPrecision(0)
+                    .HasDefaultValueSql("(sysutcdatetime())")
+                    .HasColumnName("created_at");
+                entity.Property(e => e.Email)
+                    .HasMaxLength(100)
+                    .HasColumnName("email");
+                entity.Property(e => e.FirstName)
+                    .HasMaxLength(50)
+                    .HasColumnName("fname");
+                entity.Property(e => e.IsDeleted).HasColumnName("is_deleted");
+                entity.Property(e => e.LastName)
+                    .HasMaxLength(50)
+                    .HasColumnName("lname");
+                entity.Property(e => e.Password)
+                    .HasMaxLength(255)
+                    .HasColumnName("password");
+                entity.Property(e => e.RoleId)
+                    .HasColumnName("role_id");
+                entity.Property(e => e.UpdatedAt)
+                    .HasPrecision(0)
+                    .HasDefaultValueSql("(sysutcdatetime())")
+                    .HasColumnName("updated_at");
+                entity.HasOne(e => e.Role)
+                .WithMany(r => r.Users)
+                .HasForeignKey(e => e.RoleId);
+            });
+
+            modelBuilder.Entity<Role>(entity =>
+            {
+                entity.HasKey(e => e.Id);
+                entity.Property(e => e.Type).IsRequired().HasMaxLength(50);
+                entity.Property(e => e.Description).HasMaxLength(200);
+                entity.Property(e => e.CreatedAt).HasDefaultValueSql("(sysutcdatetime())");
+            });
+            //modelBuilder.Entity<Role>().Property(r => r.UpdatedDate);
+
+            modelBuilder.Entity<Story>(entity =>
+            {
+                entity.ToTable("Stories");
+
+                entity.HasKey(e => e.Id);
+
+                entity.Property(e => e.Name).IsRequired();
+                entity.Property(e => e.Description).IsRequired();
+
+                entity.HasOne(e => e.Project)
+                      .WithMany(p => p.Stories)
+                      .HasForeignKey(e => e.ProjectId)
+                      .OnDelete(DeleteBehavior.Cascade);
+
+                entity.HasOne(e => e.Status)
+                      .WithMany()
+                      .HasForeignKey(e => e.StatusId)
+                      .OnDelete(DeleteBehavior.Cascade);
+
+                modelBuilder.Entity<User>()
+              .HasKey(u => u.Id);
+
+                modelBuilder.Entity<Role>()
+                    .HasKey(r => r.Id);
+
+                modelBuilder.Entity<User>()
+                .HasOne(u => u.Role)
+                .WithMany(r => r.Users)
+                .HasForeignKey(u => u.RoleId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+                modelBuilder.Entity<User>(entity =>
+                {
+                    entity.Property(e => e.CreatedAt);
+                    entity.Property(e => e.UpdatedAt);
+                });
+            });
+
+            modelBuilder.Entity<StoryStatus>().HasData(
+                new StoryStatus { Id = 1, Name = "New" },
+                new StoryStatus { Id = 2, Name = "In Progress" },
+                new StoryStatus { Id = 3, Name = "Completed" });
+
+            modelBuilder.Entity<Priority>().HasData(
+             new Priority { Id = 1, Name = "High", CreatedAt = new DateTime(2025, 8, 13) },
+             new Priority { Id = 2, Name = "Medium", CreatedAt = new DateTime(2025, 8, 13) },
+             new Priority { Id = 3, Name = "Low", CreatedAt = new DateTime(2025, 8, 13) });
+
+            // Seed Roles data
+            modelBuilder.Entity<Role>().HasData(
+                new Role { Id = 1, Type = "Admin", Description = "Administrator role with full access", CreatedAt = new DateTime(2025, 8, 18) },
+                new Role { Id = 2, Type = "(Developer", Description = "Developer role - Standard role", CreatedAt = new DateTime(2025, 8, 18) },
+                new Role { Id = 3, Type = "Tester", Description = " Tester role", CreatedAt = new DateTime(2025, 8, 18) }
+            );
+
+            modelBuilder.Entity<TaskEntity>(entity =>
+            {
+                entity.HasOne(t => t.Story)
+                      .WithMany()
+                      .HasForeignKey(t => t.StoryId)
+                      .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(t => t.User)
+                      .WithMany()
+                      .HasForeignKey(t => t.UserId)
+                      .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(t => t.Priority)
+                      .WithMany()
+                      .HasForeignKey(t => t.PriorityId)
+                      .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(t => t.ProjectStatus)
+                      .WithMany()
+                      .HasForeignKey(t => t.ProjectStatusId)
+                      .OnDelete(DeleteBehavior.Restrict);
+            });
+
+            modelBuilder.Entity<ProjectMember>(entity =>
+            {
+                entity.ToTable("ProjectMembers");
+                entity.HasKey(pm => pm.Id);
+
+                entity.HasIndex(pm => new { pm.ProjectId, pm.UserId })
+                      .IsUnique();
+
+                entity.HasOne(pm => pm.Project)
+                      .WithMany(p => p.ProjectMembers) // ensure Project has a collection property
+                      .HasForeignKey(pm => pm.ProjectId)
+                      .OnDelete(DeleteBehavior.Cascade);
+
+                entity.HasOne(pm => pm.User)
+                      .WithMany(u => u.ProjectMembers) // ensure User has a collection property
+                      .HasForeignKey(pm => pm.UserId)
+                      .OnDelete(DeleteBehavior.Cascade);
+            });  
+        }
+    }
+}

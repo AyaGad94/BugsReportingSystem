@@ -1,7 +1,6 @@
 ﻿using AutoMapper;
 using BRS.BLL.DTOs.Project;
-using BRS.BLL.Interfaces.Notifications; //  Needed for IEmailService
-using BRS.BLL.Interfaces.Projects;
+using BRS.BLL.Interfaces;
 using BRS.DAL.Interfaces;
 using BRS.DAL.Interfaces.Projects;
 using BRS.DAL.Models;
@@ -12,7 +11,6 @@ namespace BRS.BLL.Services.Projects
     public class ProjectService : IProjectService
     {
         private readonly IUnitOfWork _unitOfWork;
-        private readonly IProjectRepository _projectRepository;
         private readonly IMapper _mapper;
         private readonly IEmailService _emailService; //  Injected email service
 
@@ -46,9 +44,9 @@ namespace BRS.BLL.Services.Projects
 
             var now = DateTime.UtcNow;
             project.CreatedBy = "system";
-            project.CreatedDate = now;
+            project.CreatedAt = now;
             project.UpdatedBy = "system";
-            project.UpdatedDate = now;
+            project.UpdatedAt = now;
 
             await _unitOfWork.Projects.AddAsync(project);
             await _unitOfWork.CompleteAsync();
@@ -71,9 +69,9 @@ namespace BRS.BLL.Services.Projects
             _mapper.Map(projectDto, project);
 
             project.UpdatedBy = "system";
-            project.UpdatedDate = DateTime.UtcNow;
+            project.UpdatedAt = DateTime.UtcNow;
 
-            _unitOfWork.Projects.Update(project);
+            _unitOfWork.Projects.UpdateAsync(project);
             await _unitOfWork.CompleteAsync();
 
             return true;
@@ -91,7 +89,7 @@ namespace BRS.BLL.Services.Projects
             if (project == null)
                 return false;
 
-            _unitOfWork.Projects.Delete(project);
+            _unitOfWork.Projects.DeleteAsync(project);
             await _unitOfWork.CompleteAsync();
 
             return true;
@@ -99,10 +97,8 @@ namespace BRS.BLL.Services.Projects
 
         public async Task<IEnumerable<ProjectDto>> GetProjectsForUserAsync(int userId)
         {
-            var projects = await _unitOfWork.ProjectRepository.GetProjectsForUserAsync(userId);
+            var projects = await _unitOfWork.Projects.GetProjectsForUserAsync(userId);
             return _mapper.Map<IEnumerable<ProjectDto>>(projects);
         }
-
-
     }
 }

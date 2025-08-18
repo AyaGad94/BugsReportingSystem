@@ -13,16 +13,13 @@ namespace BRS.DAL.Repositories.Projects
 {
     public class ProjectRepository : GenericRepository<Project>, IProjectRepository
     {
-        public ProjectRepository(AppDbContext context) : base(context) { }
+        public ProjectRepository(Data.BRSDbContext context) : base(context) { }
 
         public async Task<IEnumerable<Project>> GetProjectsWithStatusAsync()
         {
             return await _dbSet.Include(p => p.ProjectStatus).ToListAsync();//Gets all projects Includes their related ProjectStatus (joined using foreign key Project.ProjectStatusId)
         }
-        public async Task<Project> FirstOrDefaultAsync(Expression<Func<Project, bool>> predicate)
-        {
-            return await _context.Projects.FirstOrDefaultAsync(predicate);
-        }
+
         //public async Task<IEnumerable<Project>> GetProjectsForUserAsync(int userId)
         //{
         //    return await _context.Projects

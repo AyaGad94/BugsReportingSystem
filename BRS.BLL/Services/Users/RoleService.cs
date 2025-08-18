@@ -47,7 +47,7 @@ namespace BRS.BLL.Services.Users
             if (role == null) return false;
 
             _mapper.Map(roleDto, role);
-            _unitOfWork.Roles.Update(role);
+            _unitOfWork.Roles.UpdateAsync(role);
             return await _unitOfWork.CompleteAsync() > 0;
         }
 
@@ -56,12 +56,8 @@ namespace BRS.BLL.Services.Users
             var role = await _unitOfWork.Roles.GetByIdAsync(id);
             if (role == null) return false;
 
-            _unitOfWork.Roles.Delete(role);
+            _unitOfWork.Roles.DeleteAsync(role);
             return await _unitOfWork.CompleteAsync() > 0;
         }
-
-
-
-
     }
 }

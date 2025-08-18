@@ -1,5 +1,5 @@
 ﻿using BRS.BLL.Configurations;
-using BRS.BLL.Interfaces.Notifications;
+using BRS.BLL.Interfaces;
 using MailKit.Net.Smtp;
 using Microsoft.Extensions.Options;
 using MimeKit;

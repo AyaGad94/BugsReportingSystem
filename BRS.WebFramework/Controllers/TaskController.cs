@@ -1,8 +1,8 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using BRS.BLL.Services.Tasks;
 using BRS.BLL.DTOs.Tasks;
+using BRS.BLL.Interfaces;
 
 namespace BRS.API.Controllers
 {
