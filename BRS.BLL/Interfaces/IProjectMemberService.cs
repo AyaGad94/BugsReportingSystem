@@ -7,7 +7,8 @@ namespace BRS.BLL.Interfaces
 {
     public interface IProjectMemberService
     {
-        Task AssignByNamesAsync(ProjectMemberAssignDto dto);
+        Task<ProjectMemberDto> AssignUserAsync(ProjectMemberDto dto);
+        Task<ProjectMemberUserDto> AssignByNamesAsync(ProjectMemberAssignDto dto);
         Task RemoveAsync(int projectId, int userId);
         Task<List<ProjectMemberDto>> GetMembersAsync(int projectId);
         Task<List<ProjectMemberDto>> GetAllMembersAsync();

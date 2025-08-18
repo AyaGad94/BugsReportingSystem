@@ -32,12 +32,11 @@ namespace BRS.WebFramework.Controllers
             return Ok(users);
         }
 
-        // POST: api/ProjectMembers/assign
         [HttpPost("assign")]
         public async Task<IActionResult> Assign(ProjectMemberAssignDto dto)
         {
-            await _projectMemberService.AssignByNamesAsync(dto);
-            return Ok(new { message = "User assigned successfully" });
+            var result = await _projectMemberService.AssignByNamesAsync(dto);
+            return Ok(result);
         }
 
         // DELETE: api/ProjectMembers/{projectId}/{userId}

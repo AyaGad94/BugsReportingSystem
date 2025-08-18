@@ -1,4 +1,5 @@
-﻿using BRS.BLL.DTOs.Project;
+﻿using AutoMapper;
+using BRS.BLL.DTOs.Project;
 using BRS.BLL.DTOs.ProjectMember;
 using BRS.BLL.Interfaces;
 using BRS.DAL.Interfaces;
@@ -13,12 +14,25 @@ namespace BRS.BLL.Services.Projects
     public class ProjectMemberService : IProjectMemberService
     {
         private readonly IUnitOfWork _unitOfWork;
+        private readonly IMapper _mapper;
 
         public ProjectMemberService(IUnitOfWork unitOfWork)
         {
             _unitOfWork = unitOfWork;
         }
+    
+        public async Task<ProjectMemberDto> AssignUserAsync(ProjectMemberDto dto)
+        {
+            var projectMember = _mapper.Map<ProjectMember>(dto);
 
+            await _unitOfWork.ProjectMembers.AddAsync(projectMember);
+            await _unitOfWork.CompleteAsync();
+
+            // reload with Project & User
+            var result = await _unitOfWork.ProjectMembers.GetWithDetailsAsync(projectMember.Id);
+
+            return _mapper.Map<ProjectMemberDto>(result);
+        }
         public async Task<List<ProjectMemberDto>> GetAllMembersAsync()
         {
 
@@ -45,7 +59,9 @@ namespace BRS.BLL.Services.Projects
             return result;
         }
 
-        public async Task AssignByNamesAsync(ProjectMemberAssignDto dto)
+
+       
+        public async Task<ProjectMemberUserDto> AssignByNamesAsync(ProjectMemberAssignDto dto)
         {
             var project = (await _unitOfWork.Projects.GetAllAsync())
                 .FirstOrDefault(p => p.Name.Equals(dto.ProjectName, StringComparison.OrdinalIgnoreCase));
@@ -71,7 +87,19 @@ namespace BRS.BLL.Services.Projects
 
             await _unitOfWork.ProjectMembers.AddAsync(projectMember);
             await _unitOfWork.CompleteAsync();
+
+            // Build the user response
+            var role = await _unitOfWork.Roles.GetByIdAsync(user.RoleId);
+
+            return new ProjectMemberUserDto
+            {
+                UserId = user.Id,
+                Username = user.Username,
+                Email = user.Email,
+                RoleName = role?.Type
+            };
         }
+
 
         public async Task RemoveAsync(int projectId, int userId)
         {

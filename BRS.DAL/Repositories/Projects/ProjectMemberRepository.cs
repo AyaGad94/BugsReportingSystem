@@ -19,6 +19,15 @@ namespace BRS.DAL.Repositories.Projects
                   .FirstOrDefaultAsync(pm => pm.Id == id);
         }
 
+        public async Task<ProjectMember> GetWithDetailsAsync(int id)
+        {
+            return await _context.ProjectMembers
+                .Include(pm => pm.Project)
+                .Include(pm => pm.User)
+                .FirstOrDefaultAsync(pm => pm.Id == id);
+        }
+
+
         public ProjectMemberRepository(Data.BRSDbContext ctx) : base(ctx) => _ctx = ctx;
 
         public Task<bool> ExistsAsync(int projectId, int userId)

@@ -18,6 +18,13 @@ namespace BRS.BLL.Profiles
             CreateMap<ProjectMemberCreateDto, ProjectMember>();
             CreateMap<User, ProjectMemberUserDto>()
                 .ForMember(dest => dest.RoleName, opt => opt.MapFrom(src => src.Role.Type));
+
+            CreateMap<ProjectMember, ProjectMemberDto>()
+             .ForMember(dest => dest.ProjectName, opt => opt.MapFrom(src => src.Project.Name))
+             .ForMember(dest => dest.UserName, opt => opt.MapFrom(src => src.User.Username));
+
+            CreateMap<ProjectMemberDto, ProjectMember>();
+
         }
 
     }
