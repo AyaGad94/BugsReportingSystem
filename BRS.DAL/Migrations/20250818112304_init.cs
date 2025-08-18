@@ -276,6 +276,16 @@ namespace BRS.DAL.Migrations
                 });
 
             migrationBuilder.InsertData(
+                table: "ProjectStatuses",
+                columns: new[] { "Id", "CreatedAt", "CreatedBy", "Name", "UpdatedAt", "UpdatedBy" },
+                values: new object[,]
+                {
+                    { 1, new DateTime(2025, 8, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "Delivered", null, null },
+                    { 2, new DateTime(2025, 8, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "In Progress", null, null },
+                    { 3, new DateTime(2025, 8, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "Canceled", null, null }
+                });
+
+            migrationBuilder.InsertData(
                 table: "Roles",
                 columns: new[] { "Id", "CreatedAt", "CreatedBy", "Description", "Type", "UpdatedAt", "UpdatedBy" },
                 values: new object[,]
