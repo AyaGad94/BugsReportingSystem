@@ -9,4 +9,5 @@ public class Story
     public int StatusId { get; set; }
     public Project Project { get; set; } = null!;
     public StoryStatus Status { get; set; } = null!;
+    public ICollection<Bug> Bugs { get; set; }
 }

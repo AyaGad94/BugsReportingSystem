@@ -5,8 +5,8 @@ namespace BRS.DAL.Models
 {
     public class Project : BaseEntity
     {
-        public string Name { get; set; }
-        public string Description { get; set; }
+        public string Name { get; set; } = null!;
+        public string Description { get; set; } = null!;
         public int ProjectStatusId { get; set; }
         public ProjectStatus ProjectStatus { get; set; } = null!;
         public ICollection<Story> Stories { get; set; } = new List<Story>();
