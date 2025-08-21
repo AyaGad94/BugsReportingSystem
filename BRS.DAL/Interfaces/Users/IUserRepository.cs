@@ -14,6 +14,7 @@ namespace BRS.DAL.Interfaces.Users
         Task<User?> GetByEmailAsync(string email);
         Task<bool> IsEmailExistsAsync(string email);
         Task<IEnumerable<User>> GetUsersByRoleAsync(string roleType);
+        Task<bool> ChangePasswordAsync(int id, string newPassword);
     }
 }
    

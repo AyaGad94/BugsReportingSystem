@@ -165,6 +165,12 @@ namespace BRS.DAL.Data
              new Priority { Id = 2, Name = "Medium", CreatedAt = new DateTime(2025, 8, 13) },
              new Priority { Id = 3, Name = "Low", CreatedAt = new DateTime(2025, 8, 13) });
 
+            modelBuilder.Entity<ProjectStatus>().HasData(
+                new ProjectStatus { Id = 1, Name = "Delivered", CreatedAt = new DateTime(2025, 8, 18) },
+                new ProjectStatus { Id = 2, Name = "In Progress", CreatedAt = new DateTime(2025, 8, 18) },
+                new ProjectStatus { Id = 3, Name = "Canceled", CreatedAt = new DateTime(2025, 8, 18) }
+            );
+
             // Seed Roles data
             modelBuilder.Entity<Role>().HasData(
                 new Role { Id = 1, Type = "Admin", Description = "Administrator role with full access", CreatedAt = new DateTime(2025, 8, 18) },

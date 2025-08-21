@@ -22,15 +22,11 @@ namespace BRS.BLL.Services.Auth
         private readonly IConfiguration _configuration;
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
-        private readonly ConcurrentDictionary<string, DateTime> _blacklistedTokens = new();
-        private readonly Timer _cleanupTimer;
-
         public AuthService(IConfiguration configuration, IUnitOfWork unitOfWork, IMapper mapper)
         {
             _configuration = configuration;
             _unitOfWork = unitOfWork;
             _mapper = mapper;
-            _cleanupTimer = new Timer(_ => CleanupExpiredTokens(), null, TimeSpan.Zero, TimeSpan.FromHours(1));
         }
 
         ///*** Authentication ***///
@@ -80,6 +76,39 @@ namespace BRS.BLL.Services.Auth
                 return null;
 
             return user;
+        }
+
+        public async Task<bool> ChangePasswordAsync(int id, ChangePasswordDto changePasswordDto)
+        {
+            try
+            {
+                await _unitOfWork.BeginTransactionAsync();
+                var user = await _unitOfWork.Users.GetByIdAsync(id);
+                if (user == null )
+                {
+                    await _unitOfWork.RollbackTransactionAsync();
+                    throw new KeyNotFoundException("User not found.");
+                    //return false; // User not found
+                }
+                // Verify current password
+                if (!VerifyPasswordHash(changePasswordDto.OldPassword, user.Password))
+                {
+                    await _unitOfWork.RollbackTransactionAsync();
+                    throw new UnauthorizedAccessException("Current password is incorrect.");
+                    //return false; // Current password is incorrect
+                }
+                // Hash the new password and update
+                user.Password = HashPassword(changePasswordDto.NewPassword);
+                await _unitOfWork.Users.UpdateAsync(user);
+                await _unitOfWork.SaveChangesAsync();
+                await _unitOfWork.CommitTransactionAsync();
+                return true;
+            }
+            catch
+            {
+                await _unitOfWork.RollbackTransactionAsync();
+                throw;
+            }
         }
 
         ///*** Password Hashing and Verification ***///
@@ -376,27 +405,6 @@ namespace BRS.BLL.Services.Auth
             {
                 await _unitOfWork.RollbackTransactionAsync();
                 return false;
-            }
-        }
-
-        ///*** Token Black list Service ***///
-        public void BlacklistToken(string token, DateTime expiry)
-        {
-            _blacklistedTokens.TryAdd(token, expiry);
-        }
-
-        public bool IsBlacklisted(string token)
-        {
-            return _blacklistedTokens.ContainsKey(token);
-        }
-
-        public void CleanupExpiredTokens()
-        {
-            var now = DateTime.UtcNow;
-
-            foreach (var token in _blacklistedTokens.Where(p => p.Value < now).Select(p => p.Key).ToList())
-            {
-                _blacklistedTokens.TryRemove(token, out _);
             }
         }
     }
