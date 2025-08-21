@@ -121,7 +121,18 @@ namespace BRS.WebFramework
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen(c =>
             {
-                c.SwaggerDoc("v1", new OpenApiInfo { Title = "BRS Backend API", Version = "v1" });
+                c.SwaggerDoc("v1", new OpenApiInfo { 
+                    //Title = "BRS Backend API", Version = "v1" 
+                    Title = "Bugs Reporting System API",
+                    Version = "v1",
+                    Description = "API documentation for the Bug Reporting System",
+                    Contact = new OpenApiContact
+                    {
+                        Name = "Your Team",
+                        Email = "aya.r.gad.94@gmail.com"
+                    }
+                            
+                });
 
                 // Configure Swagger to use JWT Authentication
                 c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
@@ -205,12 +216,13 @@ namespace BRS.WebFramework
             //app.UseSwaggerUI();
 
             // Configure the HTTP request pipeline.
-//             if (app.Environment.IsDevelopment())
-//             {
-//                 app.UseSwagger();
-//                 app.UseSwaggerUI();
-//             }
-          // Enable Swagger in all environments
+            //if (app.Environment.IsDevelopment())
+            //{
+            //    app.UseSwagger();
+            //    app.UseSwaggerUI();
+            //}
+            
+            // Enable Swagger in all environments
             app.UseSwagger();
             app.UseSwaggerUI(c =>
 
