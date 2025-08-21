@@ -18,6 +18,7 @@ using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using System.IdentityModel.Tokens.Jwt;
 using System.Text;
+using System.Net.WebSockets;
 
 namespace BRS.WebFramework
 {
@@ -194,6 +195,13 @@ namespace BRS.WebFramework
             }
 
             app.UseHttpsRedirection();
+            //enable websocket
+            var webSocketOptions = new WebSocketOptions
+            {
+                KeepAliveInterval = TimeSpan.FromSeconds(120)
+            };
+            
+            app.UseWebSockets(webSocketOptions);
 
             //// Use CORS
             //app.UseCors("AllowAll");
@@ -206,6 +214,41 @@ namespace BRS.WebFramework
 
             // Map API routes
             app.MapControllers();
+
+                        
+            //mapping a websocket endpoint
+            app.Map("/ws", async context =>
+            {
+                if (context.WebSockets.IsWebSocketRequest)
+                {
+                    using var webSocket = await context.WebSockets.AcceptWebSocketAsync();
+                    Console.WriteLine("WebSocket connected");
+            
+                    var buffer = new byte[1024 * 4];
+                    while (webSocket.State == WebSocketState.Open)
+                    {
+                        var result = await webSocket.ReceiveAsync(new ArraySegment<byte>(buffer), CancellationToken.None);
+            
+                        if (result.MessageType == WebSocketMessageType.Text)
+                        {
+                            var clientMessage = Encoding.UTF8.GetString(buffer, 0, result.Count);
+                            Console.WriteLine($"Received: {clientMessage}");
+            
+                            var serverMessage = Encoding.UTF8.GetBytes($"Echo: {clientMessage}");
+                            await webSocket.SendAsync(new ArraySegment<byte>(serverMessage), WebSocketMessageType.Text, true, CancellationToken.None);
+                        }
+                        else if (result.MessageType == WebSocketMessageType.Close)
+                        {
+                            await webSocket.CloseAsync(WebSocketCloseStatus.NormalClosure, "Closing", CancellationToken.None);
+                            Console.WriteLine("WebSocket closed");
+                        }
+                    }
+                }
+                else
+                {
+                    context.Response.StatusCode = 400;
+                }
+            });
 
             // Optional: root redirect to Swagger
             //app.MapGet("/", context =>
