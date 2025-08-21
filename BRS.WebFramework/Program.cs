@@ -8,9 +8,12 @@ using BRS.BLL.Services.Projects;
 using BRS.BLL.Services.Stories;
 using BRS.BLL.Services.Tasks;
 using BRS.BLL.Services.Users;
+using BRS.BLL.Services.Bugs;
 using BRS.DAL.Data;
 using BRS.DAL.Interfaces;
 using BRS.DAL.UnitOfWork;
+using BRS.DAL.Interfaces.Bugs;
+using BRS.DAL.Repositories.Bugs; // why #AA
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
@@ -159,9 +162,12 @@ namespace BRS.WebFramework
             builder.Services.AddAutoMapper(typeof(ProjectMemberProfile).Assembly);
             builder.Services.AddAutoMapper(typeof(ProjectStatusProfile).Assembly);
             builder.Services.AddAutoMapper(typeof(ProjectProfile).Assembly);
-            
+            builder.Services.AddAutoMapper(typeof(BugAttachmentProfile).Assembly);
+            builder.Services.AddAutoMapper(typeof(BugProfile).Assembly);
             // Register Unit of Work
             builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+          
+            builder.Services.AddScoped<IBugRepository, BugRepository>(); ///WHY
 
             // Register Services
             builder.Services.AddScoped<IAuthService, AuthService>();
@@ -173,6 +179,17 @@ namespace BRS.WebFramework
             builder.Services.AddScoped<IStoryService, StoryService>();
             builder.Services.AddScoped<IEmailService, EmailService>();
             builder.Services.AddScoped<ITaskService, TaskService>();
+            builder.Services.AddScoped<IBugHistoryService, BugHistoryService>();
+            builder.Services.AddScoped<IBugAttachmentService, BugAttachmentService>();
+          
+                      
+            builder.Services.AddScoped<IBugService>(sp =>
+                new BugService(
+                    sp.GetRequiredService<IUnitOfWork>(),
+                    sp.GetRequiredService<IMapper>()
+                )
+            );
+          
 
             builder.Services.AddSingleton<ITokenBlacklistService, TokenBlacklistService>();
 
@@ -188,11 +205,20 @@ namespace BRS.WebFramework
             //app.UseSwaggerUI();
 
             // Configure the HTTP request pipeline.
-            if (app.Environment.IsDevelopment())
+//             if (app.Environment.IsDevelopment())
+//             {
+//                 app.UseSwagger();
+//                 app.UseSwaggerUI();
+//             }
+          // Enable Swagger in all environments
+            app.UseSwagger();
+            app.UseSwaggerUI(c =>
+
+
             {
-                app.UseSwagger();
-                app.UseSwaggerUI();
-            }
+                c.SwaggerEndpoint("/swagger/v1/swagger.json", "BRS API v1");
+                //c.RoutePrefix = string.Empty; // Swagger UI opens at root
+            });
 
             app.UseHttpsRedirection();
             //enable websocket
@@ -251,11 +277,11 @@ namespace BRS.WebFramework
             });
 
             // Optional: root redirect to Swagger
-            //app.MapGet("/", context =>
-            //{
-            //    context.Response.Redirect("/swagger");
-            //    return Task.CompletedTask;
-            //});
+            app.MapGet("/", context =>
+            {
+               context.Response.Redirect("/swagger");
+               return Task.CompletedTask;
+            });
 
             app.Run();
         }

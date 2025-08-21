@@ -28,7 +28,12 @@ namespace BRS.DAL.Data
         public DbSet<Story> Stories { get; set; }
         public DbSet<Priority> Priorities { get; set; }
         public DbSet<TaskEntity> Tasks { get; set; }
-       
+        public DbSet<BugsSeverity> BugsSeverities { get; set; }
+        public DbSet<BugsStatus> BugsStatuses { get; set; }
+        public DbSet<Bug> Bugs { get; set; }
+        public DbSet<BugHistory> BugHistories { get; set; }
+        public DbSet<BugAttachment> BugAttachments { get; set; }
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
@@ -63,9 +68,7 @@ namespace BRS.DAL.Data
                 entity.Property(e => e.ReasonRevoked)
                     .HasMaxLength(500)
                     .HasColumnName("reason_revoked");
-                //entity.Property(e => e.IsExpired)
-                //    .HasComputedColumnSql("CASE WHEN [expiry_date] <= SYSDATETIME() THEN 1 ELSE 0 END")
-                //    .HasColumnName("is_expired");
+             
 
                 entity.HasOne(e => e.User).WithMany(u => u.RefreshTokens)
                     .HasForeignKey(e => e.UserId)
@@ -112,7 +115,7 @@ namespace BRS.DAL.Data
                 entity.Property(e => e.Description).HasMaxLength(200);
                 entity.Property(e => e.CreatedAt).HasDefaultValueSql("(sysutcdatetime())");
             });
-            //modelBuilder.Entity<Role>().Property(r => r.UpdatedDate);
+           
 
             modelBuilder.Entity<Story>(entity =>
             {
@@ -215,7 +218,69 @@ namespace BRS.DAL.Data
                       .WithMany(u => u.ProjectMembers) // ensure User has a collection property
                       .HasForeignKey(pm => pm.UserId)
                       .OnDelete(DeleteBehavior.Cascade);
-            });  
+            });
+            modelBuilder.Entity<BugsSeverity>().HasData(
+                new BugsSeverity { Id = 1, Name = "Critical", CreatedAt = DateTime.UtcNow },
+                new BugsSeverity { Id = 2, Name = "High", CreatedAt = DateTime.UtcNow },
+                new BugsSeverity { Id = 3, Name = "Medium", CreatedAt = DateTime.UtcNow },
+                new BugsSeverity { Id = 4, Name = "Low", CreatedAt = DateTime.UtcNow }
+            );
+            modelBuilder.Entity<BugsStatus>().HasData(
+        new BugsStatus { Id = 1, Name = "ToDo", CreatedAt = DateTime.UtcNow },
+        new BugsStatus { Id = 2, Name = "In Review", CreatedAt = DateTime.UtcNow },
+        new BugsStatus { Id = 3, Name = "Done", CreatedAt = DateTime.UtcNow }
+            );
+            modelBuilder.Entity<ProjectStatus>().HasData(
+          new ProjectStatus { Id = 1, Name = "Delivered", CreatedAt = new DateTime(2025, 8, 18) },
+          new ProjectStatus { Id = 2, Name = "In Progress", CreatedAt = new DateTime(2025, 8, 18) },
+          new ProjectStatus { Id = 3, Name = "Canceled", CreatedAt = new DateTime(2025, 8, 18) }
+      );
+
+
+
+            modelBuilder.Entity<Bug>(entity =>
+            {
+                entity.ToTable("Bugs");
+
+                entity.HasOne(b => b.Story)
+                    .WithMany(s => s.Bugs)
+                    .HasForeignKey(b => b.StoryId)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(b => b.ReportedByUser)
+                      .WithMany()
+                      .HasForeignKey(b => b.ReportedBy)
+                      .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(b => b.AssignedToUser)
+                      .WithMany()
+                      .HasForeignKey(b => b.AssignedTo)
+                      .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(b => b.Status)
+                      .WithMany()
+                      .HasForeignKey(b => b.StatusId)
+                      .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(b => b.Severity)
+                      .WithMany()
+                      .HasForeignKey(b => b.SeverityId)
+                      .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(b => b.Priority)
+                      .WithMany()
+                      .HasForeignKey(b => b.PriorityId)
+                      .OnDelete(DeleteBehavior.Restrict);
+            });
+
+
+            modelBuilder.Entity<BugHistory>()
+                 .HasOne(bh => bh.User)
+                  .WithMany()
+                .HasForeignKey(bh => bh.ChangedBy);
+
+
+
         }
     }
 }

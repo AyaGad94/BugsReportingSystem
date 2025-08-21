@@ -1,5 +1,4 @@
-﻿
-using BRS.DAL.Data;
+﻿using BRS.DAL.Data;
 using BRS.DAL.Interfaces.Projects;
 using BRS.DAL.Models;
 using Microsoft.EntityFrameworkCore;
@@ -20,21 +19,7 @@ namespace BRS.DAL.Repositories.Projects
             return await _dbSet.Include(p => p.ProjectStatus).ToListAsync();//Gets all projects Includes their related ProjectStatus (joined using foreign key Project.ProjectStatusId)
         }
 
-        //public async Task<IEnumerable<Project>> GetProjectsForUserAsync(int userId)
-        //{
-        //    return await _context.Projects
-        //        .Include(p => p.Users) // or your actual navigation property
-        //        .Where(p => p.Users.Any(u => u.Id == userId))
-        //        .ToListAsync();
-        //}
-
-        //public async Task<IEnumerable<Project>> GetProjectsForUserAsync(int userId)
-        //{
-        //    return await _context.Projects
-        //        .Include(p => p.ProjectMembers)
-        //        .Where(p => p.ProjectMembers.Any(pm => pm.UserId == userId))
-        //        .ToListAsync();
-        //}
+  
         public async Task<IEnumerable<Project>> GetProjectsForUserAsync(int userId)
         {
             return await _context.Projects
