@@ -10,16 +10,18 @@ using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
+using System.Threading.Channels;
 
 namespace BRS.WebFramework.Controllers
 {
     [Route("api/auth")]
     [ApiController]
-    public class AuthController(IConfiguration config, IAuthService authService, IUserService userService, IMapper mapper) : ControllerBase
+    public class AuthController(IConfiguration config, IAuthService authService, IUserService userService, ITokenBlacklistService tokenBlacklistService, IMapper mapper) : ControllerBase
     {
         private readonly IConfiguration _config = config;
         private readonly IAuthService _authService = authService;
         private readonly IUserService _userService = userService;
+        private readonly ITokenBlacklistService _tokenBlacklistService = tokenBlacklistService;
         private readonly IMapper _mapper = mapper;
 
         [HttpPost("register")]
@@ -107,14 +109,17 @@ namespace BRS.WebFramework.Controllers
         public async Task<IActionResult> Logout(RefreshTokenDto? refreshTokenDto = null)
         {
             var token = HttpContext.Request.Headers.Authorization.ToString().Replace("Bearer ", "");
+            //Console.WriteLine($"[LOGOUT] Logging out user with token: {token.Substring(0, Math.Min(20, token.Length))}...");
 
             // Get token expiry from the JWT
             var handler = new JwtSecurityTokenHandler();
             var jwtToken = handler.ReadJwtToken(token);
             var expiry = jwtToken.ValidTo;
+            //Console.WriteLine($"[LOGOUT] Token expiry: {expiry}");
 
             // Add access token to blacklist until its expiry
-            _authService.BlacklistToken(token, expiry);
+            _tokenBlacklistService.BlacklistToken(token, expiry);
+            //Console.WriteLine($"[LOGOUT] Token added to blacklist");
 
             // Revoke refresh token if provided
             if (refreshTokenDto != null && !string.IsNullOrEmpty(refreshTokenDto.RefreshToken))
