@@ -9,6 +9,7 @@ using BRS.BLL.Services.Stories;
 using BRS.BLL.Services.Tasks;
 using BRS.BLL.Services.Users;
 using BRS.BLL.Services.Bugs;
+using BRS.BLL.Services;
 using BRS.DAL.Data;
 using BRS.DAL.Interfaces;
 using BRS.DAL.UnitOfWork;
