@@ -173,7 +173,7 @@ namespace BRS.DAL.Data
             // Seed Roles data
             modelBuilder.Entity<Role>().HasData(
                 new Role { Id = 1, Type = "Admin", Description = "Administrator role with full access", CreatedAt = new DateTime(2025, 8, 18) },
-                new Role { Id = 2, Type = "(Developer", Description = "Developer role - Standard role", CreatedAt = new DateTime(2025, 8, 18) },
+                new Role { Id = 2, Type = "Developer", Description = "Developer role - Standard role", CreatedAt = new DateTime(2025, 8, 18) },
                 new Role { Id = 3, Type = "Tester", Description = " Tester role", CreatedAt = new DateTime(2025, 8, 18) }
             );
 
