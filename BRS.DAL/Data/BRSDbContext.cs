@@ -116,7 +116,6 @@ namespace BRS.DAL.Data
                 entity.Property(e => e.CreatedAt).HasDefaultValueSql("(sysutcdatetime())");
             });
            
-
             modelBuilder.Entity<Story>(entity =>
             {
                 entity.ToTable("Stories");
@@ -219,24 +218,25 @@ namespace BRS.DAL.Data
                       .HasForeignKey(pm => pm.UserId)
                       .OnDelete(DeleteBehavior.Cascade);
             });
+            
             modelBuilder.Entity<BugsSeverity>().HasData(
                 new BugsSeverity { Id = 1, Name = "Critical", CreatedAt = DateTime.UtcNow },
                 new BugsSeverity { Id = 2, Name = "High", CreatedAt = DateTime.UtcNow },
                 new BugsSeverity { Id = 3, Name = "Medium", CreatedAt = DateTime.UtcNow },
                 new BugsSeverity { Id = 4, Name = "Low", CreatedAt = DateTime.UtcNow }
             );
+            
             modelBuilder.Entity<BugsStatus>().HasData(
-        new BugsStatus { Id = 1, Name = "ToDo", CreatedAt = DateTime.UtcNow },
-        new BugsStatus { Id = 2, Name = "In Review", CreatedAt = DateTime.UtcNow },
-        new BugsStatus { Id = 3, Name = "Done", CreatedAt = DateTime.UtcNow }
+                new BugsStatus { Id = 1, Name = "ToDo", CreatedAt = DateTime.UtcNow },
+                new BugsStatus { Id = 2, Name = "In Review", CreatedAt = DateTime.UtcNow },
+                new BugsStatus { Id = 3, Name = "Done", CreatedAt = DateTime.UtcNow }
             );
-            modelBuilder.Entity<ProjectStatus>().HasData(
-          new ProjectStatus { Id = 1, Name = "Delivered", CreatedAt = new DateTime(2025, 8, 18) },
-          new ProjectStatus { Id = 2, Name = "In Progress", CreatedAt = new DateTime(2025, 8, 18) },
-          new ProjectStatus { Id = 3, Name = "Canceled", CreatedAt = new DateTime(2025, 8, 18) }
-      );
-
-
+            
+            //modelBuilder.Entity<ProjectStatus>().HasData(
+                //new ProjectStatus { Id = 1, Name = "Delivered", CreatedAt = new DateTime(2025, 8, 18) },
+                //new ProjectStatus { Id = 2, Name = "In Progress", CreatedAt = new DateTime(2025, 8, 18) },
+                //new ProjectStatus { Id = 3, Name = "Canceled", CreatedAt = new DateTime(2025, 8, 18) }
+            //);
 
             modelBuilder.Entity<Bug>(entity =>
             {
@@ -273,14 +273,10 @@ namespace BRS.DAL.Data
                       .OnDelete(DeleteBehavior.Restrict);
             });
 
-
             modelBuilder.Entity<BugHistory>()
                  .HasOne(bh => bh.User)
                   .WithMany()
                 .HasForeignKey(bh => bh.ChangedBy);
-
-
-
         }
     }
 }
