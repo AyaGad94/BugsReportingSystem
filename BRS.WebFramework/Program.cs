@@ -50,10 +50,11 @@ namespace BRS.WebFramework
                 options.AddPolicy("AllowFrontend", policy =>
                 {
                     policy.WithOrigins(
-                            "http://localhost:3000",
-                            "http://bds44.runasp.net"
-                        
-                    )
+                     "http://localhost:3000",
+                     "http://localhost:4200",
+                  "http://127.0.0.1:5500",
+                 "http://bds44.runasp.net"
+                       )
                     .AllowAnyHeader()
                     .AllowAnyMethod();
                 });
@@ -197,6 +198,19 @@ namespace BRS.WebFramework
             {
                 c.SwaggerEndpoint("/swagger/v1/swagger.json", "BRS API v1");
             });
+
+
+if (app.Environment.IsDevelopment())
+{
+    app.UseDeveloperExceptionPage(); // show full error
+}
+else
+{
+    app.UseExceptionHandler("/error");
+}
+
+
+
 
             app.UseHttpsRedirection();
 
