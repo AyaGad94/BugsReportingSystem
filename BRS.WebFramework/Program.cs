@@ -126,7 +126,7 @@ namespace BRS.WebFramework
                     //Title = "BRS Backend API", Version = "v1" 
                     Title = "Bugs Reporting System API",
                     Version = "v1",
-                    Description = "API documentation for the Bug Reporting System",
+                    Description = "API for the Bug Reporting System",
                     Contact = new OpenApiContact
                     {
                         Name = "Your Team",
