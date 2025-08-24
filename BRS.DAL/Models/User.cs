@@ -24,7 +24,7 @@ namespace BRS.DAL.Models
         public string FirstName { get; set; } = string.Empty;
         public string LastName { get; set; } = string.Empty;
         
-        [ForeignKey(nameof(RoleId))]
+        [ForeignKey(nameof(RoleId))] //roleId
         public Role Role { get; set; }
         public string? ProfilePicturePath { get; set; }
         

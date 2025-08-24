@@ -40,7 +40,7 @@ namespace BRS.BLL.Services.Auth
                 user.Password = HashPassword(registerDto.Password);
                 
                 // Get the default "User" role dynamically instead of hardcoding ID
-                var defaultRole = await _unitOfWork.Roles.GetByTypeAsync("(Developer");
+                var defaultRole = await _unitOfWork.Roles.GetByTypeAsync("Developer");
                 if (defaultRole == null)
                 {
                     throw new InvalidOperationException("Default 'Developer' role not found in the database. Please ensure roles are properly seeded.");
@@ -135,7 +135,10 @@ namespace BRS.BLL.Services.Auth
             {
                 new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
                 new Claim(ClaimTypes.Email, user.Email),
-                new Claim(ClaimTypes.Role, user.RoleId.ToString())
+                //new Claim(ClaimTypes.Role, user.RoleId.ToString())
+                new Claim(ClaimTypes.Role, user.Role.Type)
+                //new Claim(ClaimTypes.Role, user.Role.Type)
+                //new Claim("RoleId", user.RoleId.ToString())
             };
 
             JwtSecurityToken token = new JwtSecurityToken(

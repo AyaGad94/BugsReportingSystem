@@ -22,6 +22,7 @@ using Microsoft.OpenApi.Models;
 using System.IdentityModel.Tokens.Jwt;
 using System.Text;
 using System.Net.WebSockets;
+using BRS.BLL.Services;
 
 namespace BRS.WebFramework
 {
@@ -101,21 +102,21 @@ namespace BRS.WebFramework
                 };
             });
 
-            // Configure Authorization Policies
-            //builder.Services.AddAuthorization(options =>
-            //{
-            //    options.AddPolicy("AdminOnly", policy =>
-            //        policy.RequireRole("Admin"));
+            //Configure Authorization Policies
+            builder.Services.AddAuthorization(options =>
+            {
+                options.AddPolicy("AdminOnly", policy =>
+                    policy.RequireRole("Admin"));
 
-            //    options.AddPolicy("AdminOrDeveloper", policy =>
-            //        policy.RequireRole("Admin", "Developer"));
+                options.AddPolicy("AdminOrDeveloper", policy =>
+                    policy.RequireRole("Admin", "Developer"));
 
-            //    options.AddPolicy("AdminOrTester", policy =>
-            //        policy.RequireRole("Admin", "Tester"));
+                options.AddPolicy("AdminOrTester", policy =>
+                    policy.RequireRole("Admin", "Tester"));
 
-            //    options.AddPolicy("AllUsers", policy =>
-            //        policy.RequireRole("Admin", "Developer", "Tester"));
-            //});
+                //options.AddPolicy("AllUsers", policy =>
+                //    policy.RequireRole("Admin", "Developer", "Tester"));
+            });
 
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             builder.Services.AddEndpointsApiExplorer();

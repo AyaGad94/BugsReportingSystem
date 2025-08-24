@@ -174,7 +174,7 @@ namespace BRS.DAL.Data
             // Seed Roles data
             modelBuilder.Entity<Role>().HasData(
                 new Role { Id = 1, Type = "Admin", Description = "Administrator role with full access", CreatedAt = new DateTime(2025, 8, 18) },
-                new Role { Id = 2, Type = "(Developer", Description = "Developer role - Standard role", CreatedAt = new DateTime(2025, 8, 18) },
+                new Role { Id = 2, Type = "Developer", Description = "Developer role - Standard role", CreatedAt = new DateTime(2025, 8, 18) },
                 new Role { Id = 3, Type = "Tester", Description = " Tester role", CreatedAt = new DateTime(2025, 8, 18) }
             );
 
@@ -226,17 +226,10 @@ namespace BRS.DAL.Data
                 new BugsSeverity { Id = 4, Name = "Low", CreatedAt = DateTime.UtcNow }
             );
             modelBuilder.Entity<BugsStatus>().HasData(
-        new BugsStatus { Id = 1, Name = "ToDo", CreatedAt = DateTime.UtcNow },
-        new BugsStatus { Id = 2, Name = "In Review", CreatedAt = DateTime.UtcNow },
-        new BugsStatus { Id = 3, Name = "Done", CreatedAt = DateTime.UtcNow }
+                new BugsStatus { Id = 1, Name = "ToDo", CreatedAt = DateTime.UtcNow },
+                new BugsStatus { Id = 2, Name = "In Review", CreatedAt = DateTime.UtcNow },
+                new BugsStatus { Id = 3, Name = "Done", CreatedAt = DateTime.UtcNow }
             );
-            modelBuilder.Entity<ProjectStatus>().HasData(
-          new ProjectStatus { Id = 1, Name = "Delivered", CreatedAt = new DateTime(2025, 8, 18) },
-          new ProjectStatus { Id = 2, Name = "In Progress", CreatedAt = new DateTime(2025, 8, 18) },
-          new ProjectStatus { Id = 3, Name = "Canceled", CreatedAt = new DateTime(2025, 8, 18) }
-      );
-
-
 
             modelBuilder.Entity<Bug>(entity =>
             {
@@ -278,9 +271,6 @@ namespace BRS.DAL.Data
                  .HasOne(bh => bh.User)
                   .WithMany()
                 .HasForeignKey(bh => bh.ChangedBy);
-
-
-
         }
     }
 }

@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace BRS.DAL.Migrations
 {
     [DbContext(typeof(BRSDbContext))]
-    [Migration("20250819101217_MakeStoryIdNullableInBugs")]
-    partial class MakeStoryIdNullableInBugs
+    [Migration("20250822221939_init")]
+    partial class init
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -60,6 +60,9 @@ namespace BRS.DAL.Migrations
                     b.Property<int>("PriorityId")
                         .HasColumnType("int");
 
+                    b.Property<int?>("ProjectId")
+                        .HasColumnType("int");
+
                     b.Property<int>("ReportedBy")
                         .HasColumnType("int");
 
@@ -87,6 +90,8 @@ namespace BRS.DAL.Migrations
                     b.HasIndex("AssignedTo");
 
                     b.HasIndex("PriorityId");
+
+                    b.HasIndex("ProjectId");
 
                     b.HasIndex("ReportedBy");
 
@@ -223,25 +228,25 @@ namespace BRS.DAL.Migrations
                         new
                         {
                             Id = 1,
-                            CreatedAt = new DateTime(2025, 8, 19, 10, 12, 16, 842, DateTimeKind.Utc).AddTicks(1894),
+                            CreatedAt = new DateTime(2025, 8, 22, 22, 19, 38, 460, DateTimeKind.Utc).AddTicks(6259),
                             Name = "Critical"
                         },
                         new
                         {
                             Id = 2,
-                            CreatedAt = new DateTime(2025, 8, 19, 10, 12, 16, 842, DateTimeKind.Utc).AddTicks(1896),
+                            CreatedAt = new DateTime(2025, 8, 22, 22, 19, 38, 460, DateTimeKind.Utc).AddTicks(6262),
                             Name = "High"
                         },
                         new
                         {
                             Id = 3,
-                            CreatedAt = new DateTime(2025, 8, 19, 10, 12, 16, 842, DateTimeKind.Utc).AddTicks(1897),
+                            CreatedAt = new DateTime(2025, 8, 22, 22, 19, 38, 460, DateTimeKind.Utc).AddTicks(6263),
                             Name = "Medium"
                         },
                         new
                         {
                             Id = 4,
-                            CreatedAt = new DateTime(2025, 8, 19, 10, 12, 16, 842, DateTimeKind.Utc).AddTicks(1898),
+                            CreatedAt = new DateTime(2025, 8, 22, 22, 19, 38, 460, DateTimeKind.Utc).AddTicks(6264),
                             Name = "Low"
                         });
                 });
@@ -278,19 +283,19 @@ namespace BRS.DAL.Migrations
                         new
                         {
                             Id = 1,
-                            CreatedAt = new DateTime(2025, 8, 19, 10, 12, 16, 842, DateTimeKind.Utc).AddTicks(1936),
+                            CreatedAt = new DateTime(2025, 8, 22, 22, 19, 38, 460, DateTimeKind.Utc).AddTicks(6357),
                             Name = "ToDo"
                         },
                         new
                         {
                             Id = 2,
-                            CreatedAt = new DateTime(2025, 8, 19, 10, 12, 16, 842, DateTimeKind.Utc).AddTicks(1937),
+                            CreatedAt = new DateTime(2025, 8, 22, 22, 19, 38, 460, DateTimeKind.Utc).AddTicks(6358),
                             Name = "In Review"
                         },
                         new
                         {
                             Id = 3,
-                            CreatedAt = new DateTime(2025, 8, 19, 10, 12, 16, 842, DateTimeKind.Utc).AddTicks(1938),
+                            CreatedAt = new DateTime(2025, 8, 22, 22, 19, 38, 460, DateTimeKind.Utc).AddTicks(6359),
                             Name = "Done"
                         });
                 });
@@ -445,6 +450,26 @@ namespace BRS.DAL.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("ProjectStatuses");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CreatedAt = new DateTime(2025, 8, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Delivered"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CreatedAt = new DateTime(2025, 8, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "In Progress"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CreatedAt = new DateTime(2025, 8, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Canceled"
+                        });
                 });
 
             modelBuilder.Entity("BRS.DAL.Models.RefreshToken", b =>
@@ -559,7 +584,7 @@ namespace BRS.DAL.Migrations
                             Id = 2,
                             CreatedAt = new DateTime(2025, 8, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Description = "Developer role - Standard role",
-                            Type = "(Developer"
+                            Type = "Developer"
                         },
                         new
                         {
@@ -783,6 +808,10 @@ namespace BRS.DAL.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("BRS.DAL.Models.Project", "Project")
+                        .WithMany()
+                        .HasForeignKey("ProjectId");
+
                     b.HasOne("BRS.DAL.Models.User", "ReportedByUser")
                         .WithMany()
                         .HasForeignKey("ReportedBy")
@@ -809,6 +838,8 @@ namespace BRS.DAL.Migrations
                     b.Navigation("AssignedToUser");
 
                     b.Navigation("Priority");
+
+                    b.Navigation("Project");
 
                     b.Navigation("ReportedByUser");
 

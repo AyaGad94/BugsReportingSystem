@@ -16,6 +16,7 @@ namespace BRS.DAL.Repositories.Users
         {
             return await _dbSet
                 .Include(rt => rt.User)
+                    .ThenInclude(u => u.Role)
                 .FirstOrDefaultAsync(rt => rt.Token == token);
         }
         public async Task<IEnumerable<RefreshToken>> GetActiveTokensByUserIdAsync(int userId)

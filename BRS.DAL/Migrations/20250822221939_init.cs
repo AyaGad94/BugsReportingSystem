@@ -14,6 +14,40 @@ namespace BRS.DAL.Migrations
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.CreateTable(
+                name: "BugsSeverities",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    CreatedBy = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    UpdatedBy = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_BugsSeverities", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "BugsStatuses",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    CreatedBy = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    UpdatedBy = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_BugsStatuses", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "Priorities",
                 columns: table => new
                 {
@@ -219,6 +253,75 @@ namespace BRS.DAL.Migrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "Bugs",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    StoryId = table.Column<int>(type: "int", nullable: true),
+                    ProjectId = table.Column<int>(type: "int", nullable: true),
+                    ReportedBy = table.Column<int>(type: "int", nullable: false),
+                    AssignedTo = table.Column<int>(type: "int", nullable: false),
+                    StatusId = table.Column<int>(type: "int", nullable: false),
+                    SeverityId = table.Column<int>(type: "int", nullable: false),
+                    PriorityId = table.Column<int>(type: "int", nullable: false),
+                    ExpectedResult = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    ActualResult = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Title = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Description = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    IsDeleted = table.Column<bool>(type: "bit", nullable: false),
+                    CreatedBy = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    UpdatedBy = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Bugs", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_Bugs_BugsSeverities_SeverityId",
+                        column: x => x.SeverityId,
+                        principalTable: "BugsSeverities",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
+                        name: "FK_Bugs_BugsStatuses_StatusId",
+                        column: x => x.StatusId,
+                        principalTable: "BugsStatuses",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
+                        name: "FK_Bugs_Priorities_PriorityId",
+                        column: x => x.PriorityId,
+                        principalTable: "Priorities",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
+                        name: "FK_Bugs_Projects_ProjectId",
+                        column: x => x.ProjectId,
+                        principalTable: "Projects",
+                        principalColumn: "Id");
+                    table.ForeignKey(
+                        name: "FK_Bugs_Stories_StoryId",
+                        column: x => x.StoryId,
+                        principalTable: "Stories",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
+                        name: "FK_Bugs_Users_AssignedTo",
+                        column: x => x.AssignedTo,
+                        principalTable: "Users",
+                        principalColumn: "user_id",
+                        onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
+                        name: "FK_Bugs_Users_ReportedBy",
+                        column: x => x.ReportedBy,
+                        principalTable: "Users",
+                        principalColumn: "user_id",
+                        onDelete: ReferentialAction.Restrict);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "Tasks",
                 columns: table => new
                 {
@@ -265,6 +368,87 @@ namespace BRS.DAL.Migrations
                         onDelete: ReferentialAction.Restrict);
                 });
 
+            migrationBuilder.CreateTable(
+                name: "BugAttachments",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    BugId = table.Column<int>(type: "int", nullable: false),
+                    FilePath = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    FileName = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    FileType = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    FileSize = table.Column<int>(type: "int", nullable: false),
+                    CreatedBy = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    UpdatedBy = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_BugAttachments", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_BugAttachments_Bugs_BugId",
+                        column: x => x.BugId,
+                        principalTable: "Bugs",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "BugHistories",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    BugId = table.Column<int>(type: "int", nullable: false),
+                    ChangedBy = table.Column<int>(type: "int", nullable: false),
+                    OldStatus = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    NewStatus = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    ChangedField = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    CreatedBy = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    UpdatedBy = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_BugHistories", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_BugHistories_Bugs_BugId",
+                        column: x => x.BugId,
+                        principalTable: "Bugs",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_BugHistories_Users_ChangedBy",
+                        column: x => x.ChangedBy,
+                        principalTable: "Users",
+                        principalColumn: "user_id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.InsertData(
+                table: "BugsSeverities",
+                columns: new[] { "Id", "CreatedAt", "CreatedBy", "Name", "UpdatedAt", "UpdatedBy" },
+                values: new object[,]
+                {
+                    { 1, new DateTime(2025, 8, 22, 22, 19, 38, 460, DateTimeKind.Utc).AddTicks(6259), null, "Critical", null, null },
+                    { 2, new DateTime(2025, 8, 22, 22, 19, 38, 460, DateTimeKind.Utc).AddTicks(6262), null, "High", null, null },
+                    { 3, new DateTime(2025, 8, 22, 22, 19, 38, 460, DateTimeKind.Utc).AddTicks(6263), null, "Medium", null, null },
+                    { 4, new DateTime(2025, 8, 22, 22, 19, 38, 460, DateTimeKind.Utc).AddTicks(6264), null, "Low", null, null }
+                });
+
+            migrationBuilder.InsertData(
+                table: "BugsStatuses",
+                columns: new[] { "Id", "CreatedAt", "CreatedBy", "Name", "UpdatedAt", "UpdatedBy" },
+                values: new object[,]
+                {
+                    { 1, new DateTime(2025, 8, 22, 22, 19, 38, 460, DateTimeKind.Utc).AddTicks(6357), null, "ToDo", null, null },
+                    { 2, new DateTime(2025, 8, 22, 22, 19, 38, 460, DateTimeKind.Utc).AddTicks(6358), null, "In Review", null, null },
+                    { 3, new DateTime(2025, 8, 22, 22, 19, 38, 460, DateTimeKind.Utc).AddTicks(6359), null, "Done", null, null }
+                });
+
             migrationBuilder.InsertData(
                 table: "Priorities",
                 columns: new[] { "Id", "CreatedAt", "CreatedBy", "Name", "UpdatedAt", "UpdatedBy" },
@@ -291,7 +475,7 @@ namespace BRS.DAL.Migrations
                 values: new object[,]
                 {
                     { 1, new DateTime(2025, 8, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "Administrator role with full access", "Admin", null, null },
-                    { 2, new DateTime(2025, 8, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "Developer role - Standard role", "(Developer", null, null },
+                    { 2, new DateTime(2025, 8, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "Developer role - Standard role", "Developer", null, null },
                     { 3, new DateTime(2025, 8, 18, 0, 0, 0, 0, DateTimeKind.Unspecified), null, " Tester role", "Tester", null, null }
                 });
 
@@ -304,6 +488,56 @@ namespace BRS.DAL.Migrations
                     { 2, "In Progress" },
                     { 3, "Completed" }
                 });
+
+            migrationBuilder.CreateIndex(
+                name: "IX_BugAttachments_BugId",
+                table: "BugAttachments",
+                column: "BugId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_BugHistories_BugId",
+                table: "BugHistories",
+                column: "BugId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_BugHistories_ChangedBy",
+                table: "BugHistories",
+                column: "ChangedBy");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Bugs_AssignedTo",
+                table: "Bugs",
+                column: "AssignedTo");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Bugs_PriorityId",
+                table: "Bugs",
+                column: "PriorityId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Bugs_ProjectId",
+                table: "Bugs",
+                column: "ProjectId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Bugs_ReportedBy",
+                table: "Bugs",
+                column: "ReportedBy");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Bugs_SeverityId",
+                table: "Bugs",
+                column: "SeverityId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Bugs_StatusId",
+                table: "Bugs",
+                column: "StatusId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Bugs_StoryId",
+                table: "Bugs",
+                column: "StoryId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_ProjectMembers_ProjectId_UserId",
@@ -372,6 +606,12 @@ namespace BRS.DAL.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
+                name: "BugAttachments");
+
+            migrationBuilder.DropTable(
+                name: "BugHistories");
+
+            migrationBuilder.DropTable(
                 name: "ProjectMembers");
 
             migrationBuilder.DropTable(
@@ -379,6 +619,15 @@ namespace BRS.DAL.Migrations
 
             migrationBuilder.DropTable(
                 name: "Tasks");
+
+            migrationBuilder.DropTable(
+                name: "Bugs");
+
+            migrationBuilder.DropTable(
+                name: "BugsSeverities");
+
+            migrationBuilder.DropTable(
+                name: "BugsStatuses");
 
             migrationBuilder.DropTable(
                 name: "Priorities");

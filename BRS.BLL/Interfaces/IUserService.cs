@@ -16,6 +16,6 @@ namespace BRS.BLL.Interfaces
         Task<UserDto> CreateUserAsync(UserDto dto);
         Task<bool> UpdateUserAsync(UserDto userDto, string? profilePicturePath);
         Task<bool> DeleteUserAsync(int id);
-
+        Task<bool> ChangeUserRoleAsync(int userId, int newRoleId);
     }
 }

@@ -1,10 +1,12 @@
 ﻿using BRS.BLL.DTOs.ProjectMember;
 using BRS.BLL.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
 
 namespace BRS.WebFramework.Controllers
 {
+    [Authorize]
     [Route("api/[controller]")]
     [ApiController]
     public class ProjectMembersController : ControllerBase
@@ -18,6 +20,7 @@ namespace BRS.WebFramework.Controllers
 
         // GET: api/ProjectMembers
         [HttpGet]
+        [Authorize(Policy = "AdminOnly")]
         public async Task<IActionResult> GetAll()
         {
             var members = await _projectMemberService.GetAllMembersAsync();
@@ -26,6 +29,7 @@ namespace BRS.WebFramework.Controllers
 
         // GET: api/ProjectMembers/{projectId}/users
         [HttpGet("{projectId}/users")]
+        //[Authorize(Policy = "AdminOnly")]
         public async Task<IActionResult> GetUsersByProject(int projectId)
         {
             var users = await _projectMemberService.GetUsersByProjectIdAsync(projectId);
@@ -33,6 +37,7 @@ namespace BRS.WebFramework.Controllers
         }
 
         [HttpPost("assign")]
+        [Authorize(Policy = "AdminOnly")]
         public async Task<IActionResult> Assign(ProjectMemberAssignDto dto)
         {
             var result = await _projectMemberService.AssignByNamesAsync(dto);
@@ -41,6 +46,7 @@ namespace BRS.WebFramework.Controllers
 
         // DELETE: api/ProjectMembers/{projectId}/{userId}
         [HttpDelete("{projectId}/{userId}")]
+        [Authorize(Policy = "AdminOnly")]
         public async Task<IActionResult> Remove(int projectId, int userId)
         {
             await _projectMemberService.RemoveAsync(projectId, userId);
