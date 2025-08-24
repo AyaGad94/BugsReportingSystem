@@ -50,6 +50,7 @@ namespace BRS.WebFramework
                 options.AddPolicy("AllowFrontend", policy =>
                 {
                     policy.WithOrigins(
+                            "http://localhost:3000",
                             "http://bds44.runasp.net"
                         
                     )
