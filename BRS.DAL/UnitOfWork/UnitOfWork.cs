@@ -53,7 +53,7 @@ namespace BRS.DAL.UnitOfWork
         public IBugStatusRepository BugStatuses => _bugStatusRepo ??= new BugStatusRepository(_context);
 
         public async Task<int> SaveChangesAsync() => await _context.SaveChangesAsync();
-
+        public IBugCommentRepository BugComments { get; }
         public async Task BeginTransactionAsync()
         {
             if (_currentTransaction == null)

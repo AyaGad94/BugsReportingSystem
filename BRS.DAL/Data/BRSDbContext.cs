@@ -33,10 +33,25 @@ namespace BRS.DAL.Data
         public DbSet<Bug> Bugs { get; set; }
         public DbSet<BugHistory> BugHistories { get; set; }
         public DbSet<BugAttachment> BugAttachments { get; set; }
+        public DbSet<BugComment> BugComments { get; set; } = null!;
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
+            modelBuilder.Entity<BugComment>(entity =>
+            {
+                entity.HasKey(bc => bc.Id);
+
+                entity.HasOne(bc => bc.Bug)
+                      .WithMany(b => b.BugComments)
+                      .HasForeignKey(bc => bc.BugId)
+                      .OnDelete(DeleteBehavior.Cascade);
+
+                entity.HasOne(bc => bc.User)
+                      .WithMany(u => u.BugComments)
+                      .HasForeignKey(bc => bc.UserId)
+                      .OnDelete(DeleteBehavior.Restrict);
+            });
 
             modelBuilder.Entity<RefreshToken>(entity =>
             {

@@ -22,13 +22,14 @@ namespace BRS.API.Controllers
             return Ok(await _storyService.GetAllAsync());
         }
 
-        [HttpGet("{id}")]
+        [HttpGet("{id:int}")]
         public async Task<IActionResult> GetById(int id)
         {
             var story = await _storyService.GetByIdAsync(id);
             if (story == null) return NotFound();
             return Ok(story);
         }
+
 
         [HttpPost]
         public async Task<IActionResult> Create(CreateStoryDto dto)
@@ -51,6 +52,12 @@ namespace BRS.API.Controllers
             var deleted = await _storyService.DeleteAsync(id);
             if (!deleted) return NotFound();
             return Ok();
+        }
+        [HttpGet("project/{projectId:int}")]
+        public async Task<IActionResult> GetStoriesByProjectId(int projectId)
+        {
+            var stories = await _storyService.GetStoriesByProjectIdAsync(projectId);
+            return Ok(stories);
         }
     }
 }

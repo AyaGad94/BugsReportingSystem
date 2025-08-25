@@ -179,7 +179,8 @@ namespace BRS.WebFramework
             // Register Unit of Work
             builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
           
-            builder.Services.AddScoped<IBugRepository, BugRepository>(); ///WHY
+            builder.Services.AddScoped<IBugRepository, BugRepository>(); ///WHY>>>>>>>>>>To register BugRepository in the dependency injection container
+            builder.Services.AddScoped<IBugCommentRepository, BugCommentRepository>();//register my IBugCommentServiceand IBugCommentRepository in the dependency injection container
 
             // Register Services
             builder.Services.AddScoped<IAuthService, AuthService>();
@@ -193,8 +194,9 @@ namespace BRS.WebFramework
             builder.Services.AddScoped<ITaskService, TaskService>();
             builder.Services.AddScoped<IBugHistoryService, BugHistoryService>();
             builder.Services.AddScoped<IBugAttachmentService, BugAttachmentService>();
-          
-                      
+            builder.Services.AddScoped<IBugCommentService, BugCommentService>();//register my IBugCommentServiceand IBugCommentRepository in the dependency injection container
+
+
             builder.Services.AddScoped<IBugService>(sp =>
                 new BugService(
                     sp.GetRequiredService<IUnitOfWork>(),
