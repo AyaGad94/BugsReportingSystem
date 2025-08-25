@@ -178,9 +178,9 @@ namespace BRS.WebFramework
             builder.Services.AddAutoMapper(typeof(BugProfile).Assembly);
             // Register Unit of Work
             builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
-          
-            builder.Services.AddScoped<IBugRepository, BugRepository>(); ///WHY>>>>>>>>>>To register BugRepository in the dependency injection container
-            builder.Services.AddScoped<IBugCommentRepository, BugCommentRepository>();//register my IBugCommentServiceand IBugCommentRepository in the dependency injection container
+
+
+         
 
             // Register Services
             builder.Services.AddScoped<IAuthService, AuthService>();
@@ -195,14 +195,15 @@ namespace BRS.WebFramework
             builder.Services.AddScoped<IBugHistoryService, BugHistoryService>();
             builder.Services.AddScoped<IBugAttachmentService, BugAttachmentService>();
             builder.Services.AddScoped<IBugCommentService, BugCommentService>();//register my IBugCommentServiceand IBugCommentRepository in the dependency injection container
+            builder.Services.AddScoped<IBugService, BugService>();
 
 
-            builder.Services.AddScoped<IBugService>(sp =>
-                new BugService(
-                    sp.GetRequiredService<IUnitOfWork>(),
-                    sp.GetRequiredService<IMapper>()
-                )
-            );
+            //builder.Services.AddScoped<IBugService>(sp =>
+            //    new BugService(
+            //        sp.GetRequiredService<IUnitOfWork>(),
+            //        sp.GetRequiredService<IMapper>()
+            //    )
+            //);
           
 
             builder.Services.AddSingleton<ITokenBlacklistService, TokenBlacklistService>();
