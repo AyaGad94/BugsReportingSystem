@@ -1,4 +1,4 @@
-﻿using BRS.BLL.DTOs.Auth;
+using BRS.BLL.DTOs.Auth;
 using BRS.BLL.DTOs.Users;
 using BRS.BLL.Interfaces;
 using BRS.BLL.Services.Auth;
@@ -9,7 +9,8 @@ using Microsoft.AspNetCore.Mvc;
 using System.Collections.Generic;
 using System.Security.Claims;
 using System.Threading.Tasks;
-
+using BRS.BLL.Interfaces; //#JA
+using Microsoft.AspNetCore.Hosting; //#JA
 
 namespace BRS.WebFramework.Controllers
 {
@@ -21,13 +22,15 @@ namespace BRS.WebFramework.Controllers
     {
         private readonly IUserService _userService;
         private readonly IAuthService _authService;
+        private readonly IWebHostEnvironment _env;
 
-        public UsersController(IUserService userService, IAuthService authService)
+        public UsersController(IUserService userService, IAuthService authService, IWebHostEnvironment env)
         {
             _userService = userService;
             _authService = authService;
+            _env = env;
         }
-
+        
         // GET: api/Users
         [HttpGet]
         public async Task<ActionResult<IEnumerable<UserDto>>> GetAll()
@@ -67,16 +70,22 @@ namespace BRS.WebFramework.Controllers
 
             if (request.ProfilePicture is not null)
             {
-                var fileName = $"{Guid.NewGuid()}{Path.GetExtension(request.ProfilePicture.FileName)}";
-                var filePath = Path.Combine("wwwroot", "uploads", fileName);
+                var uploadsFolder = Path.Combine(_env.WebRootPath, "uploads");
 
-                Directory.CreateDirectory(Path.GetDirectoryName(filePath)!);
+
+                
+                if (!Directory.Exists(uploadsFolder))
+                    Directory.CreateDirectory(uploadsFolder);
+
+                var fileName = $"{Guid.NewGuid()}{Path.GetExtension(request.ProfilePicture.FileName)}";
+                var filePath = Path.Combine(uploadsFolder, fileName);
 
                 using var stream = new FileStream(filePath, FileMode.Create);
                 await request.ProfilePicture.CopyToAsync(stream);
 
                 profilePicturePath = $"/uploads/{fileName}";
             }
+
 
             var userDto = new UserDto
             {
