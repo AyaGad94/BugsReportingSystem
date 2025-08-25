@@ -5,6 +5,8 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using BRS.BLL.Interfaces;
 using BRS.WebFramework.Requests;
+using Microsoft.AspNetCore.Hosting;
+
 
 
 namespace BRS.WebFramework.Controllers
@@ -15,10 +17,12 @@ namespace BRS.WebFramework.Controllers
     public class UsersController : ControllerBase
     {
         private readonly IUserService _userService;
+        private readonly IWebHostEnvironment _env;
 
-        public UsersController(IUserService userService)
+        public UsersController(IUserService userService, IWebHostEnvironment env)
         {
             _userService = userService;
+            _env = env;
         }
 
         // GET: api/Users
@@ -59,16 +63,22 @@ namespace BRS.WebFramework.Controllers
 
             if (request.ProfilePicture is not null)
             {
-                var fileName = $"{Guid.NewGuid()}{Path.GetExtension(request.ProfilePicture.FileName)}";
-                var filePath = Path.Combine("wwwroot", "uploads", fileName);
+                var uploadsFolder = Path.Combine(_env.WebRootPath, "uploads");
 
-                Directory.CreateDirectory(Path.GetDirectoryName(filePath)!);
+
+                
+                if (!Directory.Exists(uploadsFolder))
+                    Directory.CreateDirectory(uploadsFolder);
+
+                var fileName = $"{Guid.NewGuid()}{Path.GetExtension(request.ProfilePicture.FileName)}";
+                var filePath = Path.Combine(uploadsFolder, fileName);
 
                 using var stream = new FileStream(filePath, FileMode.Create);
                 await request.ProfilePicture.CopyToAsync(stream);
 
                 profilePicturePath = $"/uploads/{fileName}";
             }
+
 
             var userDto = new UserDto
             {
