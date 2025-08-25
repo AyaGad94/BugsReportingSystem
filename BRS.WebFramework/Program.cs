@@ -17,6 +17,7 @@ using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using System.Net.WebSockets;
 using System.Text;
+using BRS.BLL.Services.WebSockets;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -31,6 +32,10 @@ builder.Configuration
 Console.WriteLine($"Issuer: {builder.Configuration["Jwt:Issuer"]}");
 Console.WriteLine($"Audience: {builder.Configuration["Jwt:Audience"]}");
 Console.WriteLine($"SecretKey: {builder.Configuration["Jwt:SecretKey"]}");
+
+
+//websocket
+builder.Services.AddSingleton<WebSocketConnectionManager>();
 
 // SQL
 builder.Services.AddDbContext<BRSDbContext>(options =>
@@ -181,30 +186,27 @@ app.MapControllers();
 
 
 //mapping a websocket endpoint
+
 app.Map("/ws", async context =>
 {
+    var manager = context.RequestServices.GetRequiredService<WebSocketConnectionManager>();
+
     if (context.WebSockets.IsWebSocketRequest)
     {
-        using var webSocket = await context.WebSockets.AcceptWebSocketAsync();
-        Console.WriteLine("WebSocket connected");
+        using var socket = await context.WebSockets.AcceptWebSocketAsync();
+        var socketId = manager.AddSocket(socket);
+        Console.WriteLine($"WebSocket connected: {socketId}");
 
         var buffer = new byte[1024 * 4];
-        while (webSocket.State == WebSocketState.Open)
+        while (socket.State == WebSocketState.Open)
         {
-            var result = await webSocket.ReceiveAsync(new ArraySegment<byte>(buffer), CancellationToken.None);
+            var result = await socket.ReceiveAsync(new ArraySegment<byte>(buffer), CancellationToken.None);
 
-            if (result.MessageType == WebSocketMessageType.Text)
+            if (result.MessageType == WebSocketMessageType.Close)
             {
-                var clientMessage = Encoding.UTF8.GetString(buffer, 0, result.Count);
-                Console.WriteLine($"Received: {clientMessage}");
-
-                var serverMessage = Encoding.UTF8.GetBytes($"Echo: {clientMessage}");
-                await webSocket.SendAsync(new ArraySegment<byte>(serverMessage), WebSocketMessageType.Text, true, CancellationToken.None);
-            }
-            else if (result.MessageType == WebSocketMessageType.Close)
-            {
-                await webSocket.CloseAsync(WebSocketCloseStatus.NormalClosure, "Closing", CancellationToken.None);
-                Console.WriteLine("WebSocket closed");
+                manager.RemoveSocket(socketId);
+                await socket.CloseAsync(WebSocketCloseStatus.NormalClosure, "Closed", CancellationToken.None);
+                Console.WriteLine($"WebSocket disconnected: {socketId}");
             }
         }
     }
@@ -213,6 +215,7 @@ app.Map("/ws", async context =>
         context.Response.StatusCode = 400;
     }
 });
+
 
 //  Simple test endpoint
 app.MapGet("/test", () => "API is alive");

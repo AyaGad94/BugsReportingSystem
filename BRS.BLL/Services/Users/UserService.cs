@@ -3,6 +3,7 @@ using BRS.BLL.DTOs.Users;
 using BRS.DAL.Interfaces;
 using BRS.DAL.Models;
 using BRS.BLL.Interfaces;
+using BRS.BLL.Services.WebSockets;
 
 namespace BRS.BLL.Services.Users
 {
@@ -10,11 +11,13 @@ namespace BRS.BLL.Services.Users
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
+        private readonly WebSocketConnectionManager _wsManager;
 
-        public UserService(IUnitOfWork unitOfWork, IMapper mapper)
+        public UserService(IUnitOfWork unitOfWork, IMapper mapper, WebSocketConnectionManager wsManager)
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;
+            _wsManager = wsManager;
         }
 
         public async Task<IEnumerable<UserDto>> GetAllUsersAsync()
@@ -48,6 +51,13 @@ namespace BRS.BLL.Services.Users
 
             _unitOfWork.Users.UpdateAsync(existingUser);
             return await _unitOfWork.CompleteAsync() > 0;
+
+            if (await _unitOfWork.CompleteAsync() > 0)
+            {
+                await _wsManager.SendMessageAsync($" User '{existingUser.Username}' updated their profile.");
+                return true;
+            }
+            return false;
         }
         public async Task<bool> DeleteUserAsync(int id)
         {
