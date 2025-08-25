@@ -39,5 +39,18 @@ namespace BRS.DAL.Repositories.Users
             return await _context.Users
                 .AnyAsync(u => u.Email == email && !u.IsDeleted);
         }
+
+        public async Task<bool> ChangePasswordAsync(int id, string newPassword)
+        {
+            var user = await _context.Users.FindAsync(id);
+            if (user == null || user.IsDeleted)
+            {
+                return false;
+            }
+            user.Password = newPassword;
+            user.UpdatedAt = DateTime.UtcNow;
+            _context.Users.Update(user);
+            return await _context.SaveChangesAsync() > 0;
+        }
     }
 }

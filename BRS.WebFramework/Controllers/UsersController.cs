@@ -1,30 +1,36 @@
-﻿using BRS.BLL.DTOs.Users;
+using BRS.BLL.DTOs.Auth;
+using BRS.BLL.DTOs.Users;
+using BRS.BLL.Interfaces;
+using BRS.BLL.Services.Auth;
 using BRS.BLL.Services.Users;
+using BRS.WebFramework.Requests;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Collections.Generic;
+using System.Security.Claims;
 using System.Threading.Tasks;
-using BRS.BLL.Interfaces;
-using BRS.WebFramework.Requests;
-using Microsoft.AspNetCore.Hosting;
-
-
+using BRS.BLL.Interfaces; //#JA
+using Microsoft.AspNetCore.Hosting; //#JA
 
 namespace BRS.WebFramework.Controllers
 {
+    [Authorize]
     [ApiController]
     [Route("api/[controller]")]
     
     public class UsersController : ControllerBase
     {
         private readonly IUserService _userService;
+        private readonly IAuthService _authService;
         private readonly IWebHostEnvironment _env;
 
-        public UsersController(IUserService userService, IWebHostEnvironment env)
+        public UsersController(IUserService userService, IAuthService authService, IWebHostEnvironment env)
         {
             _userService = userService;
+            _authService = authService;
             _env = env;
         }
-
+        
         // GET: api/Users
         [HttpGet]
         public async Task<ActionResult<IEnumerable<UserDto>>> GetAll()
@@ -45,6 +51,7 @@ namespace BRS.WebFramework.Controllers
         }
 
         // POST: api/Users
+        // Authorize to admin only
         [HttpPost]
         public async Task<ActionResult<UserDto>> Create(UserDto userDto)
         {
@@ -94,7 +101,24 @@ namespace BRS.WebFramework.Controllers
             return Ok();
         }
 
+        [Authorize]
+        [HttpPut("change-password")]
+        public async Task<IActionResult> ChangePassword(ChangePasswordDto changePasswordDto)
+        {
+            var token = HttpContext.Request.Headers.Authorization.ToString().Replace("Bearer ", "");
+            //Console.WriteLine($"[CHANGE-PASSWORD] User attempting to change password with token: {token.Substring(0, Math.Min(20, token.Length))}...");
 
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            //Console.WriteLine($"[CHANGE-PASSWORD] User ID from token: {userId}");
+
+            if (userId == null)
+                return Unauthorized(new { message = "User not authenticated" });
+
+            var result = await _authService.ChangePasswordAsync(int.Parse(userId), changePasswordDto);
+            if (!result)
+                return BadRequest(new { message = "Request Failed! Please Try again" });
+            return Ok(new { message = "Password changed successfully" });
+        }
 
 
         // DELETE: api/Users/5

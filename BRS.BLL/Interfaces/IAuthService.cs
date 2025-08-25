@@ -14,7 +14,8 @@ namespace BRS.BLL.Interfaces
         Task<User> RegisterUserAsync(RegisterDto registerDto);
         Task<bool> EmailExistsAsync(string email);
         Task<User?> AuthenticateAsync(string email, string password);
-     
+        Task<bool> ChangePasswordAsync(int id, ChangePasswordDto changePasswordDto);
+
         // JWT Service
         string GenerateAccessToken(User user);
         DateTime GetTokenExpirationDate(string token);
@@ -35,12 +36,6 @@ namespace BRS.BLL.Interfaces
         //Task<bool> RevokeTokenAsync(string token);
         //Task<bool> IsTokenRevokedAsync(string refreshToken);
         //Task<bool> IsTokenUsedAsync(string refreshToken);
-
-        // TokenBlacklistService
-        void BlacklistToken(string token, DateTime expiry);
-        bool IsBlacklisted(string token);
-        void CleanupExpiredTokens();
-
 
         //Token Clean up Service
         // Task ExecuteAsync(CancellationToken stoppingToken);
