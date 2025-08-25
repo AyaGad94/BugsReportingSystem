@@ -198,14 +198,6 @@ namespace BRS.WebFramework
             builder.Services.AddScoped<IBugService, BugService>();
 
 
-            //builder.Services.AddScoped<IBugService>(sp =>
-            //    new BugService(
-            //        sp.GetRequiredService<IUnitOfWork>(),
-            //        sp.GetRequiredService<IMapper>()
-            //    )
-            //);
-          
-
             builder.Services.AddSingleton<ITokenBlacklistService, TokenBlacklistService>();
 
             builder.Services.AddHostedService<RefreshTokenCleanupService>();

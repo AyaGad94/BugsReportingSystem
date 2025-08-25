@@ -32,19 +32,13 @@ namespace BRS.WebFramework.Controllers
             return Ok(project);
         }
 
-        [HttpGet("user/{userId}")]
-        public async Task<IActionResult> GetProjectsForUser(int userId)
-        {
-            var projects = await _projectService.GetProjectsForUserAsync(userId);
-            return Ok(projects);
-        }
 
         [HttpPost]
 
         public async Task<IActionResult> Create([FromBody] CreateProjectDto dto)
         {
             var result = await _projectService.AddAsync(dto);
-            return CreatedAtAction(nameof(GetById), new { id = result.Id }, result);
+            return Ok(result);
         }
 
         [HttpPut("{id}")]

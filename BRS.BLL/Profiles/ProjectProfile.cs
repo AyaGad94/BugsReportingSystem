@@ -8,14 +8,14 @@ namespace BRS.BLL.Profiles
     {
         public ProjectProfile()
         {
-            CreateMap<Project, ProjectDto>().ReverseMap();
             CreateMap<Project, ProjectDto>()
-            .ForMember(dest => dest.ProjectStatusName, opt => opt.MapFrom(src => src.ProjectStatus.Name));
-            CreateMap<CreateProjectDto, Project>()
-            .ForMember(dest => dest.ProjectStatusId, opt => opt.Ignore());
+                .ForMember(dest => dest.ProjectStatusId,
+                           opt => opt.MapFrom(src => src.ProjectStatusId));
+
+            CreateMap<CreateProjectDto, Project>();
             CreateMap<Project, ProjectDto>()
-    .ForMember(dest => dest.ProjectStatusName,
-               opt => opt.MapFrom(src => src.ProjectStatus.Name));
+             .ReverseMap();
+
         }
     }
 }
