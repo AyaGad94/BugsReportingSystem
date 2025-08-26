@@ -16,7 +16,7 @@ namespace BRS.BLL.Services.Projects
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
 
-        public ProjectMemberService(IUnitOfWork unitOfWork, IMapper mapper) // ✅ Inject mapper
+        public ProjectMemberService(IUnitOfWork unitOfWork, IMapper mapper) //  Inject mapper
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;
@@ -53,8 +53,8 @@ namespace BRS.BLL.Services.Projects
                     UserId = pm.UserId,
                     ProjectName = project?.Name,
                     UserName = user?.Username,
-                    RoleId = user.RoleId,          // ✅ Fix: include RoleId
-                    RoleName = role?.Type          // ✅ Fix: include RoleName
+                    RoleId = user.RoleId,          //  Fix: include RoleId
+                    RoleName = role?.Type          //  Fix: include RoleName
                 });
             }
 
