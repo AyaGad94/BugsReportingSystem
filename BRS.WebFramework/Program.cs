@@ -23,6 +23,7 @@ using System.IdentityModel.Tokens.Jwt;
 using System.Text;
 using System.Net.WebSockets;
 using BRS.BLL.Services;
+using System.Security.Claims;
 
 namespace BRS.WebFramework
 {
@@ -82,10 +83,24 @@ namespace BRS.WebFramework
                     ValidateTokenReplay = true // Prevent token replay attacks
                 };
 
-                // Add custom token validation to check the blacklist
+                // Add custom token validation to check the blacklist and token version
                 options.Events = new JwtBearerEvents
                 {
-                    OnTokenValidated = context =>
+                    //OnTokenValidated = context =>
+                    //{
+                    //    var tokenBlacklistService = context.HttpContext.RequestServices.GetRequiredService<ITokenBlacklistService>();
+                    //    var token = context.SecurityToken as JwtSecurityToken;
+                    //    var tokenString = context.Request.Headers["Authorization"].ToString().Replace("Bearer ", "");
+
+                    //    if (tokenBlacklistService.IsBlacklisted(tokenString))
+                    //    {
+                    //        // If token is blacklisted, invalidate the authentication
+                    //        context.Fail("Token has been revoked");
+                    //    }
+
+                    //    //return Task.CompletedTask;
+                    //}
+                    OnTokenValidated = async context =>
                     {
                         var tokenBlacklistService = context.HttpContext.RequestServices.GetRequiredService<ITokenBlacklistService>();
                         var token = context.SecurityToken as JwtSecurityToken;
@@ -95,9 +110,28 @@ namespace BRS.WebFramework
                         {
                             // If token is blacklisted, invalidate the authentication
                             context.Fail("Token has been revoked");
+                            return;
                         }
 
-                        return Task.CompletedTask;
+                        // Check token version
+                        var userIdClaim = context.Principal?.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+                        var tokenVersionClaim = context.Principal?.FindFirst("token_version")?.Value;
+
+                        if (userIdClaim != null && tokenVersionClaim != null)
+                        {
+                            if (int.TryParse(userIdClaim, out int userId) && int.TryParse(tokenVersionClaim, out int tokenVersion))
+                            {
+                                var unitOfWork = context.HttpContext.RequestServices.GetRequiredService<IUnitOfWork>();
+                                var user = await unitOfWork.Users.GetByIdAsync(userId);
+
+                                if (user == null || user.TokenVersion != tokenVersion)
+                                {
+                                    // Token version mismatch or user not found, force re-login
+                                    context.Fail("Token version mismatch. Please log in again.");
+                                    return;
+                                }
+                            }
+                        }
                     }
                 };
             });
@@ -106,13 +140,13 @@ namespace BRS.WebFramework
             builder.Services.AddAuthorization(options =>
             {
                 options.AddPolicy("AdminOnly", policy =>
-                    policy.RequireRole("Admin"));
+                    policy.RequireRole("1"));
 
                 options.AddPolicy("AdminOrDeveloper", policy =>
-                    policy.RequireRole("Admin", "Developer"));
+                    policy.RequireRole("1", "2"));
 
                 options.AddPolicy("AdminOrTester", policy =>
-                    policy.RequireRole("Admin", "Tester"));
+                    policy.RequireRole("1", "3"));
 
                 //options.AddPolicy("AllUsers", policy =>
                 //    policy.RequireRole("Admin", "Developer", "Tester"));

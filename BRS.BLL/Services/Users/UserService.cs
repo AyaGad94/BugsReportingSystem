@@ -86,6 +86,7 @@ namespace BRS.BLL.Services.Users
             if (role == null) return false;
 
             user.RoleId = newRoleId;
+            user.TokenVersion += 1;
             _unitOfWork.Users.UpdateAsync(user);
             return await _unitOfWork.CompleteAsync() > 0;
         }

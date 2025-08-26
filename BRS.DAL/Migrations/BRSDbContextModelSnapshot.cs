@@ -225,25 +225,25 @@ namespace BRS.DAL.Migrations
                         new
                         {
                             Id = 1,
-                            CreatedAt = new DateTime(2025, 8, 22, 22, 19, 38, 460, DateTimeKind.Utc).AddTicks(6259),
+                            CreatedAt = new DateTime(2025, 8, 26, 7, 28, 40, 343, DateTimeKind.Utc).AddTicks(7339),
                             Name = "Critical"
                         },
                         new
                         {
                             Id = 2,
-                            CreatedAt = new DateTime(2025, 8, 22, 22, 19, 38, 460, DateTimeKind.Utc).AddTicks(6262),
+                            CreatedAt = new DateTime(2025, 8, 26, 7, 28, 40, 343, DateTimeKind.Utc).AddTicks(7341),
                             Name = "High"
                         },
                         new
                         {
                             Id = 3,
-                            CreatedAt = new DateTime(2025, 8, 22, 22, 19, 38, 460, DateTimeKind.Utc).AddTicks(6263),
+                            CreatedAt = new DateTime(2025, 8, 26, 7, 28, 40, 343, DateTimeKind.Utc).AddTicks(7342),
                             Name = "Medium"
                         },
                         new
                         {
                             Id = 4,
-                            CreatedAt = new DateTime(2025, 8, 22, 22, 19, 38, 460, DateTimeKind.Utc).AddTicks(6264),
+                            CreatedAt = new DateTime(2025, 8, 26, 7, 28, 40, 343, DateTimeKind.Utc).AddTicks(7342),
                             Name = "Low"
                         });
                 });
@@ -280,19 +280,19 @@ namespace BRS.DAL.Migrations
                         new
                         {
                             Id = 1,
-                            CreatedAt = new DateTime(2025, 8, 22, 22, 19, 38, 460, DateTimeKind.Utc).AddTicks(6357),
+                            CreatedAt = new DateTime(2025, 8, 26, 7, 28, 40, 343, DateTimeKind.Utc).AddTicks(7372),
                             Name = "ToDo"
                         },
                         new
                         {
                             Id = 2,
-                            CreatedAt = new DateTime(2025, 8, 22, 22, 19, 38, 460, DateTimeKind.Utc).AddTicks(6358),
+                            CreatedAt = new DateTime(2025, 8, 26, 7, 28, 40, 343, DateTimeKind.Utc).AddTicks(7373),
                             Name = "In Review"
                         },
                         new
                         {
                             Id = 3,
-                            CreatedAt = new DateTime(2025, 8, 22, 22, 19, 38, 460, DateTimeKind.Utc).AddTicks(6359),
+                            CreatedAt = new DateTime(2025, 8, 26, 7, 28, 40, 343, DateTimeKind.Utc).AddTicks(7374),
                             Name = "Done"
                         });
                 });
@@ -735,6 +735,9 @@ namespace BRS.DAL.Migrations
                     b.Property<int>("RoleId")
                         .HasColumnType("int")
                         .HasColumnName("role_id");
+
+                    b.Property<int>("TokenVersion")
+                        .HasColumnType("int");
 
                     b.Property<DateTime?>("UpdatedAt")
                         .ValueGeneratedOnAdd()
