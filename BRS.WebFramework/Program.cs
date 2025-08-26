@@ -49,7 +49,7 @@ namespace BRS.WebFramework
             builder.Services.AddControllers();
             builder.Services.AddSingleton<WebSocketConnectionManager>();
 
-            // Add CORS
+            // Add CORS #AH
             //builder.Services.AddCors(options =>
             //{
             //    options.AddPolicy("AllowAll", policy =>
@@ -243,7 +243,6 @@ namespace BRS.WebFramework
                 )
             );
           
-
             builder.Services.AddSingleton<ITokenBlacklistService, TokenBlacklistService>();
 
             builder.Services.AddHostedService<RefreshTokenCleanupService>();
@@ -252,7 +251,7 @@ namespace BRS.WebFramework
             builder.Services.Configure<EmailSettings>(builder.Configuration.GetSection("EmailSettings"));
 
             var app = builder.Build();
-
+          
             // Use CORS #AG
             app.UseCors("AllowFrontend");
 
@@ -284,7 +283,6 @@ namespace BRS.WebFramework
             {
                 app.UseExceptionHandler("/error");
             }
-
 
             app.UseHttpsRedirection();
             //enable websocket

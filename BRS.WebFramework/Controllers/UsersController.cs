@@ -142,7 +142,7 @@ namespace BRS.WebFramework.Controllers
             return Ok(new { message = "Password changed successfully" });
         }
 
-        //// PUT: api/users/{id}/change-role
+        // PUT: api/Users/change-role
         [HttpPut("change-role")]
         [Authorize(Policy = "AdminOnly")]
         public async Task<IActionResult> ChangeUserRole(ChangeUserRoleDto changeRoleDto)

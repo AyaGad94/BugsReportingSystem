@@ -48,8 +48,16 @@ namespace BRS.WebFramework.Controllers
         [Authorize(Policy = "AdminOnly")]
         public async Task<IActionResult> Create([FromBody] CreateProjectDto dto)
         {
-            var result = await _projectService.AddAsync(dto);
-            return CreatedAtAction(nameof(GetById), new { id = result.Id }, result);
+            try 
+            {
+                var result = await _projectService.AddAsync(dto);
+                return CreatedAtAction(nameof(GetById), new { id = result.Id }, result);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { message = "An error occurred while processing your request.", details = ex.Message });
+            }
+            
         }
 
         [HttpPut("{id}")]
