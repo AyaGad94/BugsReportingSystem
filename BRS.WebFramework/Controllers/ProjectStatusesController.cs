@@ -1,9 +1,11 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using BRS.BLL.DTOs.ProjectStatus;
 using BRS.BLL.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 
 namespace BRS.WebFramework.Controllers
 {
+    [Authorize]
     [ApiController]
     [Route("api/[controller]")]
     public class ProjectStatusesController : ControllerBase
@@ -16,6 +18,7 @@ namespace BRS.WebFramework.Controllers
         }
 
         [HttpGet]
+        [Authorize(Policy = "AdminOnly")]
         public async Task<IActionResult> GetAll()
         {
             var statuses = await _projectStatusService.GetAllAsync();
@@ -23,6 +26,7 @@ namespace BRS.WebFramework.Controllers
         }
 
         [HttpGet("{id}")]
+        //[Authorize(Policy = "AdminOnly")]
         public async Task<IActionResult> GetById(int id)
         {
             var status = await _projectStatusService.GetByIdAsync(id);
@@ -32,6 +36,7 @@ namespace BRS.WebFramework.Controllers
         }
 
         [HttpPost]
+        [Authorize(Policy = "AdminOnly")]
         public async Task<IActionResult> Create(ProjectStatusDto dto)
         {
             var created = await _projectStatusService.AddAsync(dto);
@@ -39,6 +44,7 @@ namespace BRS.WebFramework.Controllers
         }
 
         [HttpPut("{id}")]
+        [Authorize(Policy = "AdminOnly")]
         public async Task<IActionResult> Update(int id, ProjectStatusDto dto)
         {
             dto.Id = id;
@@ -49,6 +55,7 @@ namespace BRS.WebFramework.Controllers
         }
 
         [HttpDelete("{id}")]
+        [Authorize(Policy = "AdminOnly")]
         public async Task<IActionResult> Delete(int id)
         {
             var success = await _projectStatusService.DeleteAsync(id);

@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace BRS.DAL.Migrations
 {
     [DbContext(typeof(BRSDbContext))]
-    [Migration("20250819132005_MakeBugProjectIdNullable")]
-    partial class MakeBugProjectIdNullable
+    [Migration("20250822221939_init")]
+    partial class init
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -228,25 +228,25 @@ namespace BRS.DAL.Migrations
                         new
                         {
                             Id = 1,
-                            CreatedAt = new DateTime(2025, 8, 19, 13, 20, 4, 976, DateTimeKind.Utc).AddTicks(4466),
+                            CreatedAt = new DateTime(2025, 8, 22, 22, 19, 38, 460, DateTimeKind.Utc).AddTicks(6259),
                             Name = "Critical"
                         },
                         new
                         {
                             Id = 2,
-                            CreatedAt = new DateTime(2025, 8, 19, 13, 20, 4, 976, DateTimeKind.Utc).AddTicks(4468),
+                            CreatedAt = new DateTime(2025, 8, 22, 22, 19, 38, 460, DateTimeKind.Utc).AddTicks(6262),
                             Name = "High"
                         },
                         new
                         {
                             Id = 3,
-                            CreatedAt = new DateTime(2025, 8, 19, 13, 20, 4, 976, DateTimeKind.Utc).AddTicks(4470),
+                            CreatedAt = new DateTime(2025, 8, 22, 22, 19, 38, 460, DateTimeKind.Utc).AddTicks(6263),
                             Name = "Medium"
                         },
                         new
                         {
                             Id = 4,
-                            CreatedAt = new DateTime(2025, 8, 19, 13, 20, 4, 976, DateTimeKind.Utc).AddTicks(4471),
+                            CreatedAt = new DateTime(2025, 8, 22, 22, 19, 38, 460, DateTimeKind.Utc).AddTicks(6264),
                             Name = "Low"
                         });
                 });
@@ -283,19 +283,19 @@ namespace BRS.DAL.Migrations
                         new
                         {
                             Id = 1,
-                            CreatedAt = new DateTime(2025, 8, 19, 13, 20, 4, 976, DateTimeKind.Utc).AddTicks(4502),
+                            CreatedAt = new DateTime(2025, 8, 22, 22, 19, 38, 460, DateTimeKind.Utc).AddTicks(6357),
                             Name = "ToDo"
                         },
                         new
                         {
                             Id = 2,
-                            CreatedAt = new DateTime(2025, 8, 19, 13, 20, 4, 976, DateTimeKind.Utc).AddTicks(4503),
+                            CreatedAt = new DateTime(2025, 8, 22, 22, 19, 38, 460, DateTimeKind.Utc).AddTicks(6358),
                             Name = "In Review"
                         },
                         new
                         {
                             Id = 3,
-                            CreatedAt = new DateTime(2025, 8, 19, 13, 20, 4, 976, DateTimeKind.Utc).AddTicks(4504),
+                            CreatedAt = new DateTime(2025, 8, 22, 22, 19, 38, 460, DateTimeKind.Utc).AddTicks(6359),
                             Name = "Done"
                         });
                 });
@@ -584,7 +584,7 @@ namespace BRS.DAL.Migrations
                             Id = 2,
                             CreatedAt = new DateTime(2025, 8, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Description = "Developer role - Standard role",
-                            Type = "(Developer"
+                            Type = "Developer"
                         },
                         new
                         {

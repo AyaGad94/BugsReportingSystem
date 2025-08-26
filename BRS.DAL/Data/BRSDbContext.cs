@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
@@ -169,7 +169,7 @@ namespace BRS.DAL.Data
                 new ProjectStatus { Id = 2, Name = "In Progress", CreatedAt = new DateTime(2025, 8, 18) },
                 new ProjectStatus { Id = 3, Name = "Canceled", CreatedAt = new DateTime(2025, 8, 18) }
             );
-
+            
             // Seed Roles data
             modelBuilder.Entity<Role>().HasData(
                 new Role { Id = 1, Type = "Admin", Description = "Administrator role with full access", CreatedAt = new DateTime(2025, 8, 18) },
@@ -231,12 +231,6 @@ namespace BRS.DAL.Data
                 new BugsStatus { Id = 2, Name = "In Review", CreatedAt = DateTime.UtcNow },
                 new BugsStatus { Id = 3, Name = "Done", CreatedAt = DateTime.UtcNow }
             );
-            
-            //modelBuilder.Entity<ProjectStatus>().HasData(
-                //new ProjectStatus { Id = 1, Name = "Delivered", CreatedAt = new DateTime(2025, 8, 18) },
-                //new ProjectStatus { Id = 2, Name = "In Progress", CreatedAt = new DateTime(2025, 8, 18) },
-                //new ProjectStatus { Id = 3, Name = "Canceled", CreatedAt = new DateTime(2025, 8, 18) }
-            //);
 
             modelBuilder.Entity<Bug>(entity =>
             {

@@ -3,9 +3,11 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using BRS.BLL.DTOs.Tasks;
 using BRS.BLL.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 
 namespace BRS.API.Controllers
 {
+    [Authorize]
     [Route("api/[controller]")]
     [ApiController]
     public class TaskController : ControllerBase
@@ -19,6 +21,7 @@ namespace BRS.API.Controllers
 
         // GET: api/Task
         [HttpGet]
+        [Authorize(Policy = "AdminOnly")]
         public async Task<ActionResult<IEnumerable<TaskDto>>> GetAll()
         {
             var tasks = await _taskService.GetAllAsync();
@@ -27,6 +30,7 @@ namespace BRS.API.Controllers
 
         // GET: api/Task/5
         [HttpGet("{id}")]
+        //[Authorize(Policy = "AdminOnly")]
         public async Task<ActionResult<TaskDto>> GetById(int id)
         {
             var task = await _taskService.GetByIdAsync(id);
@@ -38,6 +42,7 @@ namespace BRS.API.Controllers
 
         // GET: api/tasks/story/2
         [HttpGet("story/{storyId}")]
+        [Authorize]
         public async Task<ActionResult<IEnumerable<TaskDto>>> GetTasksByStoryId(int storyId)
         {
             var tasks = await _taskService.GetTasksByStoryIdAsync(storyId);
@@ -52,6 +57,7 @@ namespace BRS.API.Controllers
 
         // POST: api/Task
         [HttpPost]
+        [Authorize(Policy = "AdminOrDeveloper")]
         public async Task<ActionResult<TaskDto>> Create(TaskCreateDto dto)
         {
             var newTask = await _taskService.CreateAsync(dto);
@@ -60,6 +66,7 @@ namespace BRS.API.Controllers
 
         // PUT: api/Task/5
         [HttpPut("{id}")]
+        [Authorize(Policy = "AdminOrDeveloper")]
         public async Task<IActionResult> Update(int id, TaskUpdateDto dto)
         {
             var updated = await _taskService.UpdateAsync(id, dto);
@@ -71,6 +78,7 @@ namespace BRS.API.Controllers
 
         // DELETE: api/Task/5
         [HttpDelete("{id}")]
+        [Authorize(Policy = "AdminOrDeveloper")]
         public async Task<IActionResult> Delete(int id)
         {
             var deleted = await _taskService.DeleteAsync(id);

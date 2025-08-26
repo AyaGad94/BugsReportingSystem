@@ -4,10 +4,12 @@ using Microsoft.AspNetCore.Mvc;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using BRS.BLL.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 
 
 namespace BRS.WebFramework.Controllers
 {
+    [Authorize]
     [ApiController]
     [Route("api/[controller]")]
     public class RolesController : ControllerBase
@@ -22,6 +24,7 @@ namespace BRS.WebFramework.Controllers
 
         // GET: api/roles
         [HttpGet]
+        [Authorize(Policy = "AdminOnly")]
         public async Task<ActionResult<IEnumerable<RoleDto>>> GetAll()
         {
             var roles = await _roleService.GetAllRolesAsync();
@@ -30,6 +33,7 @@ namespace BRS.WebFramework.Controllers
 
         // GET: api/roles/{id}
         [HttpGet("{id}")]
+        [Authorize(Policy = "AdminOnly")]
         public async Task<ActionResult<RoleDto>> Get(int id)
         {
             var role = await _roleService.GetRoleByIdAsync(id);
@@ -39,6 +43,7 @@ namespace BRS.WebFramework.Controllers
 
         // POST: api/roles
         [HttpPost]
+        [Authorize(Policy = "AdminOnly")]
         public async Task<ActionResult<RoleDto>> Create([FromBody] RoleDto roleDto)
         {
             if (!ModelState.IsValid) return BadRequest(ModelState);
@@ -50,6 +55,7 @@ namespace BRS.WebFramework.Controllers
 
         // PUT: api/roles/{id}
         [HttpPut("{id}")]
+        [Authorize(Policy = "AdminOnly")]
         public async Task<IActionResult> Update(int id, [FromBody] RoleDto roleDto)
         {
             if (!ModelState.IsValid) return BadRequest(ModelState);
@@ -59,18 +65,17 @@ namespace BRS.WebFramework.Controllers
             var updated = await _roleService.UpdateRoleAsync(roleDto);
             if (!updated) return NotFound();
 
-           
             return NoContent();
         }
 
         // DELETE: api/roles/{id}
         [HttpDelete("{id}")]
+        [Authorize(Policy = "AdminOnly")]
         public async Task<IActionResult> Delete(int id)
         {
             var deleted = await _roleService.DeleteRoleAsync(id);
             if (!deleted) return NotFound();
 
-            
             return NoContent();
         }
     }

@@ -1,6 +1,7 @@
 ﻿
 using BRS.BLL.DTOs.Bugs;
 using BRS.BLL.Services.Bugs;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using System.Collections.Generic;
@@ -8,6 +9,7 @@ using System.Threading.Tasks;
 
 namespace BRS.WebFramework.Controllers
 {
+    [Authorize]
     [ApiController]
     [Route("api/[controller]")]
     public class BugsController : ControllerBase
@@ -21,6 +23,7 @@ namespace BRS.WebFramework.Controllers
 
         // POST /api/projects/{projectId}/bugs
         [HttpPost("/api/projects/{projectId}/bugs")]
+        [Authorize(Policy = "AdminOrTester")]
         public async Task<IActionResult> CreateBug(
             int projectId,
             [FromForm] BugCreateDto dto,
@@ -32,6 +35,7 @@ namespace BRS.WebFramework.Controllers
 
         // PUT /api/bugs/{bugId}
         [HttpPut("{bugId}")]
+        [Authorize(Policy = "AdminOrTester")]
         public async Task<IActionResult> UpdateBug(
             int bugId,
             [FromBody] BugUpdateDto dto)
@@ -52,6 +56,7 @@ namespace BRS.WebFramework.Controllers
 
         // GET /api/bugs
         [HttpGet]
+        [Authorize(Policy = "AdminOnly")]
         public async Task<IActionResult> GetAllBugs()
         {
             var bugs = await _bugService.GetAllAsync();
@@ -60,6 +65,7 @@ namespace BRS.WebFramework.Controllers
 
         // DELETE /api/bugs/{bugId}
         [HttpDelete("{bugId}")]
+        [Authorize(Policy = "AdminOrTester")]
         public async Task<IActionResult> DeleteBug(int bugId)
         {
             var result = await _bugService.DeleteAsync(bugId);

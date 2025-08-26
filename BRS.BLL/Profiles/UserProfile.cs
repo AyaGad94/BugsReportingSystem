@@ -14,6 +14,7 @@ namespace BRS.BLL.Profiles
                 .ForMember(dest => dest.Id, opt => opt.Ignore())
                 .ForMember(dest => dest.RoleId, opt => opt.Ignore()) // Let the service handle this
                 .ForMember(dest => dest.Role, opt => opt.Ignore())
+                .ForMember(dest => dest.Username, opt => opt.MapFrom(src => $"{src.FirstName} {src.LastName}"))
                 .ForMember(dest => dest.CreatedAt, opt => opt.MapFrom(src => DateTime.UtcNow))
                 .ForMember(dest => dest.UpdatedAt, opt => opt.MapFrom(src => DateTime.UtcNow))
                 .ForMember(dest => dest.IsDeleted, opt => opt.MapFrom(src => false))
@@ -25,6 +26,7 @@ namespace BRS.BLL.Profiles
 
             // UserDto -> User mapping (for reverse operations)
             CreateMap<UserDto, User>()
+                .ForMember(dest => dest.Username, opt => opt.MapFrom(src => $"{src.FirstName} {src.LastName}"))
                 .ForMember(dest => dest.RefreshTokens, opt => opt.Ignore())
                 .ForMember(dest => dest.CreatedAt, opt => opt.Ignore())
                 .ForMember(dest => dest.UpdatedAt, opt => opt.Ignore())

@@ -135,7 +135,10 @@ namespace BRS.BLL.Services.Auth
             {
                 new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
                 new Claim(ClaimTypes.Email, user.Email),
-                new Claim(ClaimTypes.Role, user.RoleId.ToString())
+                new Claim(ClaimTypes.Role, user.RoleId.ToString()),
+                new Claim("token_version", user.TokenVersion.ToString())
+                //new Claim(ClaimTypes.Role, user.Role.Type)
+                //new Claim("RoleId", user.RoleId.ToString())
             };
 
             JwtSecurityToken token = new JwtSecurityToken(

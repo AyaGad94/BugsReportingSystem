@@ -23,12 +23,31 @@ namespace BRS.BLL.Services.Users
         public async Task<IEnumerable<UserDto>> GetAllUsersAsync()
         {
             var users = await _unitOfWork.Users.GetAllAsync();
-            return _mapper.Map<IEnumerable<UserDto>>(users);
+            //return _mapper.Map<IEnumerable<UserDto>>(users);
+            var userDtos = _mapper.Map<IEnumerable<UserDto>>(users);
+
+            // Set RoleName for each user
+            foreach (var userDto in userDtos)
+            {
+                var role = await _unitOfWork.Roles.GetByIdAsync(userDto.RoleId);
+                userDto.RoleName = role?.Type ?? "Unknown";
+            }
+
+            return userDtos;
         }
         public async Task<UserDto?> GetUserByIdAsync(int id)
         {
             var user = await _unitOfWork.Users.GetByIdAsync(id);
-            return user != null ? _mapper.Map<UserDto>(user) : null;
+            //return user != null ? _mapper.Map<UserDto>(user) : null;
+            if (user == null) return null;
+
+            var userDto = _mapper.Map<UserDto>(user);
+
+            // Set RoleName
+            var role = await _unitOfWork.Roles.GetByIdAsync(userDto.RoleId);
+            userDto.RoleName = role?.Type ?? "Unknown";
+
+            return userDto;
         }
         public async Task<UserDto> CreateUserAsync(UserDto userDto)
         {
@@ -66,5 +85,35 @@ namespace BRS.BLL.Services.Users
             _unitOfWork.Users.DeleteAsync(user);
             return await _unitOfWork.CompleteAsync() > 0;
         }
+
+        public async Task<bool> ChangeUserRoleAsync(int userId, int newRoleId)
+        {
+            var user = await _unitOfWork.Users.GetByIdAsync(userId);
+            if (user == null) return false;
+
+            // Verify the new role exists
+            var role = await _unitOfWork.Roles.GetByIdAsync(newRoleId);
+            if (role == null) return false;
+
+            user.RoleId = newRoleId;
+            user.TokenVersion += 1;
+            _unitOfWork.Users.UpdateAsync(user);
+            return await _unitOfWork.CompleteAsync() > 0;
+        }
+
+        //public async Task<IEnumerable<UserDto>> GetUsersByRoleAsync(int roleId)
+        //{
+        //    var users = await _unitOfWork.Users.GetUsersByRoleAsync(roleId);
+        //    var userDtos = _mapper.Map<IEnumerable<UserDto>>(users);
+
+        //    // Set RoleName for each user
+        //    foreach (var userDto in userDtos)
+        //    {
+        //        var role = await _unitOfWork.Roles.GetByIdAsync(userDto.RoleId);
+        //        userDto.RoleName = role?.Type ?? "Unknown";
+        //    }
+
+        //    return userDtos;
+        //}
     }
 }

@@ -1,9 +1,11 @@
 ﻿using BRS.BLL.DTOs.Bugs;
 using BRS.BLL.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BRS.WebFramework.Controllers
 {
+    [Authorize]
     [ApiController]
     [Route("api/[controller]")]
     public class BugAttachmentsController : ControllerBase
@@ -16,6 +18,7 @@ namespace BRS.WebFramework.Controllers
         }
 
         [HttpGet]
+        [Authorize(Policy = "AdminOnly")]
         public async Task<IActionResult> GetAll()
         {
             var attachments = await _service.GetAllAsync();
@@ -23,6 +26,7 @@ namespace BRS.WebFramework.Controllers
         }
 
         [HttpGet("{id}")]
+        [Authorize(Policy = "AdminOnly")]
         public async Task<IActionResult> GetById(int id)
         {
             var attachment = await _service.GetByIdAsync(id);

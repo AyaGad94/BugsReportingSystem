@@ -8,8 +8,11 @@ namespace BRS.BLL.Profiles
     {
         public RoleProfile()
         {
-            CreateMap<RoleDto, Role>().ReverseMap();
-            CreateMap<RoleDto, Role>();
+            CreateMap<Role, RoleDto>()
+                .ForMember(dest => dest.RoleId, opt => opt.MapFrom(src => src.Id));
+
+            CreateMap<RoleDto, Role>()
+                .ForMember(dest => dest.Id, opt => opt.MapFrom(src => src.RoleId));
         }
     }
 }
