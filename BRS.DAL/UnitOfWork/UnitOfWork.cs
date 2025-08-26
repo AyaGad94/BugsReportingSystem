@@ -33,6 +33,7 @@ namespace BRS.DAL.UnitOfWork
         private IBugHistoryRepository? _bugHistoryRepo;
         private IBugAttachmentRepository? _bugAttachmentRepo;
         private IBugStatusRepository? _bugStatusRepo;
+        private IBugCommentRepository? _bugCommentRepo;
 
         public UnitOfWork(BRSDbContext context)
         {
@@ -51,9 +52,12 @@ namespace BRS.DAL.UnitOfWork
         public IBugHistoryRepository BugHistories => _bugHistoryRepo ??= new BugHistoryRepository(_context);
         public IBugAttachmentRepository BugAttachments => _bugAttachmentRepo ??= new BugAttachmentRepository(_context);
         public IBugStatusRepository BugStatuses => _bugStatusRepo ??= new BugStatusRepository(_context);
+        public IBugCommentRepository BugComments => _bugCommentRepo ??= new BugCommentRepository(_context); 
+
+
 
         public async Task<int> SaveChangesAsync() => await _context.SaveChangesAsync();
-
+      //  public IBugCommentRepository BugComments { get; }
         public async Task BeginTransactionAsync()
         {
             if (_currentTransaction == null)

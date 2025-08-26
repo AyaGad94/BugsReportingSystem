@@ -28,11 +28,11 @@ namespace BRS.BLL.Services.Projects
             var projects = await _unitOfWork.Projects.GetProjectsWithStatusAsync();
             return _mapper.Map<IEnumerable<ProjectDto>>(projects);
         }
-
+  
         public async Task<ProjectDto> AddAsync(CreateProjectDto createDto)
         {
             var status = await _unitOfWork.ProjectStatuses
-                .FindAsync(s => s.Name == createDto.ProjectStatusName);
+                .FindAsync(s => s.Id == createDto.ProjectStatusId);
 
             var statusEntity = status.FirstOrDefault();
 
@@ -54,12 +54,11 @@ namespace BRS.BLL.Services.Projects
             // Send email notification after saving
             await _emailService.SendEmailAsync(
                 subject: "New Project Created",
-                 body: $"A new project titled <b>{project.Name}</b> has been created with status <b>{statusEntity.Name}</b>."
+                body: $"A new project titled <b>{project.Name}</b> has been created with status <b>{statusEntity.Name}</b>."
             );
 
             return _mapper.Map<ProjectDto>(project);
         }
-
         public async Task<bool> UpdateAsync(ProjectDto projectDto)
         {
             var project = await _unitOfWork.Projects.GetByIdAsync(projectDto.Id);

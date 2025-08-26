@@ -146,6 +146,45 @@ namespace BRS.DAL.Migrations
                     b.ToTable("BugAttachments");
                 });
 
+            modelBuilder.Entity("BRS.DAL.Models.BugComment", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("BugId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Content")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BugId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("BugComments");
+                });
+
             modelBuilder.Entity("BRS.DAL.Models.BugHistory", b =>
                 {
                     b.Property<int>("Id")
@@ -227,6 +266,7 @@ namespace BRS.DAL.Migrations
                             Id = 1,
                             CreatedAt = new DateTime(2025, 8, 25, 16, 56, 51, 533, DateTimeKind.Utc).AddTicks(5582),
                             //CreatedAt = new DateTime(2025, 8, 26, 7, 28, 40, 343, DateTimeKind.Utc).AddTicks(7339),
+                            //CreatedAt = new DateTime(2025, 8, 24, 22, 17, 53, 341, DateTimeKind.Utc).AddTicks(8448),
                             Name = "Critical"
                         },
                         new
@@ -234,6 +274,7 @@ namespace BRS.DAL.Migrations
                             Id = 2,
                             CreatedAt = new DateTime(2025, 8, 25, 16, 56, 51, 533, DateTimeKind.Utc).AddTicks(5585),
                             //CreatedAt = new DateTime(2025, 8, 26, 7, 28, 40, 343, DateTimeKind.Utc).AddTicks(7341),
+                            //CreatedAt = new DateTime(2025, 8, 24, 22, 17, 53, 341, DateTimeKind.Utc).AddTicks(8451),
                             Name = "High"
                         },
                         new
@@ -241,6 +282,7 @@ namespace BRS.DAL.Migrations
                             Id = 3,
                             CreatedAt = new DateTime(2025, 8, 25, 16, 56, 51, 533, DateTimeKind.Utc).AddTicks(5586),
                             //CreatedAt = new DateTime(2025, 8, 26, 7, 28, 40, 343, DateTimeKind.Utc).AddTicks(7342),
+                            //CreatedAt = new DateTime(2025, 8, 24, 22, 17, 53, 341, DateTimeKind.Utc).AddTicks(8452),
                             Name = "Medium"
                         },
                         new
@@ -248,6 +290,7 @@ namespace BRS.DAL.Migrations
                             Id = 4,
                             CreatedAt = new DateTime(2025, 8, 25, 16, 56, 51, 533, DateTimeKind.Utc).AddTicks(5586),
                             //CreatedAt = new DateTime(2025, 8, 26, 7, 28, 40, 343, DateTimeKind.Utc).AddTicks(7342),
+                            //CreatedAt = new DateTime(2025, 8, 24, 22, 17, 53, 341, DateTimeKind.Utc).AddTicks(8453),
                             Name = "Low"
                         });
                 });
@@ -286,6 +329,7 @@ namespace BRS.DAL.Migrations
                             Id = 1,
                             CreatedAt = new DateTime(2025, 8, 25, 16, 56, 51, 533, DateTimeKind.Utc).AddTicks(5623),
                             //CreatedAt = new DateTime(2025, 8, 26, 7, 28, 40, 343, DateTimeKind.Utc).AddTicks(7372),
+                            //CreatedAt = new DateTime(2025, 8, 24, 22, 17, 53, 341, DateTimeKind.Utc).AddTicks(8501),
                             Name = "ToDo"
                         },
                         new
@@ -293,6 +337,7 @@ namespace BRS.DAL.Migrations
                             Id = 2,
                             CreatedAt = new DateTime(2025, 8, 25, 16, 56, 51, 533, DateTimeKind.Utc).AddTicks(5624),
                             //CreatedAt = new DateTime(2025, 8, 26, 7, 28, 40, 343, DateTimeKind.Utc).AddTicks(7373),
+                            //CreatedAt = new DateTime(2025, 8, 24, 22, 17, 53, 341, DateTimeKind.Utc).AddTicks(8503),
                             Name = "In Review"
                         },
                         new
@@ -300,6 +345,7 @@ namespace BRS.DAL.Migrations
                             Id = 3,
                             CreatedAt = new DateTime(2025, 8, 25, 16, 56, 51, 533, DateTimeKind.Utc).AddTicks(5624),
                             //CreatedAt = new DateTime(2025, 8, 26, 7, 28, 40, 343, DateTimeKind.Utc).AddTicks(7374),
+                            //CreatedAt = new DateTime(2025, 8, 24, 22, 17, 53, 341, DateTimeKind.Utc).AddTicks(8504),
                             Name = "Done"
                         });
                 });
@@ -918,6 +964,25 @@ namespace BRS.DAL.Migrations
                     b.Navigation("Bug");
                 });
 
+            modelBuilder.Entity("BRS.DAL.Models.BugComment", b =>
+                {
+                    b.HasOne("BRS.DAL.Models.Bug", "Bug")
+                        .WithMany("BugComments")
+                        .HasForeignKey("BugId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("BRS.DAL.Models.User", "User")
+                        .WithMany("BugComments")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Bug");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("BRS.DAL.Models.BugHistory", b =>
                 {
                     b.HasOne("BRS.DAL.Models.Bug", "Bug")
@@ -1044,6 +1109,11 @@ namespace BRS.DAL.Migrations
                     b.Navigation("Status");
                 });
 
+            modelBuilder.Entity("BRS.DAL.Models.Bug", b =>
+                {
+                    b.Navigation("BugComments");
+                });
+
             modelBuilder.Entity("BRS.DAL.Models.Project", b =>
                 {
                     b.Navigation("ProjectMembers");
@@ -1063,6 +1133,8 @@ namespace BRS.DAL.Migrations
 
             modelBuilder.Entity("BRS.DAL.Models.User", b =>
                 {
+                    b.Navigation("BugComments");
+
                     b.Navigation("ProjectMembers");
 
                     b.Navigation("RefreshTokens");

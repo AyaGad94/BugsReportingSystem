@@ -1,4 +1,4 @@
-﻿using BRS.BLL.DTOs.Project;
+using BRS.BLL.DTOs.Project;
 using BRS.BLL.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -57,7 +57,6 @@ namespace BRS.WebFramework.Controllers
             {
                 return StatusCode(500, new { message = "An error occurred while processing your request.", details = ex.Message });
             }
-            
         }
 
         [HttpPut("{id}")]

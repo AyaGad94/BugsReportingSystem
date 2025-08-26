@@ -7,7 +7,7 @@ namespace BRS.BLL.DTOs.Project
         public int Id { get; set; }
         public string Name { get; set; } = string.Empty; 
         public string Description { get; set; }
-        public string ProjectStatusName { get; set; } = string.Empty;
+        public int ProjectStatusId { get; set; }
 
     }
 }

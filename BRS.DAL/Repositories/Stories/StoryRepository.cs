@@ -26,5 +26,11 @@ namespace BRS.DAL.Repositories.Stories
                                .Include(s => s.Status)
                                .FirstOrDefaultAsync(s => s.Id == id);
         }
+        public async Task<IEnumerable<Story>> GetStoriesByProjectIdAsync(int projectId)
+        {
+            return await _context.Stories
+                                 .Where(s => s.ProjectId == projectId)
+                                 .ToListAsync();
+        }
     }
 }

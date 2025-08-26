@@ -1,4 +1,4 @@
-﻿using BRS.BLL.DTOs.Stories;
+using BRS.BLL.DTOs.Stories;
 using BRS.BLL.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -25,6 +25,7 @@ namespace BRS.API.Controllers
             return Ok(await _storyService.GetAllAsync());
         }
 
+        //[HttpGet("{id:int}")]
         [HttpGet("{id}")]
         //[Authorize(Policy = "AdminOnly")]
         public async Task<IActionResult> GetById(int id)
@@ -33,6 +34,7 @@ namespace BRS.API.Controllers
             if (story == null) return NotFound();
             return Ok(story);
         }
+
 
         [HttpPost]
         [Authorize(Policy = "AdminOnly")]
@@ -58,6 +60,12 @@ namespace BRS.API.Controllers
             var deleted = await _storyService.DeleteAsync(id);
             if (!deleted) return NotFound();
             return Ok();
+        }
+        [HttpGet("project/{projectId:int}")]
+        public async Task<IActionResult> GetStoriesByProjectId(int projectId)
+        {
+            var stories = await _storyService.GetStoriesByProjectIdAsync(projectId);
+            return Ok(stories);
         }
     }
 }

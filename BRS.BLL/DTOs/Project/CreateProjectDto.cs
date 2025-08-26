@@ -4,6 +4,6 @@
     {
         public string Name { get; set; }
         public string Description { get; set; }
-        public string ProjectStatusName { get; set; }
+        public int ProjectStatusId { get; set; }
     }
 }
