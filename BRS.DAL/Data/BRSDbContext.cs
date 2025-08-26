@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
@@ -169,7 +169,6 @@ namespace BRS.DAL.Data
                 entity.Property(e => e.CreatedAt).HasDefaultValueSql("(sysutcdatetime())");
             });
            
-
             modelBuilder.Entity<Story>(entity =>
             {
                 entity.ToTable("Stories");
@@ -223,7 +222,7 @@ namespace BRS.DAL.Data
                 new ProjectStatus { Id = 2, Name = "In Progress", CreatedAt = new DateTime(2025, 8, 18) },
                 new ProjectStatus { Id = 3, Name = "Canceled", CreatedAt = new DateTime(2025, 8, 18) }
             );
-
+            
             // Seed Roles data
             modelBuilder.Entity<Role>().HasData(
                 new Role { Id = 1, Type = "Admin", Description = "Administrator role with full access", CreatedAt = new DateTime(2025, 8, 18) },
@@ -272,12 +271,14 @@ namespace BRS.DAL.Data
                       .HasForeignKey(pm => pm.UserId)
                       .OnDelete(DeleteBehavior.Cascade);
             });
+            
             modelBuilder.Entity<BugsSeverity>().HasData(
                 new BugsSeverity { Id = 1, Name = "Critical", CreatedAt = DateTime.UtcNow },
                 new BugsSeverity { Id = 2, Name = "High", CreatedAt = DateTime.UtcNow },
                 new BugsSeverity { Id = 3, Name = "Medium", CreatedAt = DateTime.UtcNow },
                 new BugsSeverity { Id = 4, Name = "Low", CreatedAt = DateTime.UtcNow }
             );
+            
             modelBuilder.Entity<BugsStatus>().HasData(
                 new BugsStatus { Id = 1, Name = "ToDo", CreatedAt = DateTime.UtcNow },
                 new BugsStatus { Id = 2, Name = "In Review", CreatedAt = DateTime.UtcNow },
@@ -318,7 +319,6 @@ namespace BRS.DAL.Data
                       .HasForeignKey(b => b.PriorityId)
                       .OnDelete(DeleteBehavior.Restrict);
             });
-
 
             modelBuilder.Entity<BugHistory>()
                  .HasOne(bh => bh.User)

@@ -1,4 +1,4 @@
-﻿using AutoMapper;
+using AutoMapper;
 using BRS.BLL.DTOs.Auth;
 using BRS.BLL.Interfaces;
 using BRS.DAL.Models;
