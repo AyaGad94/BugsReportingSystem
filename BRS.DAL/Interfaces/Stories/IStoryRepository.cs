@@ -9,5 +9,6 @@ namespace BRS.DAL.Interfaces.Stories
     {
         Task<IEnumerable<Story>> GetAllWithDetailsAsync();
         Task<Story?> GetByIdWithDetailsAsync(int id);
+        Task<IEnumerable<Story>> GetStoriesByProjectIdAsync(int projectId);
     }
 }

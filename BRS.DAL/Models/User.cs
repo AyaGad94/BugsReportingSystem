@@ -35,5 +35,6 @@ namespace BRS.DAL.Models
         // Navigation property for refresh tokens
         public virtual ICollection<RefreshToken> RefreshTokens { get; set; } = [];
         public ICollection<ProjectMember> ProjectMembers { get; set; } = new List<ProjectMember>();
+        public ICollection<BugComment> BugComments { get; set; }
     }
 }

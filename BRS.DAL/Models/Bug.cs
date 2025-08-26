@@ -23,6 +23,7 @@ namespace BRS.DAL.Models
         public BugsStatus? Status { get; set; }
         public BugsSeverity Severity { get; set; }
         public Priority Priority { get; set; }
+        public ICollection<BugComment> BugComments { get; set; }
 
     }
 }

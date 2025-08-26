@@ -22,6 +22,7 @@ namespace BRS.DAL.Interfaces
         IBugHistoryRepository BugHistories { get; }
         IBugAttachmentRepository BugAttachments { get; }
         IBugStatusRepository BugStatuses { get; }
+        IBugCommentRepository BugComments { get; }
 
         Task<int> SaveChangesAsync();
         Task BeginTransactionAsync();
