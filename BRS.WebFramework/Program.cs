@@ -168,7 +168,7 @@ namespace BRS.WebFramework
             {
                 c.SwaggerDoc("v1", new OpenApiInfo { 
                     //Title = "BRS Backend API", Version = "v1" 
-                    Title = "Bugs Reporting System API",
+                    Title = "Bugs Reporting System APIs",
                     Version = "v1",
                     Description = "API documentation for the Bug Reporting System",
                     Contact = new OpenApiContact
