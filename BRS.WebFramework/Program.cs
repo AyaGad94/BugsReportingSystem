@@ -13,7 +13,7 @@ using BRS.DAL.Data;
 using BRS.DAL.Interfaces;
 using BRS.DAL.UnitOfWork;
 using BRS.DAL.Interfaces.Bugs;
-using BRS.DAL.Repositories.Bugs; // why #AA
+using BRS.DAL.Repositories.Bugs; // why #AG
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
@@ -23,6 +23,7 @@ using System.IdentityModel.Tokens.Jwt;
 using System.Text;
 using System.Net.WebSockets;
 using BRS.BLL.Services;
+//using BRS.BLL.Services.WebSockets;
 
 namespace BRS.WebFramework
 {
@@ -46,7 +47,7 @@ namespace BRS.WebFramework
 
             builder.Services.AddControllers();
 
-            //// Add CORS
+            // Add CORS
             //builder.Services.AddCors(options =>
             //{
             //    options.AddPolicy("AllowAll", policy =>
@@ -56,6 +57,23 @@ namespace BRS.WebFramework
             //              .AllowAnyHeader();
             //    });
             //});
+
+
+            // Add CORS: allow frontend domains #AG
+            builder.Services.AddCors(options =>
+            {
+                options.AddPolicy("AllowFrontend", policy =>
+                {
+                    policy.WithOrigins(
+                            "http://localhost:3000",
+                            "http://localhost:4200",
+                            "http://127.0.0.1:5500",
+                            "http://bds44.runasp.net"
+                    )
+                    .AllowAnyHeader()
+                    .AllowAnyMethod();
+                });
+            });
 
             // Configure JWT Authentication
             builder.Services.AddAuthentication(options =>
@@ -106,13 +124,16 @@ namespace BRS.WebFramework
             builder.Services.AddAuthorization(options =>
             {
                 options.AddPolicy("AdminOnly", policy =>
-                    policy.RequireRole("Admin"));
+                    policy.RequireRole("1"));
+                    //policy.RequireRole("Admin"));
 
                 options.AddPolicy("AdminOrDeveloper", policy =>
-                    policy.RequireRole("Admin", "Developer"));
+                    policy.RequireRole("1", "2"));
+                    //policy.RequireRole("Admin", "Developer"));
 
                 options.AddPolicy("AdminOrTester", policy =>
-                    policy.RequireRole("Admin", "Tester"));
+                    policy.RequireRole("1", "3"));
+                    //policy.RequireRole("Admin", "Tester"));
 
                 //options.AddPolicy("AllUsers", policy =>
                 //    policy.RequireRole("Admin", "Developer", "Tester"));
@@ -161,8 +182,6 @@ namespace BRS.WebFramework
                 });
             });
 
-
-
             // Add AutoMapper
             builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
 
@@ -179,7 +198,7 @@ namespace BRS.WebFramework
             // Register Unit of Work
             builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
           
-            builder.Services.AddScoped<IBugRepository, BugRepository>(); ///WHY
+            builder.Services.AddScoped<IBugRepository, BugRepository>(); // #AG
 
             // Register Services
             builder.Services.AddScoped<IAuthService, AuthService>();
@@ -193,7 +212,6 @@ namespace BRS.WebFramework
             builder.Services.AddScoped<ITaskService, TaskService>();
             builder.Services.AddScoped<IBugHistoryService, BugHistoryService>();
             builder.Services.AddScoped<IBugAttachmentService, BugAttachmentService>();
-          
                       
             builder.Services.AddScoped<IBugService>(sp =>
                 new BugService(
@@ -212,6 +230,9 @@ namespace BRS.WebFramework
 
             var app = builder.Build();
 
+            // Use CORS
+            app.UseCors("AllowFrontend");
+
             // Swagger (enabled in all environments)
             //app.UseSwagger();
             //app.UseSwaggerUI();
@@ -222,16 +243,25 @@ namespace BRS.WebFramework
             //    app.UseSwagger();
             //    app.UseSwaggerUI();
             //}
-            
+
             // Enable Swagger in all environments
             app.UseSwagger();
             app.UseSwaggerUI(c =>
-
-
             {
                 c.SwaggerEndpoint("/swagger/v1/swagger.json", "BRS API v1");
                 //c.RoutePrefix = string.Empty; // Swagger UI opens at root
             });
+
+            //solving Deployment Error
+            if (app.Environment.IsDevelopment())
+            {
+                app.UseDeveloperExceptionPage(); // show full error
+            }
+            else
+            {
+                app.UseExceptionHandler("/error");
+            }
+
 
             app.UseHttpsRedirection();
             //enable websocket
@@ -253,7 +283,6 @@ namespace BRS.WebFramework
 
             // Map API routes
             app.MapControllers();
-
                         
             //mapping a websocket endpoint
             app.Map("/ws", async context =>

@@ -106,6 +106,59 @@ namespace BRS.DAL.Data
                 entity.HasOne(e => e.Role)
                 .WithMany(r => r.Users)
                 .HasForeignKey(e => e.RoleId);
+
+                entity.HasData(
+                    new User
+                    {
+                        Id = 1,
+                        Email = "admin1@gmail.com",
+                        Username = "Admin 1",
+                        FirstName = "Admin",
+                        LastName = "Admin1",
+                        Password = "O04maomAXJ0CD5rKZjitY+hwH8jHXAyhlS0UBU0fEM8=!",
+                        RoleId = 1,
+                        IsDeleted = false,
+                        CreatedAt = new DateTime(2025, 8, 25)
+                    });
+                entity.HasData(
+                    new User
+                    {
+                        Id = 2,
+                        Email = "admin2@gmail.com",
+                        Username = "Admin 2",
+                        FirstName = "Admin",
+                        LastName = "Admin2",
+                        Password = "O04maomAXJ0CD5rKZjitY+hwH8jHXAyhlS0UBU0fEM8=",
+                        RoleId = 1,
+                        IsDeleted = false,
+                        CreatedAt = new DateTime(2025, 8, 25)
+                    });
+                entity.HasData(
+                    new User
+                    {
+                        Id = 3,
+                        Email = "admin3@gmail.com",
+                        Username = "Admin 3",
+                        FirstName = "Admin",
+                        LastName = "Admin3",
+                        Password = "O04maomAXJ0CD5rKZjitY+hwH8jHXAyhlS0UBU0fEM8=",
+                        RoleId = 1,
+                        IsDeleted = false,
+                        CreatedAt = new DateTime(2025, 8, 25)
+                    });
+                entity.HasData(
+                    new User
+                    {
+                        Id = 4,
+                        Email = "admin4@gmail.com",
+                        Username = "Frontend Admin",
+                        FirstName = "Admin",
+                        LastName = "Admin 4",
+                        Password = "O04maomAXJ0CD5rKZjitY+hwH8jHXAyhlS0UBU0fEM8=",
+                        RoleId = 1,
+                        IsDeleted = false,
+                        CreatedAt = new DateTime(2025, 8, 25)
+                    });
             });
 
             modelBuilder.Entity<Role>(entity =>
