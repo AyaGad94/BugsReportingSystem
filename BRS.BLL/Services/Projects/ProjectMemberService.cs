@@ -94,7 +94,7 @@ namespace BRS.BLL.Services.Projects
                 UserId = user.Id,
                 Username = user.Username,
                 Email = user.Email,
-                RoleId = user.RoleId,            // ✅ Fix: include RoleId
+                RoleId = user.RoleId,            //  Fix: include RoleId
                 RoleName = role?.Type
             };
         }
@@ -130,7 +130,7 @@ namespace BRS.BLL.Services.Projects
                     UserId = pm.UserId,
                     ProjectName = project?.Name,
                     UserName = user?.Username,
-                    RoleId = user.RoleId,        // ✅ Fix
+                    RoleId = user.RoleId,        //  Fix
                     RoleName = role?.Type
                 });
             }
@@ -156,7 +156,7 @@ namespace BRS.BLL.Services.Projects
                     UserId = user.Id,
                     Username = user.Username,
                     Email = user.Email,
-                    RoleId = user.RoleId,        // ✅ Fix
+                    RoleId = user.RoleId,        //  Fix
                     RoleName = role?.Type
                 });
             }
