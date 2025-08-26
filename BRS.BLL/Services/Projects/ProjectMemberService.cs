@@ -1,4 +1,4 @@
-﻿using AutoMapper;
+using AutoMapper;
 using BRS.BLL.DTOs.Project;
 using BRS.BLL.DTOs.ProjectMember;
 using BRS.BLL.Interfaces;
@@ -16,11 +16,12 @@ namespace BRS.BLL.Services.Projects
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
 
-        public ProjectMemberService(IUnitOfWork unitOfWork)
+        public ProjectMemberService(IUnitOfWork unitOfWork, IMapper mapper) //  Inject mapper
         {
             _unitOfWork = unitOfWork;
+            _mapper = mapper;
         }
-    
+
         public async Task<ProjectMemberDto> AssignUserAsync(ProjectMemberDto dto)
         {
             var projectMember = _mapper.Map<ProjectMember>(dto);
@@ -33,18 +34,17 @@ namespace BRS.BLL.Services.Projects
 
             return _mapper.Map<ProjectMemberDto>(result);
         }
+
         public async Task<List<ProjectMemberDto>> GetAllMembersAsync()
         {
-
             var members = await _unitOfWork.ProjectMembers.GetAllAsync();
-
             var result = new List<ProjectMemberDto>();
 
             foreach (var pm in members)
             {
-                // Load Project and User for each member
                 var project = await _unitOfWork.Projects.GetByIdAsync(pm.ProjectId);
                 var user = await _unitOfWork.Users.GetByIdAsync(pm.UserId);
+                var role = await _unitOfWork.Roles.GetByIdAsync(user.RoleId);
 
                 result.Add(new ProjectMemberDto
                 {
@@ -52,15 +52,15 @@ namespace BRS.BLL.Services.Projects
                     ProjectId = pm.ProjectId,
                     UserId = pm.UserId,
                     ProjectName = project?.Name,
-                    UserName = user?.Username
+                    UserName = user?.Username,
+                    RoleId = user.RoleId,          //  Fix: include RoleId
+                    RoleName = role?.Type          //  Fix: include RoleName
                 });
             }
 
             return result;
         }
 
-
-       
         public async Task<ProjectMemberUserDto> AssignByNamesAsync(ProjectMemberAssignDto dto)
         {
             var project = (await _unitOfWork.Projects.GetAllAsync())
@@ -73,7 +73,6 @@ namespace BRS.BLL.Services.Projects
             if (user == null)
                 throw new Exception($"User '{dto.Username}' not found.");
 
-            // Prevent duplicate assignment
             var exists = (await _unitOfWork.ProjectMembers.GetAllAsync())
                 .Any(pm => pm.ProjectId == project.Id && pm.UserId == user.Id);
             if (exists)
@@ -88,7 +87,6 @@ namespace BRS.BLL.Services.Projects
             await _unitOfWork.ProjectMembers.AddAsync(projectMember);
             await _unitOfWork.CompleteAsync();
 
-            // Build the user response
             var role = await _unitOfWork.Roles.GetByIdAsync(user.RoleId);
 
             return new ProjectMemberUserDto
@@ -96,10 +94,10 @@ namespace BRS.BLL.Services.Projects
                 UserId = user.Id,
                 Username = user.Username,
                 Email = user.Email,
+                RoleId = user.RoleId,            //  Fix: include RoleId
                 RoleName = role?.Type
             };
         }
-
 
         public async Task RemoveAsync(int projectId, int userId)
         {
@@ -121,10 +119,9 @@ namespace BRS.BLL.Services.Projects
             var result = new List<ProjectMemberDto>();
             foreach (var pm in members)
             {
-                var project = (await _unitOfWork.Projects.GetAllAsync())
-                    .FirstOrDefault(p => p.Id == pm.ProjectId);
-                var user = (await _unitOfWork.Users.GetAllAsync())
-                    .FirstOrDefault(u => u.Id == pm.UserId);
+                var project = await _unitOfWork.Projects.GetByIdAsync(pm.ProjectId);
+                var user = await _unitOfWork.Users.GetByIdAsync(pm.UserId);
+                var role = await _unitOfWork.Roles.GetByIdAsync(user.RoleId);
 
                 result.Add(new ProjectMemberDto
                 {
@@ -132,13 +129,14 @@ namespace BRS.BLL.Services.Projects
                     ProjectId = pm.ProjectId,
                     UserId = pm.UserId,
                     ProjectName = project?.Name,
-                    UserName = user?.Username
+                    UserName = user?.Username,
+                    RoleId = user.RoleId,        //  Fix
+                    RoleName = role?.Type
                 });
             }
 
             return result;
         }
-
 
         public async Task<IEnumerable<ProjectMemberUserDto>> GetUsersByProjectIdAsync(int projectId)
         {
@@ -151,21 +149,19 @@ namespace BRS.BLL.Services.Projects
             foreach (var pm in members)
             {
                 var user = await _unitOfWork.Users.GetByIdAsync(pm.UserId);
+                var role = await _unitOfWork.Roles.GetByIdAsync(user.RoleId);
 
                 result.Add(new ProjectMemberUserDto
                 {
                     UserId = user.Id,
                     Username = user.Username,
                     Email = user.Email,
-                    RoleName = (await _unitOfWork.Roles.GetByIdAsync(user.RoleId))?.Type
+                    RoleId = user.RoleId,        //  Fix
+                    RoleName = role?.Type
                 });
             }
 
             return result;
         }
-
-
-
-
     }
 }
