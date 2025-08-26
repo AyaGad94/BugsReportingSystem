@@ -56,14 +56,7 @@ namespace BRS.DAL.Repositories.Projects
                              .AsNoTracking()
                              .ToListAsync();
         }
-        //public async Task<IEnumerable<User>> GetUsersByProjectIdAsync(int projectId)
-        //{
-        //    return await _ctx.ProjectMembers
-        //        .Where(pm => pm.ProjectId == projectId)
-        //        .Select(pm => pm.User)   // navigation property
-        //        .Include(u => u.Role)    // include Role if you have Role navigation
-        //        .ToListAsync();
-        //}
+     
         public async Task<IEnumerable<User>> GetUsersByProjectIdAsync(int projectId)
         {
             return await _ctx.ProjectMembers
