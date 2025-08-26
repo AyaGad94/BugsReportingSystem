@@ -6,144 +6,112 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace BRS.DAL.Migrations
 {
     /// <inheritdoc />
-    public partial class AddProjectIdToBugsTable : Migration
+    public partial class init2 : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.AddColumn<int>(
-                name: "ProjectId",
-                table: "Bugs",
-                type: "int",
-                nullable: false,
-                defaultValue: 0);
-
             migrationBuilder.UpdateData(
                 table: "BugsSeverities",
                 keyColumn: "Id",
                 keyValue: 1,
                 column: "CreatedAt",
-                value: new DateTime(2025, 8, 19, 12, 3, 52, 38, DateTimeKind.Utc).AddTicks(5072));
+                value: new DateTime(2025, 8, 25, 15, 26, 1, 439, DateTimeKind.Utc).AddTicks(3847));
 
             migrationBuilder.UpdateData(
                 table: "BugsSeverities",
                 keyColumn: "Id",
                 keyValue: 2,
                 column: "CreatedAt",
-                value: new DateTime(2025, 8, 19, 12, 3, 52, 38, DateTimeKind.Utc).AddTicks(5074));
+                value: new DateTime(2025, 8, 25, 15, 26, 1, 439, DateTimeKind.Utc).AddTicks(3849));
 
             migrationBuilder.UpdateData(
                 table: "BugsSeverities",
                 keyColumn: "Id",
                 keyValue: 3,
                 column: "CreatedAt",
-                value: new DateTime(2025, 8, 19, 12, 3, 52, 38, DateTimeKind.Utc).AddTicks(5076));
+                value: new DateTime(2025, 8, 25, 15, 26, 1, 439, DateTimeKind.Utc).AddTicks(3850));
 
             migrationBuilder.UpdateData(
                 table: "BugsSeverities",
                 keyColumn: "Id",
                 keyValue: 4,
                 column: "CreatedAt",
-                value: new DateTime(2025, 8, 19, 12, 3, 52, 38, DateTimeKind.Utc).AddTicks(5077));
+                value: new DateTime(2025, 8, 25, 15, 26, 1, 439, DateTimeKind.Utc).AddTicks(3851));
 
             migrationBuilder.UpdateData(
                 table: "BugsStatuses",
                 keyColumn: "Id",
                 keyValue: 1,
                 column: "CreatedAt",
-                value: new DateTime(2025, 8, 19, 12, 3, 52, 38, DateTimeKind.Utc).AddTicks(5111));
+                value: new DateTime(2025, 8, 25, 15, 26, 1, 439, DateTimeKind.Utc).AddTicks(3886));
 
             migrationBuilder.UpdateData(
                 table: "BugsStatuses",
                 keyColumn: "Id",
                 keyValue: 2,
                 column: "CreatedAt",
-                value: new DateTime(2025, 8, 19, 12, 3, 52, 38, DateTimeKind.Utc).AddTicks(5112));
+                value: new DateTime(2025, 8, 25, 15, 26, 1, 439, DateTimeKind.Utc).AddTicks(3888));
 
             migrationBuilder.UpdateData(
                 table: "BugsStatuses",
                 keyColumn: "Id",
                 keyValue: 3,
                 column: "CreatedAt",
-                value: new DateTime(2025, 8, 19, 12, 3, 52, 38, DateTimeKind.Utc).AddTicks(5113));
-
-            migrationBuilder.CreateIndex(
-                name: "IX_Bugs_ProjectId",
-                table: "Bugs",
-                column: "ProjectId");
-
-            migrationBuilder.AddForeignKey(
-                name: "FK_Bugs_Projects_ProjectId",
-                table: "Bugs",
-                column: "ProjectId",
-                principalTable: "Projects",
-                principalColumn: "Id",
-                onDelete: ReferentialAction.Cascade);
+                value: new DateTime(2025, 8, 25, 15, 26, 1, 439, DateTimeKind.Utc).AddTicks(3888));
         }
 
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.DropForeignKey(
-                name: "FK_Bugs_Projects_ProjectId",
-                table: "Bugs");
-
-            migrationBuilder.DropIndex(
-                name: "IX_Bugs_ProjectId",
-                table: "Bugs");
-
-            migrationBuilder.DropColumn(
-                name: "ProjectId",
-                table: "Bugs");
-
             migrationBuilder.UpdateData(
                 table: "BugsSeverities",
                 keyColumn: "Id",
                 keyValue: 1,
                 column: "CreatedAt",
-                value: new DateTime(2025, 8, 19, 10, 20, 48, 258, DateTimeKind.Utc).AddTicks(8276));
+                value: new DateTime(2025, 8, 22, 22, 19, 38, 460, DateTimeKind.Utc).AddTicks(6259));
 
             migrationBuilder.UpdateData(
                 table: "BugsSeverities",
                 keyColumn: "Id",
                 keyValue: 2,
                 column: "CreatedAt",
-                value: new DateTime(2025, 8, 19, 10, 20, 48, 258, DateTimeKind.Utc).AddTicks(8278));
+                value: new DateTime(2025, 8, 22, 22, 19, 38, 460, DateTimeKind.Utc).AddTicks(6262));
 
             migrationBuilder.UpdateData(
                 table: "BugsSeverities",
                 keyColumn: "Id",
                 keyValue: 3,
                 column: "CreatedAt",
-                value: new DateTime(2025, 8, 19, 10, 20, 48, 258, DateTimeKind.Utc).AddTicks(8279));
+                value: new DateTime(2025, 8, 22, 22, 19, 38, 460, DateTimeKind.Utc).AddTicks(6263));
 
             migrationBuilder.UpdateData(
                 table: "BugsSeverities",
                 keyColumn: "Id",
                 keyValue: 4,
                 column: "CreatedAt",
-                value: new DateTime(2025, 8, 19, 10, 20, 48, 258, DateTimeKind.Utc).AddTicks(8280));
+                value: new DateTime(2025, 8, 22, 22, 19, 38, 460, DateTimeKind.Utc).AddTicks(6264));
 
             migrationBuilder.UpdateData(
                 table: "BugsStatuses",
                 keyColumn: "Id",
                 keyValue: 1,
                 column: "CreatedAt",
-                value: new DateTime(2025, 8, 19, 10, 20, 48, 258, DateTimeKind.Utc).AddTicks(8313));
+                value: new DateTime(2025, 8, 22, 22, 19, 38, 460, DateTimeKind.Utc).AddTicks(6357));
 
             migrationBuilder.UpdateData(
                 table: "BugsStatuses",
                 keyColumn: "Id",
                 keyValue: 2,
                 column: "CreatedAt",
-                value: new DateTime(2025, 8, 19, 10, 20, 48, 258, DateTimeKind.Utc).AddTicks(8314));
+                value: new DateTime(2025, 8, 22, 22, 19, 38, 460, DateTimeKind.Utc).AddTicks(6358));
 
             migrationBuilder.UpdateData(
                 table: "BugsStatuses",
                 keyColumn: "Id",
                 keyValue: 3,
                 column: "CreatedAt",
-                value: new DateTime(2025, 8, 19, 10, 20, 48, 258, DateTimeKind.Utc).AddTicks(8316));
+                value: new DateTime(2025, 8, 22, 22, 19, 38, 460, DateTimeKind.Utc).AddTicks(6359));
         }
     }
 }

@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace BRS.DAL.Migrations
 {
     [DbContext(typeof(BRSDbContext))]
-    [Migration("20250818190351_AddBugsStatusTable")]
-    partial class AddBugsStatusTable
+    [Migration("20250825152601_init2")]
+    partial class init2
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -24,6 +24,177 @@ namespace BRS.DAL.Migrations
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
+
+            modelBuilder.Entity("BRS.DAL.Models.Bug", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ActualResult")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("AssignedTo")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ExpectedResult")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("PriorityId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("ProjectId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ReportedBy")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SeverityId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("StatusId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("StoryId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AssignedTo");
+
+                    b.HasIndex("PriorityId");
+
+                    b.HasIndex("ProjectId");
+
+                    b.HasIndex("ReportedBy");
+
+                    b.HasIndex("SeverityId");
+
+                    b.HasIndex("StatusId");
+
+                    b.HasIndex("StoryId");
+
+                    b.ToTable("Bugs", (string)null);
+                });
+
+            modelBuilder.Entity("BRS.DAL.Models.BugAttachment", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("BugId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("FileName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("FilePath")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("FileSize")
+                        .HasColumnType("int");
+
+                    b.Property<string>("FileType")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BugId");
+
+                    b.ToTable("BugAttachments");
+                });
+
+            modelBuilder.Entity("BRS.DAL.Models.BugHistory", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("BugId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ChangedBy")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ChangedField")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("NewStatus")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("OldStatus")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BugId");
+
+                    b.HasIndex("ChangedBy");
+
+                    b.ToTable("BugHistories");
+                });
 
             modelBuilder.Entity("BRS.DAL.Models.BugsSeverity", b =>
                 {
@@ -57,25 +228,25 @@ namespace BRS.DAL.Migrations
                         new
                         {
                             Id = 1,
-                            CreatedAt = new DateTime(2025, 8, 18, 19, 3, 51, 220, DateTimeKind.Utc).AddTicks(7826),
+                            CreatedAt = new DateTime(2025, 8, 25, 15, 26, 1, 439, DateTimeKind.Utc).AddTicks(3847),
                             Name = "Critical"
                         },
                         new
                         {
                             Id = 2,
-                            CreatedAt = new DateTime(2025, 8, 18, 19, 3, 51, 220, DateTimeKind.Utc).AddTicks(7830),
+                            CreatedAt = new DateTime(2025, 8, 25, 15, 26, 1, 439, DateTimeKind.Utc).AddTicks(3849),
                             Name = "High"
                         },
                         new
                         {
                             Id = 3,
-                            CreatedAt = new DateTime(2025, 8, 18, 19, 3, 51, 220, DateTimeKind.Utc).AddTicks(7831),
+                            CreatedAt = new DateTime(2025, 8, 25, 15, 26, 1, 439, DateTimeKind.Utc).AddTicks(3850),
                             Name = "Medium"
                         },
                         new
                         {
                             Id = 4,
-                            CreatedAt = new DateTime(2025, 8, 18, 19, 3, 51, 220, DateTimeKind.Utc).AddTicks(7832),
+                            CreatedAt = new DateTime(2025, 8, 25, 15, 26, 1, 439, DateTimeKind.Utc).AddTicks(3851),
                             Name = "Low"
                         });
                 });
@@ -112,19 +283,19 @@ namespace BRS.DAL.Migrations
                         new
                         {
                             Id = 1,
-                            CreatedAt = new DateTime(2025, 8, 18, 19, 3, 51, 220, DateTimeKind.Utc).AddTicks(7920),
+                            CreatedAt = new DateTime(2025, 8, 25, 15, 26, 1, 439, DateTimeKind.Utc).AddTicks(3886),
                             Name = "ToDo"
                         },
                         new
                         {
                             Id = 2,
-                            CreatedAt = new DateTime(2025, 8, 18, 19, 3, 51, 220, DateTimeKind.Utc).AddTicks(7921),
+                            CreatedAt = new DateTime(2025, 8, 25, 15, 26, 1, 439, DateTimeKind.Utc).AddTicks(3888),
                             Name = "In Review"
                         },
                         new
                         {
                             Id = 3,
-                            CreatedAt = new DateTime(2025, 8, 18, 19, 3, 51, 220, DateTimeKind.Utc).AddTicks(7922),
+                            CreatedAt = new DateTime(2025, 8, 25, 15, 26, 1, 439, DateTimeKind.Utc).AddTicks(3888),
                             Name = "Done"
                         });
                 });
@@ -279,6 +450,26 @@ namespace BRS.DAL.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("ProjectStatuses");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CreatedAt = new DateTime(2025, 8, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Delivered"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CreatedAt = new DateTime(2025, 8, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "In Progress"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CreatedAt = new DateTime(2025, 8, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Canceled"
+                        });
                 });
 
             modelBuilder.Entity("BRS.DAL.Models.RefreshToken", b =>
@@ -393,7 +584,7 @@ namespace BRS.DAL.Migrations
                             Id = 2,
                             CreatedAt = new DateTime(2025, 8, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Description = "Developer role - Standard role",
-                            Type = "(Developer"
+                            Type = "Developer"
                         },
                         new
                         {
@@ -603,6 +794,92 @@ namespace BRS.DAL.Migrations
                     b.ToTable("Stories", (string)null);
                 });
 
+            modelBuilder.Entity("BRS.DAL.Models.Bug", b =>
+                {
+                    b.HasOne("BRS.DAL.Models.User", "AssignedToUser")
+                        .WithMany()
+                        .HasForeignKey("AssignedTo")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("BRS.DAL.Models.Priority", "Priority")
+                        .WithMany()
+                        .HasForeignKey("PriorityId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("BRS.DAL.Models.Project", "Project")
+                        .WithMany()
+                        .HasForeignKey("ProjectId");
+
+                    b.HasOne("BRS.DAL.Models.User", "ReportedByUser")
+                        .WithMany()
+                        .HasForeignKey("ReportedBy")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("BRS.DAL.Models.BugsSeverity", "Severity")
+                        .WithMany()
+                        .HasForeignKey("SeverityId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("BRS.DAL.Models.BugsStatus", "Status")
+                        .WithMany()
+                        .HasForeignKey("StatusId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Story", "Story")
+                        .WithMany("Bugs")
+                        .HasForeignKey("StoryId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("AssignedToUser");
+
+                    b.Navigation("Priority");
+
+                    b.Navigation("Project");
+
+                    b.Navigation("ReportedByUser");
+
+                    b.Navigation("Severity");
+
+                    b.Navigation("Status");
+
+                    b.Navigation("Story");
+                });
+
+            modelBuilder.Entity("BRS.DAL.Models.BugAttachment", b =>
+                {
+                    b.HasOne("BRS.DAL.Models.Bug", "Bug")
+                        .WithMany()
+                        .HasForeignKey("BugId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Bug");
+                });
+
+            modelBuilder.Entity("BRS.DAL.Models.BugHistory", b =>
+                {
+                    b.HasOne("BRS.DAL.Models.Bug", "Bug")
+                        .WithMany()
+                        .HasForeignKey("BugId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("BRS.DAL.Models.User", "User")
+                        .WithMany()
+                        .HasForeignKey("ChangedBy")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Bug");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("BRS.DAL.Models.Project", b =>
                 {
                     b.HasOne("BRS.DAL.Models.ProjectStatus", "ProjectStatus")
@@ -732,6 +1009,11 @@ namespace BRS.DAL.Migrations
                     b.Navigation("ProjectMembers");
 
                     b.Navigation("RefreshTokens");
+                });
+
+            modelBuilder.Entity("Story", b =>
+                {
+                    b.Navigation("Bugs");
                 });
 #pragma warning restore 612, 618
         }

@@ -1,9 +1,11 @@
-﻿using BRS.BLL.DTOs.Project;
+using BRS.BLL.DTOs.Project;
 using BRS.BLL.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BRS.WebFramework.Controllers
 {
+    [Authorize]
     [ApiController]
     [Route("api/[controller]")]
     public class ProjectController : ControllerBase
@@ -16,6 +18,7 @@ namespace BRS.WebFramework.Controllers
         }
 
         [HttpGet]
+        [Authorize(Policy = "AdminOnly")]
         public async Task<IActionResult> GetAll()
         {
             var projects = await _projectService.GetAllAsync();
@@ -23,6 +26,7 @@ namespace BRS.WebFramework.Controllers
         }
 
         [HttpGet("{id}")]
+        [Authorize(Policy = "AdminOnly")]
         public async Task<IActionResult> GetById(int id)
         {
             var project = await _projectService.GetByIdAsync(id);
@@ -32,16 +36,31 @@ namespace BRS.WebFramework.Controllers
             return Ok(project);
         }
 
+        [HttpGet("user/{userId}")]
+        [Authorize(Policy = "AdminOnly")]
+        public async Task<IActionResult> GetProjectsForUser(int userId)
+        {
+            var projects = await _projectService.GetProjectsForUserAsync(userId);
+            return Ok(projects);
+        }
 
         [HttpPost]
-
+        [Authorize(Policy = "AdminOnly")]
         public async Task<IActionResult> Create([FromBody] CreateProjectDto dto)
         {
-            var result = await _projectService.AddAsync(dto);
-            return Ok(result);
+            try 
+            {
+                var result = await _projectService.AddAsync(dto);
+                return CreatedAtAction(nameof(GetById), new { id = result.Id }, result);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { message = "An error occurred while processing your request.", details = ex.Message });
+            }
         }
 
         [HttpPut("{id}")]
+        [Authorize(Policy = "AdminOnly")]
         public async Task<IActionResult> Update(int id, [FromBody] ProjectDto projectDto)
         {
             if (id != projectDto.Id)
@@ -55,6 +74,7 @@ namespace BRS.WebFramework.Controllers
         }
 
         [HttpDelete("{id}")]
+        [Authorize(Policy = "AdminOnly")]
         public async Task<IActionResult> Delete(int id)
         {
             var deleted = await _projectService.DeleteAsync(id);

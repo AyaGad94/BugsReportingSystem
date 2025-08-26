@@ -1,4 +1,4 @@
-﻿using AutoMapper;
+using AutoMapper;
 using BRS.BLL.DTOs.Auth;
 using BRS.BLL.Interfaces;
 using BRS.DAL.Models;
@@ -27,35 +27,42 @@ namespace BRS.WebFramework.Controllers
         [HttpPost("register")]
         public async Task<ActionResult<AuthResponseDto>> Register(RegisterDto registeruserDto)
         {
-            // Check if email already exists
-            if (await _authService.EmailExistsAsync(registeruserDto.Email))
-                return BadRequest(new { message = "Email is already in use" });
-
-            // Register new user
-            var useId = await _authService.RegisterUserAsync(registeruserDto);
-
-            // Get created user
-            var userDto = await _userService.GetUserByIdAsync(useId.Id);
-            if (userDto == null)
-                return StatusCode(500, new { message = "Error retrieving created user" });
-
-            // Map DTO to entity for token generation
-            var userEntity = _mapper.Map<User>(userDto);
-
-            // Generate token
-            var token = _authService.GenerateAccessToken(userEntity);
-            var refreshToken = await _authService.GenerateRefreshTokenAsync(userEntity);
-
-            return Ok(new AuthResponseDto
+            try
             {
-                Token = token,
-                RefreshToken = refreshToken,
-                UserId = userDto.Id,
-                Email = userDto.Email,
-                UserName = $"{userDto.FirstName} {userDto.LastName}",
-                Role_Id = userEntity.RoleId,
-                ExpiresAt = _authService.GetTokenExpirationDate(token)
-            });
+                // Check if email already exists
+                if (await _authService.EmailExistsAsync(registeruserDto.Email))
+                    return BadRequest(new { message = "Email is already in use" });
+
+                // Register new user
+                var useId = await _authService.RegisterUserAsync(registeruserDto);
+
+                // Get created user
+                var userDto = await _userService.GetUserByIdAsync(useId.Id);
+                if (userDto == null)
+                    return StatusCode(500, new { message = "Error retrieving created user" });
+
+                // Map DTO to entity for token generation
+                var userEntity = _mapper.Map<User>(userDto);
+
+                // Generate token
+                var token = _authService.GenerateAccessToken(userEntity);
+                var refreshToken = await _authService.GenerateRefreshTokenAsync(userEntity);
+
+                return Ok(new AuthResponseDto
+                {
+                    Token = token,
+                    RefreshToken = refreshToken,
+                    UserId = userDto.Id,
+                    Email = userDto.Email,
+                    UserName = $"{userDto.FirstName} {userDto.LastName}",
+                    Role_Id = userEntity.RoleId,
+                    ExpiresAt = _authService.GetTokenExpirationDate(token)
+                });
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { message = "An error occurred while processing your request.", details = ex.Message });
+            } 
         }
 
         [HttpPost("login")]

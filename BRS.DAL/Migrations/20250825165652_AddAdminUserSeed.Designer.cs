@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace BRS.DAL.Migrations
 {
     [DbContext(typeof(BRSDbContext))]
-    [Migration("20250819132615_InitialCreate")]
-    partial class InitialCreate
+    [Migration("20250825165652_AddAdminUserSeed")]
+    partial class AddAdminUserSeed
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -228,25 +228,25 @@ namespace BRS.DAL.Migrations
                         new
                         {
                             Id = 1,
-                            CreatedAt = new DateTime(2025, 8, 19, 13, 26, 15, 245, DateTimeKind.Utc).AddTicks(5785),
+                            CreatedAt = new DateTime(2025, 8, 25, 16, 56, 51, 533, DateTimeKind.Utc).AddTicks(5582),
                             Name = "Critical"
                         },
                         new
                         {
                             Id = 2,
-                            CreatedAt = new DateTime(2025, 8, 19, 13, 26, 15, 245, DateTimeKind.Utc).AddTicks(5789),
+                            CreatedAt = new DateTime(2025, 8, 25, 16, 56, 51, 533, DateTimeKind.Utc).AddTicks(5585),
                             Name = "High"
                         },
                         new
                         {
                             Id = 3,
-                            CreatedAt = new DateTime(2025, 8, 19, 13, 26, 15, 245, DateTimeKind.Utc).AddTicks(5790),
+                            CreatedAt = new DateTime(2025, 8, 25, 16, 56, 51, 533, DateTimeKind.Utc).AddTicks(5586),
                             Name = "Medium"
                         },
                         new
                         {
                             Id = 4,
-                            CreatedAt = new DateTime(2025, 8, 19, 13, 26, 15, 245, DateTimeKind.Utc).AddTicks(5792),
+                            CreatedAt = new DateTime(2025, 8, 25, 16, 56, 51, 533, DateTimeKind.Utc).AddTicks(5586),
                             Name = "Low"
                         });
                 });
@@ -283,19 +283,19 @@ namespace BRS.DAL.Migrations
                         new
                         {
                             Id = 1,
-                            CreatedAt = new DateTime(2025, 8, 19, 13, 26, 15, 245, DateTimeKind.Utc).AddTicks(5831),
+                            CreatedAt = new DateTime(2025, 8, 25, 16, 56, 51, 533, DateTimeKind.Utc).AddTicks(5623),
                             Name = "ToDo"
                         },
                         new
                         {
                             Id = 2,
-                            CreatedAt = new DateTime(2025, 8, 19, 13, 26, 15, 245, DateTimeKind.Utc).AddTicks(5833),
+                            CreatedAt = new DateTime(2025, 8, 25, 16, 56, 51, 533, DateTimeKind.Utc).AddTicks(5624),
                             Name = "In Review"
                         },
                         new
                         {
                             Id = 3,
-                            CreatedAt = new DateTime(2025, 8, 19, 13, 26, 15, 245, DateTimeKind.Utc).AddTicks(5834),
+                            CreatedAt = new DateTime(2025, 8, 25, 16, 56, 51, 533, DateTimeKind.Utc).AddTicks(5624),
                             Name = "Done"
                         });
                 });
@@ -584,7 +584,7 @@ namespace BRS.DAL.Migrations
                             Id = 2,
                             CreatedAt = new DateTime(2025, 8, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Description = "Developer role - Standard role",
-                            Type = "(Developer"
+                            Type = "Developer"
                         },
                         new
                         {
@@ -761,6 +761,56 @@ namespace BRS.DAL.Migrations
                         .IsUnique();
 
                     b.ToTable("Users");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CreatedAt = new DateTime(2025, 8, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "admin1@gmail.com",
+                            FirstName = "Admin",
+                            IsDeleted = false,
+                            LastName = "Admin1",
+                            Password = "O04maomAXJ0CD5rKZjitY+hwH8jHXAyhlS0UBU0fEM8=!",
+                            RoleId = 1,
+                            Username = "Admin 1"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CreatedAt = new DateTime(2025, 8, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "admin2@gmail.com",
+                            FirstName = "Admin",
+                            IsDeleted = false,
+                            LastName = "Admin2",
+                            Password = "O04maomAXJ0CD5rKZjitY+hwH8jHXAyhlS0UBU0fEM8=",
+                            RoleId = 1,
+                            Username = "Admin 2"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CreatedAt = new DateTime(2025, 8, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "admin3@gmail.com",
+                            FirstName = "Admin",
+                            IsDeleted = false,
+                            LastName = "Admin3",
+                            Password = "O04maomAXJ0CD5rKZjitY+hwH8jHXAyhlS0UBU0fEM8=",
+                            RoleId = 1,
+                            Username = "Admin 3"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CreatedAt = new DateTime(2025, 8, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "admin4@gmail.com",
+                            FirstName = "Admin",
+                            IsDeleted = false,
+                            LastName = "Admin 4",
+                            Password = "O04maomAXJ0CD5rKZjitY+hwH8jHXAyhlS0UBU0fEM8=",
+                            RoleId = 1,
+                            Username = "Frontend Admin"
+                        });
                 });
 
             modelBuilder.Entity("Story", b =>

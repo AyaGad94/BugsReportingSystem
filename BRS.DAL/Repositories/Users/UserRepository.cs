@@ -19,6 +19,7 @@ namespace BRS.DAL.Repositories.Users
         public async Task<User?> GetByEmailAsync(string email)
         {
             return await _context.Users
+                .Include(u => u.Role) 
                 .SingleOrDefaultAsync(u => u.Email == email && !u.IsDeleted);
         }
         public async Task<User?> GetByUsernameAsync(string username)
@@ -27,11 +28,19 @@ namespace BRS.DAL.Repositories.Users
                 .Include(u => u.Role)
                 .FirstOrDefaultAsync(u => u.Username == username);
         }
-        public async Task<IEnumerable<User>> GetUsersByRoleAsync(string roleType)
+        //public async Task<IEnumerable<User>> GetUsersByRoleAsync(string roleType)
+        //{
+        //    return await _dbSet
+        //        .Include(u => u.Role)
+        //        .Where(u => u.Role.Type == roleType)
+        //        .ToListAsync();
+        //}
+
+        public async Task<IEnumerable<User>> GetUsersByRoleAsync(int roleId)
         {
             return await _dbSet
                 .Include(u => u.Role)
-                .Where(u => u.Role.Type == roleType)
+                .Where(u => u.RoleId == roleId && !u.IsDeleted)
                 .ToListAsync();
         }
         public async Task<bool> IsEmailExistsAsync(string email)
@@ -42,7 +51,7 @@ namespace BRS.DAL.Repositories.Users
 
         public async Task<bool> ChangePasswordAsync(int id, string newPassword)
         {
-            var user = await _context.Users.FindAsync(id);
+            var user = await GetByIdAsync(id);
             if (user == null || user.IsDeleted)
             {
                 return false;

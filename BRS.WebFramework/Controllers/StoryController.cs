@@ -1,10 +1,12 @@
-﻿using BRS.BLL.DTOs.Stories;
+using BRS.BLL.DTOs.Stories;
 using BRS.BLL.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
 
 namespace BRS.API.Controllers
 {
+    [Authorize]
     [Route("api/[controller]")]
     [ApiController]
     public class StoryController : ControllerBase
@@ -17,12 +19,15 @@ namespace BRS.API.Controllers
         }
 
         [HttpGet]
+        [Authorize(Policy = "AdminOnly")]
         public async Task<IActionResult> GetAll()
         {
             return Ok(await _storyService.GetAllAsync());
         }
 
-        [HttpGet("{id:int}")]
+        //[HttpGet("{id:int}")]
+        [HttpGet("{id}")]
+        //[Authorize(Policy = "AdminOnly")]
         public async Task<IActionResult> GetById(int id)
         {
             var story = await _storyService.GetByIdAsync(id);
@@ -32,6 +37,7 @@ namespace BRS.API.Controllers
 
 
         [HttpPost]
+        [Authorize(Policy = "AdminOnly")]
         public async Task<IActionResult> Create(CreateStoryDto dto)
         {
             var created = await _storyService.CreateAsync(dto);
@@ -39,6 +45,7 @@ namespace BRS.API.Controllers
         }
 
         [HttpPut("{id}")]
+        [Authorize(Policy = "AdminOnly")]
         public async Task<IActionResult> Update(int id, CreateStoryDto dto)
         {
             var updated = await _storyService.UpdateAsync(id, dto);
@@ -47,6 +54,7 @@ namespace BRS.API.Controllers
         }
 
         [HttpDelete("{id}")]
+        [Authorize(Policy = "AdminOnly")]
         public async Task<IActionResult> Delete(int id)
         {
             var deleted = await _storyService.DeleteAsync(id);

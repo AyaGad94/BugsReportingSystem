@@ -24,10 +24,12 @@ namespace BRS.DAL.Models
         public string FirstName { get; set; } = string.Empty;
         public string LastName { get; set; } = string.Empty;
         
-        [ForeignKey(nameof(RoleId))]
+        [ForeignKey(nameof(RoleId))] //roleId
         public Role Role { get; set; }
         public string? ProfilePicturePath { get; set; }
-        
+
+        // Token versioning for forced logout when role changes
+        public int TokenVersion { get; set; } = 1;
         public bool IsDeleted { get; set; }
 
         // Navigation property for refresh tokens

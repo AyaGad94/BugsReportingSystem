@@ -1,4 +1,4 @@
-﻿using BRS.BLL.DTOs.Auth;
+using BRS.BLL.DTOs.Auth;
 using BRS.BLL.DTOs.Users;
 using BRS.BLL.Interfaces;
 using BRS.BLL.Services.Auth;
@@ -9,7 +9,8 @@ using Microsoft.AspNetCore.Mvc;
 using System.Collections.Generic;
 using System.Security.Claims;
 using System.Threading.Tasks;
-
+using BRS.BLL.Interfaces; //#JA
+using Microsoft.AspNetCore.Hosting; //#JA
 
 namespace BRS.WebFramework.Controllers
 {
@@ -21,15 +22,18 @@ namespace BRS.WebFramework.Controllers
     {
         private readonly IUserService _userService;
         private readonly IAuthService _authService;
+        private readonly IWebHostEnvironment _env;
 
-        public UsersController(IUserService userService, IAuthService authService)
+        public UsersController(IUserService userService, IAuthService authService, IWebHostEnvironment env)
         {
             _userService = userService;
             _authService = authService;
+            _env = env;
         }
-
+        
         // GET: api/Users
         [HttpGet]
+        [Authorize(Policy = "AdminOnly")]
         public async Task<ActionResult<IEnumerable<UserDto>>> GetAll()
         {
             var users = await _userService.GetAllUsersAsync();
@@ -38,6 +42,7 @@ namespace BRS.WebFramework.Controllers
 
         // GET: api/Users/5
         [HttpGet("{id}")]
+        [Authorize(Policy = "AdminOnly")]
         public async Task<ActionResult<UserDto>> GetById(int id)
         {
             var user = await _userService.GetUserByIdAsync(id);
@@ -47,8 +52,27 @@ namespace BRS.WebFramework.Controllers
             return Ok(user);
         }
 
+        // GET: api/users/me
+        [HttpGet("my-profile")]
+        public async Task<IActionResult> GetCurrentUser()
+        {
+            var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (string.IsNullOrEmpty(userId) || !int.TryParse(userId, out int id))
+            {
+                return Unauthorized();
+            }
+
+            var user = await _userService.GetUserByIdAsync(id);
+            if (user == null)
+            {
+                return NotFound();
+            }
+
+            return Ok(user);
+        }
+
         // POST: api/Users
-        // Authorize to admin only
+        [Authorize(Policy = "AdminOnly")]
         [HttpPost]
         public async Task<ActionResult<UserDto>> Create(UserDto userDto)
         {
@@ -57,6 +81,7 @@ namespace BRS.WebFramework.Controllers
         }
 
         // PUT: api/Users/5
+        [Authorize]
         [HttpPut("{id}")]
         public async Task<IActionResult> Update(int id, [FromForm] UserUpdateRequest request)
         {
@@ -67,16 +92,22 @@ namespace BRS.WebFramework.Controllers
 
             if (request.ProfilePicture is not null)
             {
-                var fileName = $"{Guid.NewGuid()}{Path.GetExtension(request.ProfilePicture.FileName)}";
-                var filePath = Path.Combine("wwwroot", "uploads", fileName);
+                var uploadsFolder = Path.Combine(_env.WebRootPath, "uploads");
 
-                Directory.CreateDirectory(Path.GetDirectoryName(filePath)!);
+
+                
+                if (!Directory.Exists(uploadsFolder))
+                    Directory.CreateDirectory(uploadsFolder);
+
+                var fileName = $"{Guid.NewGuid()}{Path.GetExtension(request.ProfilePicture.FileName)}";
+                var filePath = Path.Combine(uploadsFolder, fileName);
 
                 using var stream = new FileStream(filePath, FileMode.Create);
                 await request.ProfilePicture.CopyToAsync(stream);
 
                 profilePicturePath = $"/uploads/{fileName}";
             }
+
 
             var userDto = new UserDto
             {
@@ -111,8 +142,22 @@ namespace BRS.WebFramework.Controllers
             return Ok(new { message = "Password changed successfully" });
         }
 
+        // PUT: api/Users/change-role
+        [HttpPut("change-role")]
+        [Authorize(Policy = "AdminOnly")]
+        public async Task<IActionResult> ChangeUserRole(ChangeUserRoleDto changeRoleDto)
+        {
+            var result = await _userService.ChangeUserRoleAsync(changeRoleDto.UserId, changeRoleDto.RoleId);
+            if (!result)
+            {
+                return NotFound(new { message = "User not found" });
+            }
+
+            return Ok(new { message = "User role updated successfully" });
+        }
 
         // DELETE: api/Users/5
+        [Authorize]
         [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(int id)
         {

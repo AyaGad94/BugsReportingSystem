@@ -1,10 +1,12 @@
 ﻿using BRS.BLL.DTOs.Bugs;
 using BRS.BLL.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
 
 namespace BRS.WebFramework.Controllers
 {
+    [Authorize]
     [ApiController]
     [Route("api/[controller]")]
     public class BugHistoriesController : ControllerBase
@@ -17,10 +19,12 @@ namespace BRS.WebFramework.Controllers
         }
 
         [HttpGet]
+        [Authorize(Policy = "AdminOnly")]
         public async Task<IActionResult> GetAll() =>
             Ok(await _service.GetAllAsync());
 
         [HttpGet("{id}")]
+        [Authorize(Policy = "AdminOnly")]
         public async Task<IActionResult> GetById(int id)
         {
             var result = await _service.GetByIdAsync(id);
@@ -32,6 +36,7 @@ namespace BRS.WebFramework.Controllers
             Ok(await _service.GetByBugIdAsync(bugId));
 
         [HttpPost]
+        [Authorize(Policy = "AdminOrTester")]
         public async Task<IActionResult> Create([FromBody] BugHistoryDto dto)
         {
             var result = await _service.CreateAsync(dto);
@@ -39,6 +44,7 @@ namespace BRS.WebFramework.Controllers
         }
 
         [HttpPut("{id}")]
+        [Authorize(Policy = "AdminOrTester")]
         public async Task<IActionResult> Update(int id, [FromBody] BugHistoryDto dto)
         {
             var result = await _service.UpdateAsync(id, dto);
@@ -46,6 +52,7 @@ namespace BRS.WebFramework.Controllers
         }
 
         [HttpDelete("{id}")]
+        [Authorize(Policy = "AdminOrTester")]
         public async Task<IActionResult> Delete(int id)
         {
             var success = await _service.DeleteAsync(id);
