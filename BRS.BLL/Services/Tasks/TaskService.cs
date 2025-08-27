@@ -4,6 +4,7 @@ using AutoMapper;
 using BRS.DAL.Interfaces;
 using BRS.BLL.DTOs.Tasks;
 using BRS.BLL.Interfaces;
+using BRS.BLL.Services.WebSockets;
 
 namespace BRS.BLL.Services.Tasks
 {
@@ -12,11 +13,15 @@ namespace BRS.BLL.Services.Tasks
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
 
-        public TaskService(IUnitOfWork unitOfWork, IMapper mapper)
+        private readonly WebSocketConnectionManager _wsManager;
+
+        public TaskService(IUnitOfWork unitOfWork, IMapper mapper, WebSocketConnectionManager wsManager)
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;
+            _wsManager = wsManager;
         }
+
 
         public async Task<IEnumerable<TaskDto>> GetAllAsync()
         {
@@ -39,7 +44,19 @@ namespace BRS.BLL.Services.Tasks
             var taskEntity = _mapper.Map<DAL.Models.TaskEntity>(dto);
             await _unitOfWork.Tasks.AddAsync(taskEntity);
             await _unitOfWork.CompleteAsync();
+
+            var assignedUser = await _unitOfWork.Users.GetByIdAsync(taskEntity.UserId);
+            if (assignedUser != null)
+            {
+                var message = $" {assignedUser.Username} was assigned to Task #{taskEntity.Id}: {taskEntity.Title}";
+                await _wsManager.SendMessageAsync(message);
+            }
+
+
             return _mapper.Map<TaskDto>(taskEntity);
+
+            
+
         }
 
         public async Task<bool> UpdateAsync(int id, TaskUpdateDto dto)

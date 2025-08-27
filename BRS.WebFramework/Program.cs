@@ -48,6 +48,8 @@ namespace BRS.WebFramework
 
             builder.Services.AddControllers();
             builder.Services.AddSingleton<WebSocketConnectionManager>();
+            
+
 
             // Add CORS #AH
             //builder.Services.AddCors(options =>

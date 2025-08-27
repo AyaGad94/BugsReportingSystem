@@ -8,6 +8,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using BRS.BLL.Services.WebSockets;
 
 namespace BRS.BLL.Services.Projects
 {
@@ -16,12 +17,17 @@ namespace BRS.BLL.Services.Projects
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
 
-        public ProjectMemberService(IUnitOfWork unitOfWork, IMapper mapper) //  Inject mapper
+        private readonly WebSocketConnectionManager _wsManager;
+
+        public ProjectMemberService(IUnitOfWork unitOfWork, IMapper mapper, WebSocketConnectionManager wsManager)
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;
+            _wsManager = wsManager;
         }
 
+
+       
         public async Task<ProjectMemberDto> AssignUserAsync(ProjectMemberDto dto)
         {
             var projectMember = _mapper.Map<ProjectMember>(dto);
@@ -86,6 +92,9 @@ namespace BRS.BLL.Services.Projects
 
             await _unitOfWork.ProjectMembers.AddAsync(projectMember);
             await _unitOfWork.CompleteAsync();
+
+            await _wsManager.SendMessageAsync($" {user.Username} was assigned to project '{project.Name}'.");
+
 
             var role = await _unitOfWork.Roles.GetByIdAsync(user.RoleId);
 
