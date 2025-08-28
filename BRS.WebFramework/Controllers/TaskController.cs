@@ -76,8 +76,20 @@ namespace BRS.API.Controllers
             return Ok();
         }
 
-        //[HttpPut("{id}/assign")]
-        
+        [HttpPost("assign")]
+        [Authorize(Policy = "AdminOrDeveloper")]
+        public async Task<ActionResult<TaskDto>> AssignTask(TaskAssignDto dto)
+        {
+            try
+            {
+                var assignedTask = await _taskService.AssignTaskAsync(dto);
+                return Ok(assignedTask);
+            }
+            catch (ArgumentException ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
 
         // DELETE: api/Task/5
         [HttpDelete("{id}")]

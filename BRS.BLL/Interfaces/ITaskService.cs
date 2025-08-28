@@ -12,5 +12,6 @@ namespace BRS.BLL.Interfaces
         Task<bool> UpdateAsync(int id, TaskUpdateDto dto);
         Task<bool> DeleteAsync(int id);
         Task<IEnumerable<TaskDto>> GetTasksByStoryIdAsync(int storyId);
+        Task<TaskDto> AssignTaskAsync(TaskAssignDto dto);
     }
 }
