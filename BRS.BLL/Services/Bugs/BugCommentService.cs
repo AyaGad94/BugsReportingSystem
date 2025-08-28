@@ -3,7 +3,9 @@ using BRS.BLL.DTOs.Bugs;
 using BRS.BLL.Interfaces;
 using BRS.DAL.Interfaces;
 using BRS.DAL.Models;
+using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace BRS.BLL.Services.Bugs
@@ -18,33 +20,166 @@ namespace BRS.BLL.Services.Bugs
             _unitOfWork = unitOfWork;
             _mapper = mapper;
         }
-
         public async Task<IEnumerable<BugCommentDto>> GetCommentsByBugIdAsync(int bugId)
         {
+            //  fetch comments with User included
             var comments = await _unitOfWork.BugComments.GetCommentsByBugIdAsync(bugId);
             return _mapper.Map<IEnumerable<BugCommentDto>>(comments);
         }
+        // Vote (upvote or downvote)
+        public async Task<bool> VoteAsync(int commentId, int userId, bool isUpvote)
+        {
+            var comment = await _unitOfWork.BugComments.GetByIdWithVotesAsync(commentId);
+            if (comment == null) return false;
 
+            var existingVote = await _unitOfWork.BugCommentVotes.GetUserVoteAsync(commentId, userId);
+
+            if (existingVote != null)
+            {
+                // Change vote if different
+                if (existingVote.IsUpvote != isUpvote)
+                {
+                    existingVote.IsUpvote = isUpvote;
+                    await _unitOfWork.BugCommentVotes.UpdateAsync(existingVote);
+                    await _unitOfWork.CompleteAsync();
+                }
+            }
+            else
+            {
+                // Create new vote
+                var vote = new BugCommentVote
+                {
+                    BugCommentId = commentId,
+                    UserId = userId,
+                    IsUpvote = isUpvote,
+                    CreatedAt = DateTime.UtcNow
+                };
+                await _unitOfWork.BugCommentVotes.AddAsync(vote);
+                await _unitOfWork.CompleteAsync();
+            }
+
+            return true;
+        }
+
+        // Count upvotes
+        public async Task<int> GetUpvotesAsync(int commentId)
+        {
+            var comment = await _unitOfWork.BugComments.GetByIdWithVotesAsync(commentId);
+            if (comment?.Votes == null) return 0;
+            return comment.Votes.Count(v => v.IsUpvote);
+        }
+
+        // Count downvotes
+        public async Task<int> GetDownvotesAsync(int commentId)
+        {
+            var comment = await _unitOfWork.BugComments.GetByIdWithVotesAsync(commentId);
+            if (comment?.Votes == null) return 0;
+            return comment.Votes.Count(v => !v.IsUpvote);
+        }
+
+        // Get threaded comments: root comments with replies only
+        public async Task<IEnumerable<BugCommentDto>> GetThreadedCommentsByBugIdAsync(int bugId)
+        {
+            // fetch comments with User included
+            var comments = await _unitOfWork.BugComments.GetCommentsByBugIdAsync(bugId);
+
+            var lookup = comments.ToDictionary(c => c.Id);
+            var roots = new List<BugComment>();
+
+            foreach (var comment in comments)
+            {
+                if (comment.ParentCommentId.HasValue && lookup.ContainsKey(comment.ParentCommentId.Value))
+                {
+                    var parent = lookup[comment.ParentCommentId.Value];
+
+                    // Only attach replies to root comments
+                    if (!parent.ParentCommentId.HasValue)
+                    {
+                        parent.Replies ??= new List<BugComment>();
+                        if (!parent.Replies.Any(r => r.Id == comment.Id))
+                            parent.Replies.Add(comment);
+                    }
+                }
+                else
+                {
+                    if (!roots.Any(r => r.Id == comment.Id))
+                        roots.Add(comment);
+                }
+            }
+
+            //  AutoMapper will map User.Username → UserName
+            var rootDtos = _mapper.Map<List<BugCommentDto>>(roots);
+
+            // Keep only 2 levels (root + replies)
+            foreach (var root in rootDtos)
+            {
+                if (root.Replies != null)
+                {
+                    foreach (var reply in root.Replies)
+                    {
+                        reply.Replies = null;
+                    }
+                }
+            }
+
+            return rootDtos;
+        }
+    
         public async Task<BugCommentDto?> GetByIdAsync(int id)
         {
-            var comment = await _unitOfWork.BugComments.GetByIdAsync(id);
-            return comment == null ? null : _mapper.Map<BugCommentDto>(comment);
+            var comment = await _unitOfWork.BugComments.GetByIdWithVotesAsync(id);
+
+            if (comment == null) return null;
+
+            return new BugCommentDto
+            {
+                Id = comment.Id,
+                BugId = comment.BugId,
+                UserId = comment.UserId,
+                UserName = comment.User.Username,
+                Content = comment.Content,
+                CreatedAt = comment.CreatedAt,
+                ParentCommentId = comment.ParentCommentId,
+                Upvotes = comment.Votes.Count(v => v.IsUpvote),
+                Downvotes = comment.Votes.Count(v => !v.IsUpvote)
+            };
         }
+
+
 
         public async Task<BugCommentDto> CreateAsync(CreateBugCommentDto dto)
         {
+            if (dto.ParentCommentId.HasValue)
+            {
+                var parent = await _unitOfWork.BugComments.GetByIdAsync(dto.ParentCommentId.Value);
+
+                if (parent == null)
+                    throw new ArgumentException("Parent comment does not exist.");
+
+                if (parent.ParentCommentId.HasValue)
+                    throw new InvalidOperationException("Cannot reply to a reply. Replies are allowed only on root comments.");
+            }
+
             var entity = _mapper.Map<BugComment>(dto);
+            entity.CreatedAt = DateTime.UtcNow;
+
             var added = await _unitOfWork.BugComments.AddAsync(entity);
             await _unitOfWork.CompleteAsync();
-            return _mapper.Map<BugCommentDto>(added);
-        }
 
+            // fetch with User included
+            var saved = await _unitOfWork.BugComments.GetByIdWithUserAsync(added.Id);
+
+            var dtoResult = _mapper.Map<BugCommentDto>(saved);
+            if (dtoResult.ParentCommentId.HasValue)
+                dtoResult.Replies = null;
+
+            return dtoResult;
+        }
         public async Task<bool> UpdateAsync(int id, CreateBugCommentDto dto)
         {
-            var existing = await _unitOfWork.BugComments.GetByIdAsync(id);
+            var existing = await _unitOfWork.BugComments.GetByIdWithUserAsync(id); 
             if (existing == null) return false;
 
-            // Map updated fields
             existing.Content = dto.Content;
             existing.UserId = dto.UserId;
             existing.BugId = dto.BugId;
@@ -54,7 +189,6 @@ namespace BRS.BLL.Services.Bugs
 
             return updated;
         }
-
         public async Task<bool> DeleteAsync(int id)
         {
             var deleted = await _unitOfWork.BugComments.DeleteAsync(id);

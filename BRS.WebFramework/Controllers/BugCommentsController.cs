@@ -1,10 +1,8 @@
 ﻿using BRS.BLL.DTOs.Bugs;
-using BRS.BLL.Services.Bugs;
-using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
-using System.Collections.Generic;
-using System.Threading.Tasks;
 using BRS.BLL.Interfaces;
+using BRS.BLL.Services.Bugs;
+using Microsoft.AspNetCore.Mvc;
+using System.Threading.Tasks;
 
 namespace BRS.WebFramework.Controllers
 {
@@ -19,24 +17,54 @@ namespace BRS.WebFramework.Controllers
             _service = service;
         }
 
-        [HttpGet("bug/{bugId}")]
-        public async Task<IActionResult> GetByBugId(int bugId)
+       
+        [HttpPost("{id}/upvote")]
+        public async Task<IActionResult> Upvote(int id, [FromQuery] int userId)
         {
-            var comments = await _service.GetCommentsByBugIdAsync(bugId);
+            var success = await _service.VoteAsync(id, userId, true);
+            if (!success) return NotFound();
+            return Ok(new { message = "Upvoted successfully" });
+        }
+
+        
+        [HttpPost("{id}/downvote")]
+        public async Task<IActionResult> Downvote(int id, [FromQuery] int userId)
+        {
+            var success = await _service.VoteAsync(id, userId, false);
+            if (!success) return NotFound();
+            return Ok(new { message = "Downvoted successfully" });
+        }
+
+        // Threaded comments for a bug
+        [HttpGet("bug/{bugId}/threaded")]
+        public async Task<IActionResult> GetThreadedByBugId(int bugId)
+        {
+            var comments = await _service.GetThreadedCommentsByBugIdAsync(bugId);
             return Ok(comments);
         }
 
+        // Example: GET /api/BugComments/25
         [HttpGet("{id}")]
         public async Task<IActionResult> GetById(int id)
         {
             var comment = await _service.GetByIdAsync(id);
-            if (comment == null) return NotFound();
+
+            if (comment == null)
+                return NotFound();
+
             return Ok(comment);
         }
-
         [HttpPost]
         public async Task<IActionResult> Create([FromBody] CreateBugCommentDto dto)
         {
+            var created = await _service.CreateAsync(dto);
+            return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
+        }
+
+        [HttpPost("{parentId}/replies")]
+        public async Task<IActionResult> Reply(int parentId, [FromBody] CreateBugCommentDto dto)
+        {
+            dto.ParentCommentId = parentId;
             var created = await _service.CreateAsync(dto);
             return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
         }
