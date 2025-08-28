@@ -13,7 +13,6 @@ using BRS.DAL.Data;
 using BRS.DAL.Interfaces;
 using BRS.DAL.UnitOfWork;
 using BRS.DAL.Interfaces.Bugs;
-using BRS.DAL.Repositories.Bugs; // why #AG
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
@@ -148,15 +147,15 @@ namespace BRS.WebFramework
             {
                 options.AddPolicy("AdminOnly", policy =>
                     policy.RequireRole("1"));
-                    //policy.RequireRole("Admin"));
+                //policy.RequireRole("Admin"));
 
                 options.AddPolicy("AdminOrDeveloper", policy =>
                     policy.RequireRole("1", "2"));
-                    //policy.RequireRole("Admin", "Developer"));
+                //policy.RequireRole("Admin", "Developer"));
 
                 options.AddPolicy("AdminOrTester", policy =>
                     policy.RequireRole("1", "3"));
-                    //policy.RequireRole("Admin", "Tester"));
+                //policy.RequireRole("Admin", "Tester"));
 
                 //options.AddPolicy("AllUsers", policy =>
                 //    policy.RequireRole("Admin", "Developer", "Tester"));
@@ -166,7 +165,8 @@ namespace BRS.WebFramework
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen(c =>
             {
-                c.SwaggerDoc("v1", new OpenApiInfo { 
+                c.SwaggerDoc("v1", new OpenApiInfo
+                {
                     //Title = "BRS Backend API", Version = "v1" 
                     Title = "Bugs Reporting System API",
                     Version = "v1",
@@ -176,7 +176,7 @@ namespace BRS.WebFramework
                         Name = "Your Team",
                         Email = "aya.r.gad.94@gmail.com"
                     }
-                            
+
                 });
 
                 // Configure Swagger to use JWT Authentication
@@ -220,7 +220,7 @@ namespace BRS.WebFramework
             builder.Services.AddAutoMapper(typeof(BugProfile).Assembly);
             // Register Unit of Work
             builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
-          
+
             //builder.Services.AddScoped<IBugRepository, BugRepository>(); // #AG
 
             // Register Services
@@ -237,14 +237,14 @@ namespace BRS.WebFramework
             builder.Services.AddScoped<IBugAttachmentService, BugAttachmentService>();
             builder.Services.AddScoped<IBugCommentService, BugCommentService>();//register my IBugCommentServiceand IBugCommentRepository in the dependency injection container
             builder.Services.AddScoped<IBugService, BugService>();
-                      
-//             builder.Services.AddScoped<IBugService>(sp =>
-//                 new BugService(
-//                     sp.GetRequiredService<IUnitOfWork>(),
-//                     sp.GetRequiredService<IMapper>()
-//                 )
-//             );
-          
+
+            //             builder.Services.AddScoped<IBugService>(sp =>
+            //                 new BugService(
+            //                     sp.GetRequiredService<IUnitOfWork>(),
+            //                     sp.GetRequiredService<IMapper>()
+            //                 )
+            //             );
+
             builder.Services.AddSingleton<ITokenBlacklistService, TokenBlacklistService>();
 
             builder.Services.AddHostedService<RefreshTokenCleanupService>();
@@ -253,7 +253,7 @@ namespace BRS.WebFramework
             builder.Services.Configure<EmailSettings>(builder.Configuration.GetSection("EmailSettings"));
 
             var app = builder.Build();
-          
+
             // Use CORS #AG
             app.UseCors("AllowFrontend");
 
@@ -292,7 +292,7 @@ namespace BRS.WebFramework
             {
                 KeepAliveInterval = TimeSpan.FromSeconds(120)
             };
-            
+
             app.UseWebSockets(webSocketOptions);
 
             //// Use CORS
@@ -306,7 +306,7 @@ namespace BRS.WebFramework
 
             // Map API routes
             app.MapControllers();
-                        
+
             //mapping a websocket endpoint
             app.Map("/ws", async context =>
             {
@@ -340,8 +340,8 @@ namespace BRS.WebFramework
             // Optional: root redirect to Swagger
             app.MapGet("/", context =>
             {
-               context.Response.Redirect("/swagger");
-               return Task.CompletedTask;
+                context.Response.Redirect("/swagger");
+                return Task.CompletedTask;
             });
 
             app.Run();

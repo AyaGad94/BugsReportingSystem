@@ -34,6 +34,8 @@ namespace BRS.DAL.UnitOfWork
         private IBugAttachmentRepository? _bugAttachmentRepo;
         private IBugStatusRepository? _bugStatusRepo;
         private IBugCommentRepository? _bugCommentRepo;
+        private IBugCommentVoteRepository? _bugCommentVoteRepo;
+
 
         public UnitOfWork(BRSDbContext context)
         {
@@ -52,7 +54,8 @@ namespace BRS.DAL.UnitOfWork
         public IBugHistoryRepository BugHistories => _bugHistoryRepo ??= new BugHistoryRepository(_context);
         public IBugAttachmentRepository BugAttachments => _bugAttachmentRepo ??= new BugAttachmentRepository(_context);
         public IBugStatusRepository BugStatuses => _bugStatusRepo ??= new BugStatusRepository(_context);
-        public IBugCommentRepository BugComments => _bugCommentRepo ??= new BugCommentRepository(_context); 
+        public IBugCommentRepository BugComments => _bugCommentRepo ??= new BugCommentRepository(_context);
+        public IBugCommentVoteRepository BugCommentVotes => _bugCommentVoteRepo ??= new BugCommentVoteRepository(_context);
 
 
 
