@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using BRS.BLL.DTOs.Bugs;
 using BRS.BLL.Interfaces;
+using BRS.BLL.Services.WebSockets;
 using BRS.DAL.Interfaces;
 using BRS.DAL.Models;
 using System;
@@ -15,11 +16,15 @@ namespace BRS.BLL.Services.Bugs
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
 
-        public BugCommentService(IUnitOfWork unitOfWork, IMapper mapper)
+        private readonly WebSocketConnectionManager _wsManager;
+
+        public BugCommentService(IUnitOfWork unitOfWork, IMapper mapper, WebSocketConnectionManager wsManager)
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;
+            _wsManager = wsManager;
         }
+
         public async Task<IEnumerable<BugCommentDto>> GetCommentsByBugIdAsync(int bugId)
         {
             //  fetch comments with User included
@@ -168,6 +173,14 @@ namespace BRS.BLL.Services.Bugs
 
             // fetch with User included
             var saved = await _unitOfWork.BugComments.GetByIdWithUserAsync(added.Id);
+
+            var bug = await _unitOfWork.Bugs.GetByIdAsync(saved.BugId);
+            if (bug != null && saved.User != null)
+            {
+                var message = $"{saved.User.Username} commented on Bug #{bug.Id}: \"{saved.Content}\"";
+                await _wsManager.SendMessageAsync(message);
+            }
+
 
             var dtoResult = _mapper.Map<BugCommentDto>(saved);
             if (dtoResult.ParentCommentId.HasValue)
