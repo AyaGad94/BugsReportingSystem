@@ -10,6 +10,7 @@ namespace BRS.BLL.Profiles
         {
             CreateMap<Story, StoryDto>().ReverseMap();
             CreateMap<CreateStoryDto, Story>();
+            CreateMap<Story, StoryStatusUpdateDto>().ReverseMap();
         }
     }
 }

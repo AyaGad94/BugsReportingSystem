@@ -18,7 +18,7 @@ namespace BRS.DAL.Repositories.Tasks
                 .Include(t => t.Story)
                 .Include(t => t.User)
                 .Include(t => t.Priority)
-                .Include(t => t.ProjectStatus)
+                //.Include(t => t.ProjectStatus)
                 .ToListAsync();
         }
 
@@ -28,7 +28,7 @@ namespace BRS.DAL.Repositories.Tasks
                 .Include(t => t.Story)
                 .Include(t => t.User)
                 .Include(t => t.Priority)
-                .Include(t => t.ProjectStatus)
+                //.Include(t => t.ProjectStatus)
                 .FirstOrDefaultAsync(t => t.Id == id);
         }
 

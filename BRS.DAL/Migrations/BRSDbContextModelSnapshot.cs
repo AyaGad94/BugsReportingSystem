@@ -264,25 +264,25 @@ namespace BRS.DAL.Migrations
                         new
                         {
                             Id = 1,
-                            CreatedAt = new DateTime(2025, 8, 27, 12, 24, 5, 555, DateTimeKind.Utc).AddTicks(8679),
+                            CreatedAt = new DateTime(2025, 8, 30, 11, 2, 20, 989, DateTimeKind.Utc).AddTicks(3756),
                             Name = "Critical"
                         },
                         new
                         {
                             Id = 2,
-                            CreatedAt = new DateTime(2025, 8, 27, 12, 24, 5, 555, DateTimeKind.Utc).AddTicks(8682),
+                            CreatedAt = new DateTime(2025, 8, 30, 11, 2, 20, 989, DateTimeKind.Utc).AddTicks(3758),
                             Name = "High"
                         },
                         new
                         {
                             Id = 3,
-                            CreatedAt = new DateTime(2025, 8, 27, 12, 24, 5, 555, DateTimeKind.Utc).AddTicks(8683),
+                            CreatedAt = new DateTime(2025, 8, 30, 11, 2, 20, 989, DateTimeKind.Utc).AddTicks(3758),
                             Name = "Medium"
                         },
                         new
                         {
                             Id = 4,
-                            CreatedAt = new DateTime(2025, 8, 27, 12, 24, 5, 555, DateTimeKind.Utc).AddTicks(8684),
+                            CreatedAt = new DateTime(2025, 8, 30, 11, 2, 20, 989, DateTimeKind.Utc).AddTicks(3759),
                             Name = "Low"
                         });
                 });
@@ -319,19 +319,19 @@ namespace BRS.DAL.Migrations
                         new
                         {
                             Id = 1,
-                            CreatedAt = new DateTime(2025, 8, 27, 12, 24, 5, 555, DateTimeKind.Utc).AddTicks(8720),
+                            CreatedAt = new DateTime(2025, 8, 30, 11, 2, 20, 989, DateTimeKind.Utc).AddTicks(3790),
                             Name = "ToDo"
                         },
                         new
                         {
                             Id = 2,
-                            CreatedAt = new DateTime(2025, 8, 27, 12, 24, 5, 555, DateTimeKind.Utc).AddTicks(8721),
+                            CreatedAt = new DateTime(2025, 8, 30, 11, 2, 20, 989, DateTimeKind.Utc).AddTicks(3791),
                             Name = "In Review"
                         },
                         new
                         {
                             Id = 3,
-                            CreatedAt = new DateTime(2025, 8, 27, 12, 24, 5, 555, DateTimeKind.Utc).AddTicks(8722),
+                            CreatedAt = new DateTime(2025, 8, 30, 11, 2, 20, 989, DateTimeKind.Utc).AddTicks(3792),
                             Name = "Done"
                         });
                 });
@@ -689,7 +689,7 @@ namespace BRS.DAL.Migrations
                     b.Property<int>("PriorityId")
                         .HasColumnType("int");
 
-                    b.Property<int>("ProjectStatusId")
+                    b.Property<int>("StatusId")
                         .HasColumnType("int");
 
                     b.Property<int>("StoryId")
@@ -705,20 +705,59 @@ namespace BRS.DAL.Migrations
                     b.Property<string>("UpdatedBy")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("UserId")
+                    b.Property<int?>("UserId")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
 
                     b.HasIndex("PriorityId");
 
-                    b.HasIndex("ProjectStatusId");
+                    b.HasIndex("StatusId");
 
                     b.HasIndex("StoryId");
 
                     b.HasIndex("UserId");
 
                     b.ToTable("Tasks");
+                });
+
+            modelBuilder.Entity("BRS.DAL.Models.Taskstatus", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("TaskStatuses");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "To Do"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "In Progress"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "In Review"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Name = "Done"
+                        });
                 });
 
             modelBuilder.Entity("BRS.DAL.Models.User", b =>
@@ -1042,9 +1081,9 @@ namespace BRS.DAL.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("BRS.DAL.Models.ProjectStatus", "ProjectStatus")
+                    b.HasOne("BRS.DAL.Models.Taskstatus", "Status")
                         .WithMany()
-                        .HasForeignKey("ProjectStatusId")
+                        .HasForeignKey("StatusId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
@@ -1057,12 +1096,11 @@ namespace BRS.DAL.Migrations
                     b.HasOne("BRS.DAL.Models.User", "User")
                         .WithMany()
                         .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("Priority");
 
-                    b.Navigation("ProjectStatus");
+                    b.Navigation("Status");
 
                     b.Navigation("Story");
 

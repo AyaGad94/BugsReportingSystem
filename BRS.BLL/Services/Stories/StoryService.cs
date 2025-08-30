@@ -87,5 +87,17 @@ namespace BRS.BLL.Services.Stories
             var stories = await _unitOfWork.Stories.GetStoriesByProjectIdAsync(projectId);
             return _mapper.Map<IEnumerable<StoryDto>>(stories);
         }
+        public async Task<bool> UpdateStoryStatusAsync(StoryStatusUpdateDto dto)
+        {
+            var existingStory = await _unitOfWork.Stories.GetByIdAsync(dto.StoryId);
+            if (existingStory == null)
+            {
+                return false;
+            }
+            existingStory.StatusId = dto.StatusId;
+            _unitOfWork.Stories.UpdateAsync(existingStory);
+            await _unitOfWork.Stories.SaveChangesAsync();
+            return true;
+        }
     }
 }

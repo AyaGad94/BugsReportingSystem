@@ -76,6 +76,24 @@ namespace BRS.API.Controllers
             return Ok();
         }
 
+        [HttpPatch("change-task-status")]
+        [Authorize(Policy = "AdminOrDeveloper")]
+        public async Task<IActionResult> UpdateTaskStatus(TaskStatusUpdateDto dto)
+        {
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
+                
+            var updated = await _taskService.UpdateTaskStatusAsync(dto);
+            if (!updated)
+            {
+                return BadRequest("Failed to update task status");
+            }
+       
+            return Ok(new { message = "Task Status is Updated Successfully" });
+        }
+
         [HttpPost("assign")]
         [Authorize(Policy = "AdminOrDeveloper")]
         public async Task<ActionResult<TaskDto>> AssignTask(TaskAssignDto dto)
@@ -84,6 +102,22 @@ namespace BRS.API.Controllers
             {
                 var assignedTask = await _taskService.AssignTaskAsync(dto);
                 return Ok(assignedTask);
+            }
+            catch (ArgumentException ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
+        // POST: api/Task/unassign/{taskId}
+        [HttpPost("unassign/{taskId}")]
+        [Authorize(Policy = "AdminOrDeveloper")]
+        public async Task<ActionResult<TaskDto>> UnassignTask(int taskId)
+        {
+            try
+            {
+                var unassignedTask = await _taskService.UnassignTaskAsync(taskId);
+                return Ok(unassignedTask);
             }
             catch (ArgumentException ex)
             {
