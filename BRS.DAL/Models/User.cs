@@ -1,13 +1,13 @@
+using BRS.DAL.Models;
 using Microsoft.AspNetCore.Identity;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using BRS.DAL.Models;
-
-using System.ComponentModel.DataAnnotations.Schema;
 
 namespace BRS.DAL.Models
 {
@@ -36,5 +36,11 @@ namespace BRS.DAL.Models
         public virtual ICollection<RefreshToken> RefreshTokens { get; set; } = [];
         public ICollection<ProjectMember> ProjectMembers { get; set; } = new List<ProjectMember>();
         public ICollection<BugComment> BugComments { get; set; }
+
+
+        [Column("user_id")]   // Map Id -> user_id
+        public new int Id { get; set; }
+
+
     }
 }

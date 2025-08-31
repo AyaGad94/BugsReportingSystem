@@ -386,10 +386,18 @@ namespace BRS.DAL.Data
                       .OnDelete(DeleteBehavior.Restrict);
             });
 
+                 modelBuilder.Entity<BugHistory>()
+                .HasOne(b => b.ChangedByUser)
+                .WithMany()
+                .HasForeignKey(b => b.ChangedBy)   
+                .HasConstraintName("FK_BugHistories_Users_ChangedBy");
+
             modelBuilder.Entity<BugHistory>()
-                 .HasOne(bh => bh.User)
-                  .WithMany()
-                .HasForeignKey(bh => bh.ChangedBy);
+                .HasOne(b => b.CreatedByUser)
+                .WithMany()
+                .HasForeignKey(b => b.CreatedBy)   
+                .HasConstraintName("FK_BugHistories_Users_CreatedBy");
+
         }
     }
 }
