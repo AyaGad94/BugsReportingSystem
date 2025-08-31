@@ -56,27 +56,30 @@ namespace BRS.BLL.Services.Users
             await _unitOfWork.CompleteAsync();
             return _mapper.Map<UserDto>(user);
         }
-        public async Task<bool> UpdateUserAsync(UserDto userDto, string? profilePicturePath)
+        public async Task<bool> UpdateUserAsync(UserUpdateDto userDto)
+
         {
             var existingUser = await _unitOfWork.Users.GetByIdAsync(userDto.Id);
             if (existingUser == null) return false;
 
-            _mapper.Map(userDto, existingUser);
+            existingUser.Username = userDto.Username;
+            existingUser.Email = userDto.Email;
 
-            if (!string.IsNullOrEmpty(profilePicturePath))
+            if (!string.IsNullOrEmpty(userDto.ProfilePicturePath))
             {
-                existingUser.ProfilePicturePath = profilePicturePath;
+                existingUser.ProfilePicturePath = userDto.ProfilePicturePath;
             }
 
             _unitOfWork.Users.UpdateAsync(existingUser);
-            return await _unitOfWork.CompleteAsync() > 0;
+            var success = await _unitOfWork.CompleteAsync() > 0;
 
-            if (await _unitOfWork.CompleteAsync() > 0)
+            if (success)
             {
-                await _wsManager.SendMessageAsync($" User '{existingUser.Username}' updated their profile.");
-                return true;
+                await _wsManager.SendMessageAsync($" {existingUser.Username} updated their profile.");
             }
-            return false;
+
+            return success;
+
         }
         public async Task<bool> DeleteUserAsync(int id)
         {

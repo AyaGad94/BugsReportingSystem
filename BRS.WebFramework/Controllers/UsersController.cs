@@ -109,18 +109,23 @@ namespace BRS.WebFramework.Controllers
             }
 
 
-            var userDto = new UserDto
+            var userUpdateDto = new UserUpdateDto
             {
                 Id = request.Id,
                 Username = request.Username,
-                Email = request.Email
+                Email = request.Email,
+                Password = request.Password,
+                ProfilePicturePath= profilePicturePath
+                
             };
 
-            var updated = await _userService.UpdateUserAsync(userDto, profilePicturePath);
+            var updated = await _userService.UpdateUserAsync(userUpdateDto);
             if (!updated)
                 return NotFound();
 
-            return Ok();
+            var updatedUser = await _userService.GetUserByIdAsync(id);
+            return Ok(updatedUser);
+
         }
 
         [Authorize]

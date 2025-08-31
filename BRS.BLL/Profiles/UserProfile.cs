@@ -34,6 +34,9 @@ namespace BRS.BLL.Profiles
 
             //// Mapping from Entity to DTO and back
             //CreateMap<User, UserDto>().ReverseMap();
+            CreateMap<UserUpdateDto, User>()
+                .ForMember(dest => dest.RoleId, opt => opt.Ignore());
+
         }
     }
 }
