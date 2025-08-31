@@ -82,7 +82,7 @@ namespace BRS.WebFramework.Controllers
         // PUT: api/Users/5
         [Authorize]
         [HttpPut("{id}")]
-        public async Task<IActionResult> Update(int id, [FromForm] UserUpdateDto request)
+        public async Task<IActionResult> Update(int id, [FromForm] UserUpdateRequest request)
         {
             if (id != request.Id)
                 return BadRequest("User ID mismatch");
