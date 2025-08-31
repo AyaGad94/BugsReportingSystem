@@ -8,14 +8,15 @@ namespace BRS.BLL.DTOs.Tasks
         [Required]
         public int StoryId { get; set; }
 
-        [Required]
-        public int UserId { get; set; }
+        // [Required]
+        public int ? UserId { get; set; }
 
         [Required]
         public int PriorityId { get; set; }
 
-        [Required]
-        public int ProjectStatusId { get; set; }
+        //[Required] #AG
+        //public int ProjectStatusId { get; set; }#AG  
+        public int StatusId { get; set; } = 1; // Default to "To Do" status
 
         [Required]
         [StringLength(200, MinimumLength = 3)]

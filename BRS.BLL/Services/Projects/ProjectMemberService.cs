@@ -66,7 +66,7 @@ namespace BRS.BLL.Services.Projects
 
             return result;
         }
-
+        
         public async Task<ProjectMemberUserDto> AssignByNamesAsync(ProjectMemberAssignDto dto)
         {
             var project = (await _unitOfWork.Projects.GetAllAsync())
@@ -145,7 +145,6 @@ namespace BRS.BLL.Services.Projects
             }
 
             return result;
-        }
 
         public async Task<IEnumerable<ProjectMemberUserDto>> GetUsersByProjectIdAsync(int projectId)
         {

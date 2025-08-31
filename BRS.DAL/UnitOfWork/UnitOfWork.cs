@@ -29,6 +29,7 @@ namespace BRS.DAL.UnitOfWork
         private IProjectMemberRepository? _projectMemberRepo;
         private IStoryRepository? _storyRepo;
         private ITaskRepository? _taskRepo;
+        private ITaskHistoryRepository? _taskHistoryRepo;
         private IBugRepository? _bugRepo;
         private IBugHistoryRepository? _bugHistoryRepo;
         private IBugAttachmentRepository? _bugAttachmentRepo;
@@ -50,6 +51,7 @@ namespace BRS.DAL.UnitOfWork
         public IProjectMemberRepository ProjectMembers => _projectMemberRepo ??= new ProjectMemberRepository(_context);
         public IStoryRepository Stories => _storyRepo ??= new StoryRepository(_context);
         public ITaskRepository Tasks => _taskRepo ??= new TaskRepository(_context);
+        public ITaskHistoryRepository TaskHistories => _taskHistoryRepo ??= new TaskHistoryRepository(_context);
         public IBugRepository Bugs => _bugRepo ??= new BugRepository(_context);
         public IBugHistoryRepository BugHistories => _bugHistoryRepo ??= new BugHistoryRepository(_context);
         public IBugAttachmentRepository BugAttachments => _bugAttachmentRepo ??= new BugAttachmentRepository(_context);

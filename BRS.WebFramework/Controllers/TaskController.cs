@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using BRS.BLL.DTOs.Tasks;
 using BRS.BLL.Interfaces;
 using Microsoft.AspNetCore.Authorization;
+using System.Security.Claims;
 
 namespace BRS.API.Controllers
 {
@@ -17,6 +18,15 @@ namespace BRS.API.Controllers
         public TaskController(ITaskService taskService)
         {
             _taskService = taskService;
+        }
+        private int GetCurrentUserId()
+        {
+            var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (int.TryParse(userIdClaim, out int userId))
+            {
+                return userId;
+            }
+            throw new UnauthorizedAccessException("Unable to get current user ID");
         }
 
         // GET: api/Task
@@ -69,15 +79,64 @@ namespace BRS.API.Controllers
         [Authorize(Policy = "AdminOrDeveloper")]
         public async Task<IActionResult> Update(int id, TaskUpdateDto dto)
         {
-            var updated = await _taskService.UpdateAsync(id, dto);
+            var currentUserId = GetCurrentUserId();
+            var updated = await _taskService.UpdateAsync(id, dto, currentUserId);
             if (!updated)
                 return NotFound();
 
             return Ok();
         }
 
-        //[HttpPut("{id}/assign")]
-        
+        [HttpPatch("change-task-status")]
+        [Authorize(Policy = "AdminOrDeveloper")]
+        public async Task<IActionResult> UpdateTaskStatus(TaskStatusUpdateDto dto)
+        {
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
+            var currentUserId = GetCurrentUserId();
+            var updated = await _taskService.UpdateTaskStatusAsync(dto, currentUserId);
+            if (!updated)
+            {
+                return BadRequest("Failed to update task status");
+            }
+       
+            return Ok(new { message = "Task Status is Updated Successfully" });
+        }
+
+        [HttpPost("assign")]
+        [Authorize(Policy = "AdminOrDeveloper")]
+        public async Task<ActionResult<TaskDto>> AssignTask(TaskAssignDto dto)
+        {
+            try
+            {
+                var currentUserId = GetCurrentUserId();
+                var assignedTask = await _taskService.AssignTaskAsync(dto, currentUserId);
+                return Ok(assignedTask);
+            }
+            catch (ArgumentException ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
+        // POST: api/Task/unassign/{taskId}
+        [HttpPost("unassign/{taskId}")]
+        [Authorize(Policy = "AdminOrDeveloper")]
+        public async Task<ActionResult<TaskDto>> UnassignTask(int taskId)
+        {
+            try
+            {
+                var currentUserId = GetCurrentUserId();
+                var unassignedTask = await _taskService.UnassignTaskAsync(taskId, currentUserId);
+                return Ok(unassignedTask);
+            }
+            catch (ArgumentException ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
 
         // DELETE: api/Task/5
         [HttpDelete("{id}")]

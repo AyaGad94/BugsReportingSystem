@@ -170,7 +170,7 @@ namespace BRS.WebFramework
                 c.SwaggerDoc("v1", new OpenApiInfo
                 {
                     //Title = "BRS Backend API", Version = "v1" 
-                    Title = "Bugs Reporting System API",
+                    Title = "Bugs Reporting System APIs",
                     Version = "v1",
                     Description = "API documentation for the Bug Reporting System",
                     Contact = new OpenApiContact
@@ -213,6 +213,7 @@ namespace BRS.WebFramework
             // Register AutoMapper profiles
             builder.Services.AddAutoMapper(typeof(UserProfile).Assembly);
             builder.Services.AddAutoMapper(typeof(TaskProfile).Assembly);
+            builder.Services.AddAutoMapper(typeof(TaskHistoryProfile).Assembly);
             builder.Services.AddAutoMapper(typeof(StoryProfile).Assembly);
             builder.Services.AddAutoMapper(typeof(RoleProfile).Assembly);
             builder.Services.AddAutoMapper(typeof(ProjectMemberProfile).Assembly);
@@ -235,6 +236,7 @@ namespace BRS.WebFramework
             builder.Services.AddScoped<IStoryService, StoryService>();
             builder.Services.AddScoped<IEmailService, EmailService>();
             builder.Services.AddScoped<ITaskService, TaskService>();
+            builder.Services.AddScoped<ITaskHistoryService, TaskHistoryService>();
             builder.Services.AddScoped<IBugHistoryService, BugHistoryService>();
             builder.Services.AddScoped<IBugAttachmentService, BugAttachmentService>();
             builder.Services.AddScoped<IBugCommentService, BugCommentService>();//register my IBugCommentServiceand IBugCommentRepository in the dependency injection container
