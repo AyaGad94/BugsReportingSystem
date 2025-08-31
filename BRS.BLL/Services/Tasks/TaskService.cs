@@ -33,10 +33,11 @@ namespace BRS.BLL.Services.Tasks
             return _mapper.Map<IEnumerable<TaskDto>>(tasks);
         }
         
-        public async Task<TaskDto> GetByIdAsync(int id)
+        public async Task<TaskDto?> GetByIdAsync(int id)
         {
             var task = await _unitOfWork.Tasks.GetByIdWithDetailsAsync(id);
-            return _mapper.Map<TaskDto>(task);
+            //return _mapper.Map<TaskDto>(task);
+            return task != null ? _mapper.Map<TaskDto>(task) : null;
         }
         
         public async Task<TaskDto> CreateAsync(TaskCreateDto dto)

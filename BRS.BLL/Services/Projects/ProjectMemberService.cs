@@ -145,6 +145,7 @@ namespace BRS.BLL.Services.Projects
             }
 
             return result;
+        }
 
         public async Task<IEnumerable<ProjectMemberUserDto>> GetUsersByProjectIdAsync(int projectId)
         {
