@@ -14,7 +14,8 @@ namespace BRS.BLL.Interfaces
         Task<IEnumerable<UserDto>> GetAllUsersAsync();
         Task<UserDto?> GetUserByIdAsync(int id);
         Task<UserDto> CreateUserAsync(UserDto dto);
-        Task<bool> UpdateUserAsync(UserDto userDto, string? profilePicturePath);
+        Task<bool> UpdateUserAsync(UserUpdateDto userDto);
+
         Task<bool> DeleteUserAsync(int id);
         Task<bool> ChangeUserRoleAsync(int userId, int newRoleId);
     }
