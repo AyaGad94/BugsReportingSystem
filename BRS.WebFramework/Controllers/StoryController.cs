@@ -35,7 +35,6 @@ namespace BRS.API.Controllers
             return Ok(story);
         }
 
-
         [HttpPost]
         [Authorize(Policy = "AdminOnly")]
         public async Task<IActionResult> Create(CreateStoryDto dto)
@@ -51,6 +50,24 @@ namespace BRS.API.Controllers
             var updated = await _storyService.UpdateAsync(id, dto);
             if (!updated) return NotFound();
             return Ok();
+        }
+
+        [HttpPatch("change-story-status")]
+        [Authorize(Policy = "AdminOrDeveloper")]
+        public async Task<IActionResult> UpdateStoryStatus(StoryStatusUpdateDto dto)
+        {
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
+
+            var updated = await _storyService.UpdateStoryStatusAsync(dto);
+            if (!updated)
+            {
+                return BadRequest("Failed to update task status");
+            }
+
+            return Ok(new { message = "Story Status is Updated Successfully" });
         }
 
         [HttpDelete("{id}")]

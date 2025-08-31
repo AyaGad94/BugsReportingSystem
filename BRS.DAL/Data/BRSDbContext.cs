@@ -28,6 +28,8 @@ namespace BRS.DAL.Data
         public DbSet<Story> Stories { get; set; }
         public DbSet<Priority> Priorities { get; set; }
         public DbSet<TaskEntity> Tasks { get; set; }
+        public DbSet<Taskstatus> TaskStatuses { get; set; }
+        public DbSet<TaskHistory> TaskHistories { get; set; }
         public DbSet<BugsSeverity> BugsSeverities { get; set; }
         public DbSet<BugsStatus> BugsStatuses { get; set; }
         public DbSet<Bug> Bugs { get; set; }
@@ -256,7 +258,9 @@ namespace BRS.DAL.Data
                 new ProjectStatus { Id = 2, Name = "In Progress", CreatedAt = new DateTime(2025, 8, 18) },
                 new ProjectStatus { Id = 3, Name = "Canceled", CreatedAt = new DateTime(2025, 8, 18) }
             );
-            
+
+            // TaskStatuses are seeded in the migration
+
             // Seed Roles data
             modelBuilder.Entity<Role>().HasData(
                 new Role { Id = 1, Type = "Admin", Description = "Administrator role with full access", CreatedAt = new DateTime(2025, 8, 18) },
@@ -281,9 +285,37 @@ namespace BRS.DAL.Data
                       .HasForeignKey(t => t.PriorityId)
                       .OnDelete(DeleteBehavior.Restrict);
 
-                entity.HasOne(t => t.ProjectStatus)
+                entity.HasOne(t => t.Status)
                       .WithMany()
-                      .HasForeignKey(t => t.ProjectStatusId)
+                      .HasForeignKey(t => t.StatusId)
+                      .OnDelete(DeleteBehavior.Restrict);
+
+                //entity.HasOne(t => t.ProjectStatus)
+                //      .WithMany()
+                //      .HasForeignKey(t => t.ProjectStatusId)
+                //      .OnDelete(DeleteBehavior.Restrict);
+            });
+
+            modelBuilder.Entity<TaskHistory>(entity =>
+            {
+                entity.HasOne(th => th.Task)
+                      .WithMany()
+                      .HasForeignKey(th => th.TaskId)
+                      .OnDelete(DeleteBehavior.Cascade);
+
+                entity.HasOne(th => th.OldUser)
+                      .WithMany()
+                      .HasForeignKey(th => th.OldUserId)
+                      .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(th => th.NewUser)
+                      .WithMany()
+                      .HasForeignKey(th => th.NewUserId)
+                      .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(th => th.ActionByUser)
+                      .WithMany()
+                      .HasForeignKey(th => th.ActionByUserId)
                       .OnDelete(DeleteBehavior.Restrict);
             });
 
