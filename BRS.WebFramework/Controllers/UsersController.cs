@@ -114,7 +114,7 @@ namespace BRS.WebFramework.Controllers
                 Id = request.Id,
                 Username = request.Username,
                 Email = request.Email,
-                Password = request.Password,
+                
                 ProfilePicturePath= profilePicturePath
                 
             };
