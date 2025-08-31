@@ -14,17 +14,17 @@ namespace BRS.DAL.Repositories.Tasks
                 .Include(t => t.Story)
                 .Include(t => t.User)
                 .Include(t => t.Priority)
-                //.Include(t => t.ProjectStatus)
+                .Include(t => t.Status)
                 .ToListAsync();
         }
 
-        public async Task<TaskEntity> GetByIdWithDetailsAsync(int id)
+        public async Task<TaskEntity?> GetByIdWithDetailsAsync(int id)
         {
             return await _context.Tasks
                 .Include(t => t.Story)
                 .Include(t => t.User)
                 .Include(t => t.Priority)
-                .Include(t => t.StatusId)
+                .Include(t => t.Status)
                 .FirstOrDefaultAsync(t => t.Id == id);
         }
 

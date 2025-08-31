@@ -8,7 +8,7 @@ namespace BRS.DAL.Interfaces.Tasks
     {
         Task<IEnumerable<TaskEntity>> GetTasksByStoryIdAsync(int storyId);
         Task<IEnumerable<TaskEntity>> GetAllWithDetailsAsync();
-        Task<TaskEntity> GetByIdWithDetailsAsync(int id);
+        Task<TaskEntity?> GetByIdWithDetailsAsync(int id);
         Task<string> GetTaskStatusNameAsync(int id);
         Task<string> GetPriorityNameAsync(int id);
     }

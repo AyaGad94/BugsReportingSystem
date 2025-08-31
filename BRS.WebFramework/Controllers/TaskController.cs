@@ -43,11 +43,18 @@ namespace BRS.API.Controllers
         //[Authorize(Policy = "AdminOnly")]
         public async Task<ActionResult<TaskDto>> GetById(int id)
         {
-            var task = await _taskService.GetByIdAsync(id);
-            if (task == null)
-                return NotFound();
+            try
+            {
+                var task = await _taskService.GetByIdAsync(id);
+                if (task == null)
+                    return NotFound();
 
-            return Ok(task);
+                return Ok(task);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { message = "An error occurred while processing your request.", details = ex.Message });
+            }
         }
 
         // GET: api/tasks/story/2
