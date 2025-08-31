@@ -36,7 +36,7 @@ namespace BRS.DAL.Data
         public DbSet<BugHistory> BugHistories { get; set; }
         public DbSet<BugAttachment> BugAttachments { get; set; }
         public DbSet<BugComment> BugComments { get; set; } = null!;
-
+        public DbSet<BugCommentVote> BugCommentVotes { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
@@ -223,6 +223,25 @@ namespace BRS.DAL.Data
                     entity.Property(e => e.UpdatedAt);
                 });
             });
+
+            modelBuilder.Entity<BugCommentVote>(entity =>
+            {
+                entity.HasKey(v => v.Id);
+
+                entity.HasOne(v => v.BugComment)
+                      .WithMany(c => c.Votes)
+                      .HasForeignKey(v => v.BugCommentId)
+                      .OnDelete(DeleteBehavior.Cascade);
+
+                entity.HasOne(v => v.User)
+                      .WithMany()
+                      .HasForeignKey(v => v.UserId)
+                      .OnDelete(DeleteBehavior.Restrict);
+            });
+            modelBuilder.Entity<BugComment>()
+                .HasMany(c => c.Votes)
+                .WithOne(v => v.BugComment)
+                .HasForeignKey(v => v.BugCommentId);
 
             modelBuilder.Entity<StoryStatus>().HasData(
                 new StoryStatus { Id = 1, Name = "New" },

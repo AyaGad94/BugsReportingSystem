@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using BRS.BLL.DTOs.Bugs;
+using BRS.BLL.Services.WebSockets;
 using BRS.DAL.Interfaces;
 using BRS.DAL.Models;
 using Microsoft.AspNetCore.Http;
@@ -14,11 +15,13 @@ namespace BRS.BLL.Services.Bugs
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
+        private readonly WebSocketConnectionManager _wsManager;
 
-        public BugService(IUnitOfWork unitOfWork, IMapper mapper)
+        public BugService(IUnitOfWork unitOfWork, IMapper mapper, WebSocketConnectionManager wsManager)
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;
+            _wsManager = wsManager;
         }
 
 
@@ -68,6 +71,14 @@ namespace BRS.BLL.Services.Bugs
                 }
 
                 await _unitOfWork.SaveChangesAsync();
+
+                var assignedUser = await _unitOfWork.Users.GetByIdAsync(bug.AssignedTo);
+                if (assignedUser != null)
+                {
+                    var message = $" {assignedUser.Username} was assigned to Bug #{bug.Id}: {bug.Title}";
+                    await _wsManager.SendMessageAsync(message);
+                }
+
             }
 
             return _mapper.Map<BugDto>(bug);

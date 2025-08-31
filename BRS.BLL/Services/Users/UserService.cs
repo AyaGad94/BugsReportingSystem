@@ -98,7 +98,22 @@ namespace BRS.BLL.Services.Users
             user.RoleId = newRoleId;
             user.TokenVersion += 1;
             _unitOfWork.Users.UpdateAsync(user);
-            return await _unitOfWork.CompleteAsync() > 0;
+            var success = await _unitOfWork.CompleteAsync() > 0;
+
+            if (success)
+            {
+                var updatedUser = await _unitOfWork.Users.GetByIdAsync(userId);
+                var newRole = await _unitOfWork.Roles.GetByIdAsync(newRoleId);
+
+                if (updatedUser != null && newRole != null)
+                {
+                    var message = $"{updatedUser.Username}'s role was changed to {newRole.Type}";
+                    await _wsManager.SendMessageAsync(message);
+                }
+            }
+
+            return success;
+
         }
 
         //public async Task<IEnumerable<UserDto>> GetUsersByRoleAsync(int roleId)

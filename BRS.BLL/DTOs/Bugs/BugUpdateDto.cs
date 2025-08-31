@@ -1,4 +1,4 @@
-﻿
+
 namespace BRS.BLL.DTOs.Bugs
 {
     public class BugUpdateDto

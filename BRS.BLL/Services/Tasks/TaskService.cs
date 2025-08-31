@@ -1,7 +1,8 @@
-﻿using AutoMapper;
+using AutoMapper;
 using BRS.BLL.DTOs.Tasks;
 using BRS.BLL.Interfaces;
 using BRS.DAL.Interfaces;
+using BRS.BLL.Services.WebSockets;
 
 namespace BRS.BLL.Services.Tasks
 {
@@ -10,27 +11,34 @@ namespace BRS.BLL.Services.Tasks
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
         private readonly ITaskHistoryService _taskHistoryService;
-        public TaskService(IUnitOfWork unitOfWork, IMapper mapper, ITaskHistoryService taskHistoryService)
+        private readonly WebSocketConnectionManager _wsManager;
+        
+        public TaskService(IUnitOfWork unitOfWork, IMapper mapper, ITaskHistoryService taskHistoryService, WebSocketConnectionManager wsManager)
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;
             _taskHistoryService = taskHistoryService;
+            _wsManager = wsManager;
         }
+
         public async Task<IEnumerable<TaskDto>> GetAllAsync()
         {
             var tasks = await _unitOfWork.Tasks.GetAllWithDetailsAsync();
             return _mapper.Map<IEnumerable<TaskDto>>(tasks);
         }
+        
         public async Task<IEnumerable<TaskDto>> GetTasksByStoryIdAsync(int storyId)
         {
             var tasks = await _unitOfWork.Tasks.GetTasksByStoryIdAsync(storyId);
             return _mapper.Map<IEnumerable<TaskDto>>(tasks);
         }
+        
         public async Task<TaskDto> GetByIdAsync(int id)
         {
             var task = await _unitOfWork.Tasks.GetByIdWithDetailsAsync(id);
             return _mapper.Map<TaskDto>(task);
         }
+        
         public async Task<TaskDto> CreateAsync(TaskCreateDto dto)
         {
             var story = await _unitOfWork.Stories.GetByIdWithDetailsAsync(dto.StoryId);
@@ -47,8 +55,21 @@ namespace BRS.BLL.Services.Tasks
             var taskEntity = _mapper.Map<DAL.Models.TaskEntity>(dto);
             await _unitOfWork.Tasks.AddAsync(taskEntity);
             await _unitOfWork.CompleteAsync();
+
+            var assignedUser = await _unitOfWork.Users.GetByIdAsync(taskEntity.UserId);
+            if (assignedUser != null)
+            {
+                var message = $" {assignedUser.Username} was assigned to Task #{taskEntity.Id}: {taskEntity.Title}";
+                await _wsManager.SendMessageAsync(message);
+            }
+
+
             return _mapper.Map<TaskDto>(taskEntity);
+
+            
+
         }
+        
         public async Task<bool> UpdateAsync(int id, TaskUpdateDto dto, int actionByUserId)
         {
             var existingTask = await _unitOfWork.Tasks.GetByIdAsync(id);
@@ -96,6 +117,7 @@ namespace BRS.BLL.Services.Tasks
 
             return true;
         }
+        
         public async Task<bool> DeleteAsync(int id)
         {
             var existingTask = await _unitOfWork.Tasks.GetByIdAsync(id);
@@ -105,6 +127,7 @@ namespace BRS.BLL.Services.Tasks
             await _unitOfWork.CompleteAsync();
             return true;
         }
+        
         public async Task<TaskDto> AssignTaskAsync(TaskAssignDto dto, int actionByUserId)
         {
             var task = await _unitOfWork.Tasks.GetByIdWithDetailsAsync(dto.TaskId);
@@ -125,6 +148,7 @@ namespace BRS.BLL.Services.Tasks
 
             return _mapper.Map<TaskDto>(task); 
         }
+        
         public async Task<TaskDto> UnassignTaskAsync(int taskId, int actionByUserId)
         {
             var task = await _unitOfWork.Tasks.GetByIdWithDetailsAsync(taskId);
@@ -143,6 +167,7 @@ namespace BRS.BLL.Services.Tasks
 
             return _mapper.Map<TaskDto>(task);
         }
+        
         public async Task<bool> UpdateTaskStatusAsync(TaskStatusUpdateDto dto, int actionByUserId)
         {
             var existingTask = await _unitOfWork.Tasks.GetByIdAsync(dto.TaskId);
@@ -161,6 +186,7 @@ namespace BRS.BLL.Services.Tasks
 
             return true;
         }
+        
         private async Task ValidateUserForTaskAssignment(int userId, int storyId)
         {
             var user = await _unitOfWork.Users.GetByIdAsync(userId);
