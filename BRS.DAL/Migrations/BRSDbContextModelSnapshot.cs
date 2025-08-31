@@ -264,25 +264,25 @@ namespace BRS.DAL.Migrations
                         new
                         {
                             Id = 1,
-                            CreatedAt = new DateTime(2025, 8, 30, 11, 2, 20, 989, DateTimeKind.Utc).AddTicks(3756),
+                            CreatedAt = new DateTime(2025, 8, 30, 20, 39, 48, 598, DateTimeKind.Utc).AddTicks(2926),
                             Name = "Critical"
                         },
                         new
                         {
                             Id = 2,
-                            CreatedAt = new DateTime(2025, 8, 30, 11, 2, 20, 989, DateTimeKind.Utc).AddTicks(3758),
+                            CreatedAt = new DateTime(2025, 8, 30, 20, 39, 48, 598, DateTimeKind.Utc).AddTicks(2931),
                             Name = "High"
                         },
                         new
                         {
                             Id = 3,
-                            CreatedAt = new DateTime(2025, 8, 30, 11, 2, 20, 989, DateTimeKind.Utc).AddTicks(3758),
+                            CreatedAt = new DateTime(2025, 8, 30, 20, 39, 48, 598, DateTimeKind.Utc).AddTicks(2932),
                             Name = "Medium"
                         },
                         new
                         {
                             Id = 4,
-                            CreatedAt = new DateTime(2025, 8, 30, 11, 2, 20, 989, DateTimeKind.Utc).AddTicks(3759),
+                            CreatedAt = new DateTime(2025, 8, 30, 20, 39, 48, 598, DateTimeKind.Utc).AddTicks(2933),
                             Name = "Low"
                         });
                 });
@@ -319,19 +319,19 @@ namespace BRS.DAL.Migrations
                         new
                         {
                             Id = 1,
-                            CreatedAt = new DateTime(2025, 8, 30, 11, 2, 20, 989, DateTimeKind.Utc).AddTicks(3790),
+                            CreatedAt = new DateTime(2025, 8, 30, 20, 39, 48, 598, DateTimeKind.Utc).AddTicks(2967),
                             Name = "ToDo"
                         },
                         new
                         {
                             Id = 2,
-                            CreatedAt = new DateTime(2025, 8, 30, 11, 2, 20, 989, DateTimeKind.Utc).AddTicks(3791),
+                            CreatedAt = new DateTime(2025, 8, 30, 20, 39, 48, 598, DateTimeKind.Utc).AddTicks(2968),
                             Name = "In Review"
                         },
                         new
                         {
                             Id = 3,
-                            CreatedAt = new DateTime(2025, 8, 30, 11, 2, 20, 989, DateTimeKind.Utc).AddTicks(3792),
+                            CreatedAt = new DateTime(2025, 8, 30, 20, 39, 48, 598, DateTimeKind.Utc).AddTicks(2969),
                             Name = "Done"
                         });
                 });
@@ -721,6 +721,64 @@ namespace BRS.DAL.Migrations
                     b.ToTable("Tasks");
                 });
 
+            modelBuilder.Entity("BRS.DAL.Models.TaskHistory", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Action")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("ActionByUserId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("FieldName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("NewUserId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("NewValue")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("OldUserId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("OldValue")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("TaskId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ActionByUserId");
+
+                    b.HasIndex("NewUserId");
+
+                    b.HasIndex("OldUserId");
+
+                    b.HasIndex("TaskId");
+
+                    b.ToTable("TaskHistories");
+                });
+
             modelBuilder.Entity("BRS.DAL.Models.Taskstatus", b =>
                 {
                     b.Property<int>("Id")
@@ -736,28 +794,6 @@ namespace BRS.DAL.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("TaskStatuses");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            Name = "To Do"
-                        },
-                        new
-                        {
-                            Id = 2,
-                            Name = "In Progress"
-                        },
-                        new
-                        {
-                            Id = 3,
-                            Name = "In Review"
-                        },
-                        new
-                        {
-                            Id = 4,
-                            Name = "Done"
-                        });
                 });
 
             modelBuilder.Entity("BRS.DAL.Models.User", b =>
@@ -1105,6 +1141,38 @@ namespace BRS.DAL.Migrations
                     b.Navigation("Story");
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("BRS.DAL.Models.TaskHistory", b =>
+                {
+                    b.HasOne("BRS.DAL.Models.User", "ActionByUser")
+                        .WithMany()
+                        .HasForeignKey("ActionByUserId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("BRS.DAL.Models.User", "NewUser")
+                        .WithMany()
+                        .HasForeignKey("NewUserId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("BRS.DAL.Models.User", "OldUser")
+                        .WithMany()
+                        .HasForeignKey("OldUserId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("BRS.DAL.Models.TaskEntity", "Task")
+                        .WithMany()
+                        .HasForeignKey("TaskId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ActionByUser");
+
+                    b.Navigation("NewUser");
+
+                    b.Navigation("OldUser");
+
+                    b.Navigation("Task");
                 });
 
             modelBuilder.Entity("BRS.DAL.Models.User", b =>

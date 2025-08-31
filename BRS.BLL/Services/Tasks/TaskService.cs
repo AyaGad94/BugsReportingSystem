@@ -9,10 +9,12 @@ namespace BRS.BLL.Services.Tasks
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
-        public TaskService(IUnitOfWork unitOfWork, IMapper mapper)
+        private readonly ITaskHistoryService _taskHistoryService;
+        public TaskService(IUnitOfWork unitOfWork, IMapper mapper, ITaskHistoryService taskHistoryService)
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;
+            _taskHistoryService = taskHistoryService;
         }
         public async Task<IEnumerable<TaskDto>> GetAllAsync()
         {
@@ -47,7 +49,7 @@ namespace BRS.BLL.Services.Tasks
             await _unitOfWork.CompleteAsync();
             return _mapper.Map<TaskDto>(taskEntity);
         }
-        public async Task<bool> UpdateAsync(int id, TaskUpdateDto dto)
+        public async Task<bool> UpdateAsync(int id, TaskUpdateDto dto, int actionByUserId)
         {
             var existingTask = await _unitOfWork.Tasks.GetByIdAsync(id);
             if (existingTask == null) return false;
@@ -57,9 +59,41 @@ namespace BRS.BLL.Services.Tasks
                 await ValidateUserForTaskAssignment(dto.UserId.Value, dto.StoryId);
             }
 
+            var oldUserId = existingTask.UserId;
+            var oldPriorityId = existingTask.PriorityId;
+            var oldStatusId = existingTask.StatusId;
+            var oldTitle = existingTask.Title;
+            var oldDescription = existingTask.Description;
+
             _mapper.Map(dto, existingTask);
             _unitOfWork.Tasks.UpdateAsync(existingTask);
             await _unitOfWork.CompleteAsync();
+
+            if (oldUserId != existingTask.UserId)
+            {
+                await _taskHistoryService.LogTaskAssignmentAsync(id, oldUserId, existingTask.UserId, actionByUserId);
+            }
+
+            if (oldPriorityId != existingTask.PriorityId)
+            {
+                await _taskHistoryService.LogTaskPriorityChangeAsync(id, oldPriorityId, existingTask.PriorityId, actionByUserId);
+            }
+
+            if (oldStatusId != existingTask.StatusId)
+            {
+                await _taskHistoryService.LogTaskStatusChangeAsync(id, oldStatusId, existingTask.StatusId, actionByUserId);
+            }
+
+            if (oldTitle != existingTask.Title)
+            {
+                await _taskHistoryService.LogTaskTitleChangeAsync(id, oldTitle, existingTask.Title, actionByUserId);
+            }
+
+            if (oldDescription != existingTask.Description)
+            {
+                await _taskHistoryService.LogTaskDescriptionChangeAsync(id, oldDescription, existingTask.Description, actionByUserId);
+            }
+
             return true;
         }
         public async Task<bool> DeleteAsync(int id)
@@ -71,7 +105,7 @@ namespace BRS.BLL.Services.Tasks
             await _unitOfWork.CompleteAsync();
             return true;
         }
-        public async Task<TaskDto> AssignTaskAsync(TaskAssignDto dto)
+        public async Task<TaskDto> AssignTaskAsync(TaskAssignDto dto, int actionByUserId)
         {
             var task = await _unitOfWork.Tasks.GetByIdWithDetailsAsync(dto.TaskId);
             if (task == null)
@@ -81,35 +115,50 @@ namespace BRS.BLL.Services.Tasks
 
             await ValidateUserForTaskAssignment(dto.UserId, task.StoryId);
 
+            var oldUserId = task.UserId;
+
             task.UserId = dto.UserId;
             _unitOfWork.Tasks.UpdateAsync(task);
             await _unitOfWork.CompleteAsync();
 
+            await _taskHistoryService.LogTaskAssignmentAsync(dto.TaskId, oldUserId, dto.UserId, actionByUserId);
+
             return _mapper.Map<TaskDto>(task); 
         }
-        public async Task<TaskDto> UnassignTaskAsync(int taskId)
+        public async Task<TaskDto> UnassignTaskAsync(int taskId, int actionByUserId)
         {
             var task = await _unitOfWork.Tasks.GetByIdWithDetailsAsync(taskId);
             if (task == null)
             {
                 throw new ArgumentException($"Task with ID {taskId} not found");
             }
+
+            var oldUserId = task.UserId;
+
             task.UserId = null;
             _unitOfWork.Tasks.UpdateAsync(task);
             await _unitOfWork.CompleteAsync();
 
+            await _taskHistoryService.LogTaskAssignmentAsync(taskId, oldUserId, null, actionByUserId);
+
             return _mapper.Map<TaskDto>(task);
         }
-        public async Task<bool> UpdateTaskStatusAsync(TaskStatusUpdateDto dto)
+        public async Task<bool> UpdateTaskStatusAsync(TaskStatusUpdateDto dto, int actionByUserId)
         {
             var existingTask = await _unitOfWork.Tasks.GetByIdAsync(dto.TaskId);
             if (existingTask == null)
             {
                 return false;
             }
+
+            var oldStatusId = existingTask.StatusId;
+
             existingTask.StatusId = dto.StatusId;
             _unitOfWork.Tasks.UpdateAsync(existingTask);
             await _unitOfWork.CompleteAsync();
+
+            await _taskHistoryService.LogTaskStatusChangeAsync(dto.TaskId, oldStatusId, dto.StatusId, actionByUserId);
+
             return true;
         }
         private async Task ValidateUserForTaskAssignment(int userId, int storyId)

@@ -9,11 +9,11 @@ namespace BRS.BLL.Interfaces
         Task<IEnumerable<TaskDto>> GetAllAsync();
         Task<TaskDto> GetByIdAsync(int id);
         Task<TaskDto> CreateAsync(TaskCreateDto dto);
-        Task<bool> UpdateAsync(int id, TaskUpdateDto dto);
+        Task<bool> UpdateAsync(int id, TaskUpdateDto dto, int actionByUserId);
         Task<bool> DeleteAsync(int id);
         Task<IEnumerable<TaskDto>> GetTasksByStoryIdAsync(int storyId);
-        Task<TaskDto> AssignTaskAsync(TaskAssignDto dto);
-        Task<TaskDto> UnassignTaskAsync(int taskId);
-        Task<bool> UpdateTaskStatusAsync(TaskStatusUpdateDto dto);
+        Task<TaskDto> AssignTaskAsync(TaskAssignDto dto, int actionByUserId);
+        Task<TaskDto> UnassignTaskAsync(int taskId, int actionByUserId);
+        Task<bool> UpdateTaskStatusAsync(TaskStatusUpdateDto dto, int actionByUserId);
     }
 }

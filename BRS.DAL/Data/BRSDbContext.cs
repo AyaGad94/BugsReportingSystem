@@ -29,6 +29,7 @@ namespace BRS.DAL.Data
         public DbSet<Priority> Priorities { get; set; }
         public DbSet<TaskEntity> Tasks { get; set; }
         public DbSet<Taskstatus> TaskStatuses { get; set; }
+        public DbSet<TaskHistory> TaskHistories { get; set; }
         public DbSet<BugsSeverity> BugsSeverities { get; set; }
         public DbSet<BugsStatus> BugsStatuses { get; set; }
         public DbSet<Bug> Bugs { get; set; }
@@ -274,6 +275,29 @@ namespace BRS.DAL.Data
                 //      .WithMany()
                 //      .HasForeignKey(t => t.ProjectStatusId)
                 //      .OnDelete(DeleteBehavior.Restrict);
+            });
+
+            modelBuilder.Entity<TaskHistory>(entity =>
+            {
+                entity.HasOne(th => th.Task)
+                      .WithMany()
+                      .HasForeignKey(th => th.TaskId)
+                      .OnDelete(DeleteBehavior.Cascade);
+
+                entity.HasOne(th => th.OldUser)
+                      .WithMany()
+                      .HasForeignKey(th => th.OldUserId)
+                      .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(th => th.NewUser)
+                      .WithMany()
+                      .HasForeignKey(th => th.NewUserId)
+                      .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(th => th.ActionByUser)
+                      .WithMany()
+                      .HasForeignKey(th => th.ActionByUserId)
+                      .OnDelete(DeleteBehavior.Restrict);
             });
 
             modelBuilder.Entity<ProjectMember>(entity =>
