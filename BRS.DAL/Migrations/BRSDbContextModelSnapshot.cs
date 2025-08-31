@@ -239,7 +239,7 @@ namespace BRS.DAL.Migrations
                     b.Property<int>("BugId")
                         .HasColumnType("int");
 
-                    b.Property<int>("ChangedBy")
+                    b.Property<int?>("ChangedBy")
                         .HasColumnType("int");
 
                     b.Property<string>("ChangedField")
@@ -249,8 +249,8 @@ namespace BRS.DAL.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("CreatedBy")
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<int?>("CreatedBy")
+                        .HasColumnType("int");
 
                     b.Property<string>("NewStatus")
                         .IsRequired()
@@ -263,14 +263,16 @@ namespace BRS.DAL.Migrations
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("UpdatedBy")
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<int?>("UpdatedBy")
+                        .HasColumnType("int");
 
                     b.HasKey("Id");
 
                     b.HasIndex("BugId");
 
                     b.HasIndex("ChangedBy");
+
+                    b.HasIndex("CreatedBy");
 
                     b.ToTable("BugHistories");
                 });
@@ -307,6 +309,7 @@ namespace BRS.DAL.Migrations
                         new
                         {
                             Id = 1,
+                            //CreatedAt = new DateTime(2025, 8, 28, 20, 49, 4, 398, DateTimeKind.Utc).AddTicks(8327),
                             //CreatedAt = new DateTime(2025, 8, 30, 20, 39, 48, 598, DateTimeKind.Utc).AddTicks(2926),
                             CreatedAt = new DateTime(2025, 8, 27, 21, 10, 11, 854, DateTimeKind.Utc).AddTicks(9518),
                             Name = "Critical"
@@ -314,6 +317,7 @@ namespace BRS.DAL.Migrations
                         new
                         {
                             Id = 2,
+                            //CreatedAt = new DateTime(2025, 8, 28, 20, 49, 4, 398, DateTimeKind.Utc).AddTicks(8330),
                             //CreatedAt = new DateTime(2025, 8, 30, 20, 39, 48, 598, DateTimeKind.Utc).AddTicks(2931),
                             CreatedAt = new DateTime(2025, 8, 27, 21, 10, 11, 854, DateTimeKind.Utc).AddTicks(9520),
                             Name = "High"
@@ -321,6 +325,7 @@ namespace BRS.DAL.Migrations
                         new
                         {
                             Id = 3,
+                            //CreatedAt = new DateTime(2025, 8, 28, 20, 49, 4, 398, DateTimeKind.Utc).AddTicks(8331),
                             //CreatedAt = new DateTime(2025, 8, 30, 20, 39, 48, 598, DateTimeKind.Utc).AddTicks(2932),
                             CreatedAt = new DateTime(2025, 8, 27, 21, 10, 11, 854, DateTimeKind.Utc).AddTicks(9521),
                             Name = "Medium"
@@ -328,6 +333,7 @@ namespace BRS.DAL.Migrations
                         new
                         {
                             Id = 4,
+                            //CreatedAt = new DateTime(2025, 8, 28, 20, 49, 4, 398, DateTimeKind.Utc).AddTicks(8332),
                             //CreatedAt = new DateTime(2025, 8, 30, 20, 39, 48, 598, DateTimeKind.Utc).AddTicks(2933),
                             CreatedAt = new DateTime(2025, 8, 27, 21, 10, 11, 854, DateTimeKind.Utc).AddTicks(9522),
                             Name = "Low"
@@ -366,6 +372,7 @@ namespace BRS.DAL.Migrations
                         new
                         {
                             Id = 1,
+                            //CreatedAt = new DateTime(2025, 8, 28, 20, 49, 4, 398, DateTimeKind.Utc).AddTicks(8366),
                             //CreatedAt = new DateTime(2025, 8, 30, 20, 39, 48, 598, DateTimeKind.Utc).AddTicks(2967),
                             CreatedAt = new DateTime(2025, 8, 27, 21, 10, 11, 854, DateTimeKind.Utc).AddTicks(9556),
                             Name = "ToDo"
@@ -373,6 +380,7 @@ namespace BRS.DAL.Migrations
                         new
                         {
                             Id = 2,
+                            //CreatedAt = new DateTime(2025, 8, 28, 20, 49, 4, 398, DateTimeKind.Utc).AddTicks(8367),
                             //CreatedAt = new DateTime(2025, 8, 30, 20, 39, 48, 598, DateTimeKind.Utc).AddTicks(2968),
                             CreatedAt = new DateTime(2025, 8, 27, 21, 10, 11, 854, DateTimeKind.Utc).AddTicks(9557),
                             Name = "In Review"
@@ -380,6 +388,7 @@ namespace BRS.DAL.Migrations
                         new
                         {
                             Id = 3,
+                            //CreatedAt = new DateTime(2025, 8, 28, 20, 49, 4, 398, DateTimeKind.Utc).AddTicks(8368),
                             //CreatedAt = new DateTime(2025, 8, 30, 20, 39, 48, 598, DateTimeKind.Utc).AddTicks(2969),
                             CreatedAt = new DateTime(2025, 8, 27, 21, 10, 11, 854, DateTimeKind.Utc).AddTicks(9568),
                             Name = "Done"
@@ -1131,15 +1140,21 @@ namespace BRS.DAL.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("BRS.DAL.Models.User", "User")
+                    b.HasOne("BRS.DAL.Models.User", "ChangedByUser")
                         .WithMany()
                         .HasForeignKey("ChangedBy")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasConstraintName("FK_BugHistories_Users_ChangedBy");
+
+                    b.HasOne("BRS.DAL.Models.User", "CreatedByUser")
+                        .WithMany()
+                        .HasForeignKey("CreatedBy")
+                        .HasConstraintName("FK_BugHistories_Users_CreatedBy");
 
                     b.Navigation("Bug");
 
-                    b.Navigation("User");
+                    b.Navigation("ChangedByUser");
+
+                    b.Navigation("CreatedByUser");
                 });
 
             modelBuilder.Entity("BRS.DAL.Models.Project", b =>

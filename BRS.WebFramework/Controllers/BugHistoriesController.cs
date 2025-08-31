@@ -1,5 +1,6 @@
 ﻿using BRS.BLL.DTOs.Bugs;
 using BRS.BLL.Interfaces;
+using BRS.BLL.Services.Bugs;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
@@ -20,8 +21,12 @@ namespace BRS.WebFramework.Controllers
 
         [HttpGet]
         [Authorize(Policy = "AdminOnly")]
-        public async Task<IActionResult> GetAll() =>
-            Ok(await _service.GetAllAsync());
+      
+        public async Task<IActionResult> GetAll()
+        {
+            var histories = await _service.GetAllAsync(); 
+            return Ok(histories);
+        }
 
         [HttpGet("{id}")]
         [Authorize(Policy = "AdminOnly")]
