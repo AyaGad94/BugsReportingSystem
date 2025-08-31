@@ -26,7 +26,7 @@ namespace BRS.WebFramework.Controllers
         }
 
         [HttpGet("{id}")]
-        [Authorize(Policy = "AdminOnly")]
+        //[Authorize(Policy = "AdminOnly")]
         public async Task<IActionResult> GetById(int id)
         {
             var project = await _projectService.GetByIdAsync(id);
@@ -37,7 +37,7 @@ namespace BRS.WebFramework.Controllers
         }
 
         [HttpGet("user/{userId}")]
-        [Authorize(Policy = "AdminOnly")]
+        //[Authorize(Policy = "AdminOnly")]
         public async Task<IActionResult> GetProjectsForUser(int userId)
         {
             var projects = await _projectService.GetProjectsForUserAsync(userId);

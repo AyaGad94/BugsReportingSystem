@@ -11,6 +11,7 @@ namespace BRS.BLL.Profiles
             CreateMap<TaskEntity, TaskDto>().ReverseMap();
             CreateMap<TaskEntity, TaskCreateDto>().ReverseMap();
             CreateMap<TaskEntity, TaskUpdateDto>().ReverseMap();
+            CreateMap<TaskEntity, TaskStatusUpdateDto>().ReverseMap();
         }
     }
 }

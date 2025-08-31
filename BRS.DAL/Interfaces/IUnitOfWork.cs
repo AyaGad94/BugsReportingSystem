@@ -18,11 +18,13 @@ namespace BRS.DAL.Interfaces
         IProjectMemberRepository ProjectMembers { get; }
         IStoryRepository Stories { get; }
         ITaskRepository Tasks { get; }
+        ITaskHistoryRepository TaskHistories { get; }
         IBugRepository Bugs { get; }
         IBugHistoryRepository BugHistories { get; }
         IBugAttachmentRepository BugAttachments { get; }
         IBugStatusRepository BugStatuses { get; }
         IBugCommentRepository BugComments { get; }
+        IBugCommentVoteRepository BugCommentVotes { get; }
 
         Task<int> SaveChangesAsync();
         Task BeginTransactionAsync();

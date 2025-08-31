@@ -5,13 +5,17 @@ namespace BRS.DAL.Models
 {
     public class BugComment : BaseEntity
     {
-        public int Id { get; set; }  // comment_id (PK)
-        public int BugId { get; set; }   // FK to Bug
-        public int UserId { get; set; }  // FK to User
+        public int Id { get; set; }  
+        public int BugId { get; set; } 
+        public int UserId { get; set; }  
         public string Content { get; set; } = string.Empty;
-
-        // Navigation properties
-        public Bug Bug { get; set; }
+        public int? ParentCommentId { get; set; }  // null = top-level comment
+        public BugComment ParentComment { get; set; }
         public User User { get; set; }
+        public Bug Bug { get; set; }
+
+        public ICollection<BugComment> Replies { get; set; } = new List<BugComment>();
+        public ICollection<BugCommentVote> Votes { get; set; } = new List<BugCommentVote>();
+
     }
 }

@@ -1,10 +1,6 @@
-﻿using BRS.DAL.Data;
-using BRS.DAL.Interfaces.Tasks;
+﻿using BRS.DAL.Interfaces.Tasks;
 using BRS.DAL.Models;
 using Microsoft.EntityFrameworkCore;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 
 namespace BRS.DAL.Repositories.Tasks
 {
@@ -18,7 +14,7 @@ namespace BRS.DAL.Repositories.Tasks
                 .Include(t => t.Story)
                 .Include(t => t.User)
                 .Include(t => t.Priority)
-                .Include(t => t.ProjectStatus)
+                //.Include(t => t.ProjectStatus)
                 .ToListAsync();
         }
 
@@ -28,7 +24,7 @@ namespace BRS.DAL.Repositories.Tasks
                 .Include(t => t.Story)
                 .Include(t => t.User)
                 .Include(t => t.Priority)
-                .Include(t => t.ProjectStatus)
+                .Include(t => t.StatusId)
                 .FirstOrDefaultAsync(t => t.Id == id);
         }
 
@@ -38,6 +34,19 @@ namespace BRS.DAL.Repositories.Tasks
             return await _context.Tasks
                                  .Where(t => t.StoryId == storyId)
                                  .ToListAsync();
+        }
+        public async Task<string> GetTaskStatusNameAsync(int id)
+        {
+            var taskstatus = await _context.TaskStatuses
+                                     .FirstOrDefaultAsync(t => t.Id == id);
+            return taskstatus?.Name ?? "Unknown";
+        }
+
+        public async Task<string> GetPriorityNameAsync(int id)
+        {
+            var taskpriority = await _context.Priorities
+                                     .FirstOrDefaultAsync(t => t.Id == id);
+            return taskpriority?.Name ?? "Unknown";
         }
     }
 }
