@@ -3,6 +3,7 @@ using BRS.BLL.DTOs.Bugs;
 using BRS.BLL.Interfaces;
 using BRS.DAL.Interfaces;
 using BRS.DAL.Models;
+using Microsoft.EntityFrameworkCore;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -21,28 +22,36 @@ namespace BRS.BLL.Services.Bugs
 
         public async Task<IEnumerable<BugHistoryDto>> GetAllAsync()
         {
-            var entities = await _unitOfWork.BugHistories.GetAllAsync();
+            var entities = await _unitOfWork.BugHistories.GetAllWithUserAsync();
             return _mapper.Map<IEnumerable<BugHistoryDto>>(entities);
         }
 
+
         public async Task<BugHistoryDto?> GetByIdAsync(int id)
         {
-            var entity = await _unitOfWork.BugHistories.GetByIdAsync(id);
+            var entity = await _unitOfWork.BugHistories.GetByIdWithUserAsync(id);
             return _mapper.Map<BugHistoryDto>(entity);
         }
-
         public async Task<IEnumerable<BugHistoryDto>> GetByBugIdAsync(int bugId)
         {
-            var entities = await _unitOfWork.BugHistories.GetByBugIdAsync(bugId);
+            var entities = await _unitOfWork.BugHistories
+                .GetByBugIdAsync(bugId); // repository handles Include(h => h.ChangedByUser)
+
             return _mapper.Map<IEnumerable<BugHistoryDto>>(entities);
         }
 
         public async Task<BugHistoryDto> CreateAsync(BugHistoryDto dto)
         {
             var entity = _mapper.Map<BugHistory>(dto);
+
+            // Do NOT set entity.Id; EF will generate it
             await _unitOfWork.BugHistories.AddAsync(entity);
             await _unitOfWork.SaveChangesAsync();
-            return _mapper.Map<BugHistoryDto>(entity);
+
+            // Reload the entity including ChangedByUser
+            var entityWithUser = await _unitOfWork.BugHistories.GetByIdWithUserAsync(entity.Id);
+
+            return _mapper.Map<BugHistoryDto>(entityWithUser);
         }
 
         public async Task<BugHistoryDto?> UpdateAsync(int id, BugHistoryDto dto)
@@ -50,13 +59,20 @@ namespace BRS.BLL.Services.Bugs
             var entity = await _unitOfWork.BugHistories.GetByIdAsync(id);
             if (entity == null) return null;
 
-            _mapper.Map(dto, entity);
+            entity.BugId = dto.BugId;
+            entity.ChangedBy = dto.ChangedBy;
+            entity.OldStatus = dto.OldStatus;
+            entity.NewStatus = dto.NewStatus;
+            entity.ChangedField = dto.ChangedField;
+            entity.UpdatedAt = DateTime.UtcNow;
+
             _unitOfWork.BugHistories.UpdateAsync(entity);
-            await _unitOfWork.SaveChangesAsync();
+            await _unitOfWork.CompleteAsync();
 
-            return _mapper.Map<BugHistoryDto>(entity);
+            // reload including User
+            var updated = await _unitOfWork.BugHistories.GetByIdWithUserAsync(id);
+            return _mapper.Map<BugHistoryDto>(updated);
         }
-
         public async Task<bool> DeleteAsync(int id)
         {
             var entity = await _unitOfWork.BugHistories.GetByIdAsync(id);

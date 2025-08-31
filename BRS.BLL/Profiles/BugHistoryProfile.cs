@@ -8,7 +8,16 @@ namespace BRS.BLL.Profiles
     {
         public BugHistoryProfile()
         {
-            CreateMap<BugHistory, BugHistoryDto>().ReverseMap();
+            CreateMap<BugHistory, BugHistoryDto>()
+              .ForMember(dest => dest.ChangedByUsername,
+               opt => opt.MapFrom(src => src.ChangedByUser.Username));
+
+            CreateMap<BugHistoryDto, BugHistory>()
+                .ForMember(dest => dest.Id, opt => opt.Ignore())        
+                .ForMember(dest => dest.ChangedByUser, opt => opt.Ignore());
+
+   
+
         }
     }
 }
