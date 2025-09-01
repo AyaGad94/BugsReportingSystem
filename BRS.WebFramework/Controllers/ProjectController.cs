@@ -2,6 +2,7 @@ using BRS.BLL.DTOs.Project;
 using BRS.BLL.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
 
 namespace BRS.WebFramework.Controllers
 {
@@ -15,6 +16,16 @@ namespace BRS.WebFramework.Controllers
         public ProjectController(IProjectService projectService)
         {
             _projectService = projectService;
+        }
+
+        private int GetCurrentUserId()
+        {
+            var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (int.TryParse(userIdClaim, out int userId))
+            {
+                return userId;
+            }
+            throw new UnauthorizedAccessException("Unable to get current user ID");
         }
 
         [HttpGet]
@@ -50,7 +61,8 @@ namespace BRS.WebFramework.Controllers
         {
             try 
             {
-                var result = await _projectService.AddAsync(dto);
+                var currentUserId = GetCurrentUserId();
+                var result = await _projectService.AddAsync(dto, currentUserId);
                 return CreatedAtAction(nameof(GetById), new { id = result.Id }, result);
             }
             catch (Exception ex)
@@ -66,11 +78,20 @@ namespace BRS.WebFramework.Controllers
             if (id != projectDto.Id)
                 return BadRequest("Project ID mismatch.");
 
-            var updatedProject = await _projectService.UpdateAsync(projectDto);
-            if (updatedProject == null)
-                return NotFound();
+            try
+            {
+                var currentUserId = GetCurrentUserId();
+                var updatedProject = await _projectService.UpdateAsync(projectDto, currentUserId);
+                if (!updatedProject)
+                    return NotFound();
 
-            return Ok(updatedProject);
+                //return Ok(new { message = "Project updated successfully" });
+                return Ok(updatedProject);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { message = "An error occurred while processing your request.", details = ex.Message });
+            }
         }
 
         [HttpDelete("{id}")]
