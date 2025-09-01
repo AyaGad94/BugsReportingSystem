@@ -311,25 +311,25 @@ namespace BRS.DAL.Migrations
                         new
                         {
                             Id = 1,
-                            CreatedAt = new DateTime(2025, 9, 1, 18, 55, 38, 345, DateTimeKind.Utc).AddTicks(4094),
+                            CreatedAt = new DateTime(2025, 9, 1, 19, 25, 29, 748, DateTimeKind.Utc).AddTicks(9251),
                             Name = "Critical"
                         },
                         new
                         {
                             Id = 2,
-                            CreatedAt = new DateTime(2025, 9, 1, 18, 55, 38, 345, DateTimeKind.Utc).AddTicks(4095),
+                            CreatedAt = new DateTime(2025, 9, 1, 19, 25, 29, 748, DateTimeKind.Utc).AddTicks(9253),
                             Name = "High"
                         },
                         new
                         {
                             Id = 3,
-                            CreatedAt = new DateTime(2025, 9, 1, 18, 55, 38, 345, DateTimeKind.Utc).AddTicks(4096),
+                            CreatedAt = new DateTime(2025, 9, 1, 19, 25, 29, 748, DateTimeKind.Utc).AddTicks(9254),
                             Name = "Medium"
                         },
                         new
                         {
                             Id = 4,
-                            CreatedAt = new DateTime(2025, 9, 1, 18, 55, 38, 345, DateTimeKind.Utc).AddTicks(4097),
+                            CreatedAt = new DateTime(2025, 9, 1, 19, 25, 29, 748, DateTimeKind.Utc).AddTicks(9255),
                             Name = "Low"
                         });
                 });
@@ -366,19 +366,19 @@ namespace BRS.DAL.Migrations
                         new
                         {
                             Id = 1,
-                            CreatedAt = new DateTime(2025, 9, 1, 18, 55, 38, 345, DateTimeKind.Utc).AddTicks(4125),
+                            CreatedAt = new DateTime(2025, 9, 1, 19, 25, 29, 748, DateTimeKind.Utc).AddTicks(9293),
                             Name = "ToDo"
                         },
                         new
                         {
                             Id = 2,
-                            CreatedAt = new DateTime(2025, 9, 1, 18, 55, 38, 345, DateTimeKind.Utc).AddTicks(4126),
+                            CreatedAt = new DateTime(2025, 9, 1, 19, 25, 29, 748, DateTimeKind.Utc).AddTicks(9294),
                             Name = "In Review"
                         },
                         new
                         {
                             Id = 3,
-                            CreatedAt = new DateTime(2025, 9, 1, 18, 55, 38, 345, DateTimeKind.Utc).AddTicks(4127),
+                            CreatedAt = new DateTime(2025, 9, 1, 19, 25, 29, 748, DateTimeKind.Utc).AddTicks(9295),
                             Name = "Done"
                         });
                 });
