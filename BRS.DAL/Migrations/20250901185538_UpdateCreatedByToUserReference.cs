@@ -11,6 +11,189 @@ namespace BRS.DAL.Migrations
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
+            // First, convert existing string values to appropriate user IDs
+            migrationBuilder.Sql(@"
+                -- Map 'system' to admin user ID 1, convert valid numeric strings, set others to NULL
+                UPDATE Users SET CreatedBy = CASE 
+                    WHEN CreatedBy = 'system' THEN 1 
+                    WHEN ISNUMERIC(CreatedBy) = 1 AND TRY_CAST(CreatedBy AS INT) IS NOT NULL THEN TRY_CAST(CreatedBy AS INT)
+                    ELSE NULL 
+                END WHERE CreatedBy IS NOT NULL;
+                
+                UPDATE Users SET UpdatedBy = CASE 
+                    WHEN UpdatedBy = 'system' THEN 1 
+                    WHEN ISNUMERIC(UpdatedBy) = 1 AND TRY_CAST(UpdatedBy AS INT) IS NOT NULL THEN TRY_CAST(UpdatedBy AS INT)
+                    ELSE NULL 
+                END WHERE UpdatedBy IS NOT NULL;
+                
+                UPDATE Tasks SET CreatedBy = CASE 
+                    WHEN CreatedBy = 'system' THEN 1 
+                    WHEN ISNUMERIC(CreatedBy) = 1 AND TRY_CAST(CreatedBy AS INT) IS NOT NULL THEN TRY_CAST(CreatedBy AS INT)
+                    ELSE NULL 
+                END WHERE CreatedBy IS NOT NULL;
+                
+                UPDATE Tasks SET UpdatedBy = CASE 
+                    WHEN UpdatedBy = 'system' THEN 1 
+                    WHEN ISNUMERIC(UpdatedBy) = 1 AND TRY_CAST(UpdatedBy AS INT) IS NOT NULL THEN TRY_CAST(UpdatedBy AS INT)
+                    ELSE NULL 
+                END WHERE UpdatedBy IS NOT NULL;
+                
+                UPDATE TaskHistories SET CreatedBy = CASE 
+                    WHEN CreatedBy = 'system' THEN 1 
+                    WHEN ISNUMERIC(CreatedBy) = 1 AND TRY_CAST(CreatedBy AS INT) IS NOT NULL THEN TRY_CAST(CreatedBy AS INT)
+                    ELSE NULL 
+                END WHERE CreatedBy IS NOT NULL;
+                
+                UPDATE TaskHistories SET UpdatedBy = CASE 
+                    WHEN UpdatedBy = 'system' THEN 1 
+                    WHEN ISNUMERIC(UpdatedBy) = 1 AND TRY_CAST(UpdatedBy AS INT) IS NOT NULL THEN TRY_CAST(UpdatedBy AS INT)
+                    ELSE NULL 
+                END WHERE UpdatedBy IS NOT NULL;
+                
+                UPDATE Stories SET CreatedBy = CASE 
+                    WHEN CreatedBy = 'system' THEN 1 
+                    WHEN ISNUMERIC(CreatedBy) = 1 AND TRY_CAST(CreatedBy AS INT) IS NOT NULL THEN TRY_CAST(CreatedBy AS INT)
+                    ELSE NULL 
+                END WHERE CreatedBy IS NOT NULL;
+                
+                UPDATE Stories SET UpdatedBy = CASE 
+                    WHEN UpdatedBy = 'system' THEN 1 
+                    WHEN ISNUMERIC(UpdatedBy) = 1 AND TRY_CAST(UpdatedBy AS INT) IS NOT NULL THEN TRY_CAST(UpdatedBy AS INT)
+                    ELSE NULL 
+                END WHERE UpdatedBy IS NOT NULL;
+                
+                UPDATE Roles SET CreatedBy = CASE 
+                    WHEN CreatedBy = 'system' THEN 1 
+                    WHEN ISNUMERIC(CreatedBy) = 1 AND TRY_CAST(CreatedBy AS INT) IS NOT NULL THEN TRY_CAST(CreatedBy AS INT)
+                    ELSE NULL 
+                END WHERE CreatedBy IS NOT NULL;
+                
+                UPDATE Roles SET UpdatedBy = CASE 
+                    WHEN UpdatedBy = 'system' THEN 1 
+                    WHEN ISNUMERIC(UpdatedBy) = 1 AND TRY_CAST(UpdatedBy AS INT) IS NOT NULL THEN TRY_CAST(UpdatedBy AS INT)
+                    ELSE NULL 
+                END WHERE UpdatedBy IS NOT NULL;
+                
+                UPDATE ProjectStatuses SET CreatedBy = CASE 
+                    WHEN CreatedBy = 'system' THEN 1 
+                    WHEN ISNUMERIC(CreatedBy) = 1 AND TRY_CAST(CreatedBy AS INT) IS NOT NULL THEN TRY_CAST(CreatedBy AS INT)
+                    ELSE NULL 
+                END WHERE CreatedBy IS NOT NULL;
+                
+                UPDATE ProjectStatuses SET UpdatedBy = CASE 
+                    WHEN UpdatedBy = 'system' THEN 1 
+                    WHEN ISNUMERIC(UpdatedBy) = 1 AND TRY_CAST(UpdatedBy AS INT) IS NOT NULL THEN TRY_CAST(UpdatedBy AS INT)
+                    ELSE NULL 
+                END WHERE UpdatedBy IS NOT NULL;
+                
+                UPDATE Projects SET CreatedBy = CASE 
+                    WHEN CreatedBy = 'system' THEN 1 
+                    WHEN ISNUMERIC(CreatedBy) = 1 AND TRY_CAST(CreatedBy AS INT) IS NOT NULL THEN TRY_CAST(CreatedBy AS INT)
+                    ELSE NULL 
+                END WHERE CreatedBy IS NOT NULL;
+                
+                UPDATE Projects SET UpdatedBy = CASE 
+                    WHEN UpdatedBy = 'system' THEN 1 
+                    WHEN ISNUMERIC(UpdatedBy) = 1 AND TRY_CAST(UpdatedBy AS INT) IS NOT NULL THEN TRY_CAST(UpdatedBy AS INT)
+                    ELSE NULL 
+                END WHERE UpdatedBy IS NOT NULL;
+                
+                UPDATE ProjectMembers SET CreatedBy = CASE 
+                    WHEN CreatedBy = 'system' THEN 1 
+                    WHEN ISNUMERIC(CreatedBy) = 1 AND TRY_CAST(CreatedBy AS INT) IS NOT NULL THEN TRY_CAST(CreatedBy AS INT)
+                    ELSE NULL 
+                END WHERE CreatedBy IS NOT NULL;
+                
+                UPDATE ProjectMembers SET UpdatedBy = CASE 
+                    WHEN UpdatedBy = 'system' THEN 1 
+                    WHEN ISNUMERIC(UpdatedBy) = 1 AND TRY_CAST(UpdatedBy AS INT) IS NOT NULL THEN TRY_CAST(UpdatedBy AS INT)
+                    ELSE NULL 
+                END WHERE UpdatedBy IS NOT NULL;
+                
+                UPDATE Priorities SET CreatedBy = CASE 
+                    WHEN CreatedBy = 'system' THEN 1 
+                    WHEN ISNUMERIC(CreatedBy) = 1 AND TRY_CAST(CreatedBy AS INT) IS NOT NULL THEN TRY_CAST(CreatedBy AS INT)
+                    ELSE NULL 
+                END WHERE CreatedBy IS NOT NULL;
+                
+                UPDATE Priorities SET UpdatedBy = CASE 
+                    WHEN UpdatedBy = 'system' THEN 1 
+                    WHEN ISNUMERIC(UpdatedBy) = 1 AND TRY_CAST(UpdatedBy AS INT) IS NOT NULL THEN TRY_CAST(UpdatedBy AS INT)
+                    ELSE NULL 
+                END WHERE UpdatedBy IS NOT NULL;
+                
+                UPDATE BugsStatuses SET CreatedBy = CASE 
+                    WHEN CreatedBy = 'system' THEN 1 
+                    WHEN ISNUMERIC(CreatedBy) = 1 AND TRY_CAST(CreatedBy AS INT) IS NOT NULL THEN TRY_CAST(CreatedBy AS INT)
+                    ELSE NULL 
+                END WHERE CreatedBy IS NOT NULL;
+                
+                UPDATE BugsStatuses SET UpdatedBy = CASE 
+                    WHEN UpdatedBy = 'system' THEN 1 
+                    WHEN ISNUMERIC(UpdatedBy) = 1 AND TRY_CAST(UpdatedBy AS INT) IS NOT NULL THEN TRY_CAST(UpdatedBy AS INT)
+                    ELSE NULL 
+                END WHERE UpdatedBy IS NOT NULL;
+                
+                UPDATE BugsSeverities SET CreatedBy = CASE 
+                    WHEN CreatedBy = 'system' THEN 1 
+                    WHEN ISNUMERIC(CreatedBy) = 1 AND TRY_CAST(CreatedBy AS INT) IS NOT NULL THEN TRY_CAST(CreatedBy AS INT)
+                    ELSE NULL 
+                END WHERE CreatedBy IS NOT NULL;
+                
+                UPDATE BugsSeverities SET UpdatedBy = CASE 
+                    WHEN UpdatedBy = 'system' THEN 1 
+                    WHEN ISNUMERIC(UpdatedBy) = 1 AND TRY_CAST(UpdatedBy AS INT) IS NOT NULL THEN TRY_CAST(UpdatedBy AS INT)
+                    ELSE NULL 
+                END WHERE UpdatedBy IS NOT NULL;
+                
+                UPDATE Bugs SET CreatedBy = CASE 
+                    WHEN CreatedBy = 'system' THEN 1 
+                    WHEN ISNUMERIC(CreatedBy) = 1 AND TRY_CAST(CreatedBy AS INT) IS NOT NULL THEN TRY_CAST(CreatedBy AS INT)
+                    ELSE NULL 
+                END WHERE CreatedBy IS NOT NULL;
+                
+                UPDATE Bugs SET UpdatedBy = CASE 
+                    WHEN UpdatedBy = 'system' THEN 1 
+                    WHEN ISNUMERIC(UpdatedBy) = 1 AND TRY_CAST(UpdatedBy AS INT) IS NOT NULL THEN TRY_CAST(UpdatedBy AS INT)
+                    ELSE NULL 
+                END WHERE UpdatedBy IS NOT NULL;
+                
+                UPDATE BugCommentVotes SET CreatedBy = CASE 
+                    WHEN CreatedBy = 'system' THEN 1 
+                    WHEN ISNUMERIC(CreatedBy) = 1 AND TRY_CAST(CreatedBy AS INT) IS NOT NULL THEN TRY_CAST(CreatedBy AS INT)
+                    ELSE NULL 
+                END WHERE CreatedBy IS NOT NULL;
+                
+                UPDATE BugCommentVotes SET UpdatedBy = CASE 
+                    WHEN UpdatedBy = 'system' THEN 1 
+                    WHEN ISNUMERIC(UpdatedBy) = 1 AND TRY_CAST(UpdatedBy AS INT) IS NOT NULL THEN TRY_CAST(UpdatedBy AS INT)
+                    ELSE NULL 
+                END WHERE UpdatedBy IS NOT NULL;
+                
+                UPDATE BugComments SET CreatedBy = CASE 
+                    WHEN CreatedBy = 'system' THEN 1 
+                    WHEN ISNUMERIC(CreatedBy) = 1 AND TRY_CAST(CreatedBy AS INT) IS NOT NULL THEN TRY_CAST(CreatedBy AS INT)
+                    ELSE NULL 
+                END WHERE CreatedBy IS NOT NULL;
+                
+                UPDATE BugComments SET UpdatedBy = CASE 
+                    WHEN UpdatedBy = 'system' THEN 1 
+                    WHEN ISNUMERIC(UpdatedBy) = 1 AND TRY_CAST(UpdatedBy AS INT) IS NOT NULL THEN TRY_CAST(UpdatedBy AS INT)
+                    ELSE NULL 
+                END WHERE UpdatedBy IS NOT NULL;
+                
+                UPDATE BugAttachments SET CreatedBy = CASE 
+                    WHEN CreatedBy = 'system' THEN 1 
+                    WHEN ISNUMERIC(CreatedBy) = 1 AND TRY_CAST(CreatedBy AS INT) IS NOT NULL THEN TRY_CAST(CreatedBy AS INT)
+                    ELSE NULL 
+                END WHERE CreatedBy IS NOT NULL;
+                
+                UPDATE BugAttachments SET UpdatedBy = CASE 
+                    WHEN UpdatedBy = 'system' THEN 1 
+                    WHEN ISNUMERIC(UpdatedBy) = 1 AND TRY_CAST(UpdatedBy AS INT) IS NOT NULL THEN TRY_CAST(UpdatedBy AS INT)
+                    ELSE NULL 
+                END WHERE UpdatedBy IS NOT NULL;
+            ");
             migrationBuilder.AlterColumn<int>(
                 name: "UpdatedBy",
                 table: "Users",
