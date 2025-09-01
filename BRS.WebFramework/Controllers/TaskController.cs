@@ -8,6 +8,10 @@ using System.Security.Claims;
 
 namespace BRS.API.Controllers
 {
+    /// <summary>
+    /// TaskStatuses Values:  1_To Do, 2_In Progress, 3_In Review,4_Done
+    /// </summary>
+
     [Authorize]
     [Route("api/[controller]")]
     [ApiController]

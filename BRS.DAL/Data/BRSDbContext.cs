@@ -271,7 +271,7 @@ namespace BRS.DAL.Data
             modelBuilder.Entity<TaskEntity>(entity =>
             {
                 entity.HasOne(t => t.Story)
-                      .WithMany()
+                      .WithMany(s => s.Tasks)
                       .HasForeignKey(t => t.StoryId)
                       .OnDelete(DeleteBehavior.Restrict);
 

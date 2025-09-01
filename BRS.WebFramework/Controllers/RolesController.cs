@@ -9,6 +9,12 @@ using Microsoft.AspNetCore.Authorization;
 
 namespace BRS.WebFramework.Controllers
 {
+
+
+    /// <summary>
+    /// Project's Roles endpoints. 1_Admin, 2_Developer, 3_Tester
+    /// </summary>
+
     [Authorize]
     [ApiController]
     [Route("api/[controller]")]

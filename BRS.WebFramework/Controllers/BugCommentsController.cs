@@ -6,6 +6,11 @@ using System.Threading.Tasks;
 
 namespace BRS.WebFramework.Controllers
 {
+    /// <summary>
+    /// ParentCommentId Value = Null means this comment is Parent Comment not A reply
+    /// </summary>
+
+
     [ApiController]
     [Route("api/[controller]")]
     public class BugCommentsController : ControllerBase
