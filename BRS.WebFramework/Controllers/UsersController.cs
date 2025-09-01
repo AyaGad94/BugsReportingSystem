@@ -170,7 +170,7 @@ namespace BRS.WebFramework.Controllers
             if (!deleted)
                 return NotFound();
 
-            return Ok();
+            return Ok(new { message = $"User with ID {id} has been deleted successfully" });
         }
     }
 }
