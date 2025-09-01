@@ -70,7 +70,7 @@ namespace BRS.WebFramework.Controllers
         {
             var result = await _bugService.DeleteAsync(bugId);
             if (!result) return NotFound();
-            return Ok();
+            return Ok(new { message = $"Bug with ID {bugId} has been deleted successfully" });
         }
     }
 }

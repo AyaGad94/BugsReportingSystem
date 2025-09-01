@@ -74,7 +74,7 @@ namespace BRS.WebFramework.Controllers
         {
             var updated = await _service.UpdateAsync(id, dto);
             if (!updated) return NotFound();
-            return Ok();
+            return Ok(new { message = $"Bug Comment with ID {id} has been updated successfully" });
         }
 
         [HttpDelete("{id}")]
@@ -82,7 +82,7 @@ namespace BRS.WebFramework.Controllers
         {
             var deleted = await _service.DeleteAsync(id);
             if (!deleted) return NotFound();
-            return Ok();
+            return Ok(new { message = $"Bug comment with ID {id} has been deleted successfully" });
         }
     }
 }
