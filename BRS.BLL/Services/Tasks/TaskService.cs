@@ -145,6 +145,16 @@ namespace BRS.BLL.Services.Tasks
             _unitOfWork.Tasks.UpdateAsync(task);
             await _unitOfWork.CompleteAsync();
 
+            var assignedUser = await _unitOfWork.Users.GetByIdAsync(dto.UserId);
+            var taskDetails = await _unitOfWork.Tasks.GetByIdAsync(dto.TaskId);
+
+            if (assignedUser != null && taskDetails != null)
+            {
+                var message = $" {assignedUser.Username} was assigned to Task #{taskDetails.Id}: {taskDetails.Title}";
+                await _wsManager.SendMessageAsync(message);
+            }
+
+
             await _taskHistoryService.LogTaskAssignmentAsync(dto.TaskId, oldUserId, dto.UserId, actionByUserId);
 
             return _mapper.Map<TaskDto>(task); 
