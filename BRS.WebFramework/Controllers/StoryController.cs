@@ -53,7 +53,7 @@ namespace BRS.API.Controllers
         {
             var updated = await _storyService.UpdateAsync(id, dto);
             if (!updated) return NotFound();
-            return Ok();
+            return Ok(new { message = $"Story with ID {id} has been updated successfully" });
         }
 
         [HttpPatch("change-story-status")]
@@ -80,7 +80,7 @@ namespace BRS.API.Controllers
         {
             var deleted = await _storyService.DeleteAsync(id);
             if (!deleted) return NotFound();
-            return Ok();
+            return Ok(new { message = $"Story with ID {id} has been deleted successfully" });
         }
         [HttpGet("project/{projectId:int}")]
         public async Task<IActionResult> GetStoriesByProjectId(int projectId)

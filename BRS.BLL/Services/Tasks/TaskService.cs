@@ -33,10 +33,11 @@ namespace BRS.BLL.Services.Tasks
             return _mapper.Map<IEnumerable<TaskDto>>(tasks);
         }
         
-        public async Task<TaskDto> GetByIdAsync(int id)
+        public async Task<TaskDto?> GetByIdAsync(int id)
         {
             var task = await _unitOfWork.Tasks.GetByIdWithDetailsAsync(id);
-            return _mapper.Map<TaskDto>(task);
+            //return _mapper.Map<TaskDto>(task);
+            return task != null ? _mapper.Map<TaskDto>(task) : null;
         }
         
         public async Task<TaskDto> CreateAsync(TaskCreateDto dto)
@@ -143,6 +144,16 @@ namespace BRS.BLL.Services.Tasks
             task.UserId = dto.UserId;
             _unitOfWork.Tasks.UpdateAsync(task);
             await _unitOfWork.CompleteAsync();
+
+            var assignedUser = await _unitOfWork.Users.GetByIdAsync(dto.UserId);
+            var taskDetails = await _unitOfWork.Tasks.GetByIdAsync(dto.TaskId);
+
+            if (assignedUser != null && taskDetails != null)
+            {
+                var message = $" {assignedUser.Username} was assigned to Task #{taskDetails.Id}: {taskDetails.Title}";
+                await _wsManager.SendMessageAsync(message);
+            }
+
 
             await _taskHistoryService.LogTaskAssignmentAsync(dto.TaskId, oldUserId, dto.UserId, actionByUserId);
 

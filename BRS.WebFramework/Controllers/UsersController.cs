@@ -3,7 +3,6 @@ using BRS.BLL.DTOs.Users;
 using BRS.BLL.Interfaces;
 using BRS.BLL.Services.Auth;
 using BRS.BLL.Services.Users;
-using BRS.WebFramework.Requests;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Collections.Generic;
@@ -109,13 +108,13 @@ namespace BRS.WebFramework.Controllers
             }
 
 
-            var userUpdateDto = new UserUpdateDto
+            var userUpdateDto = new BLL.DTOs.Users.UserUpdateDto
             {
                 Id = request.Id,
                 Username = request.Username,
                 Email = request.Email,
-                
-                ProfilePicturePath= profilePicturePath
+
+                ProfilePicturePath = profilePicturePath
                 
             };
 
@@ -123,8 +122,9 @@ namespace BRS.WebFramework.Controllers
             if (!updated)
                 return NotFound();
 
-            var updatedUser = await _userService.GetUserByIdAsync(id);
-            return Ok(updatedUser);
+            //var updatedUser = await _userService.GetUserByIdAsync(id);
+            //return Ok(updatedUser);
+            return Ok(new { message = "Profile is Updated Successfully" });
 
         }
 
@@ -170,7 +170,7 @@ namespace BRS.WebFramework.Controllers
             if (!deleted)
                 return NotFound();
 
-            return Ok();
+            return Ok(new { message = $"User with ID {id} has been deleted successfully" });
         }
     }
 }

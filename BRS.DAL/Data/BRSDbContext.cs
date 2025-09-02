@@ -238,10 +238,17 @@ namespace BRS.DAL.Data
                       .HasForeignKey(v => v.UserId)
                       .OnDelete(DeleteBehavior.Restrict);
             });
-            modelBuilder.Entity<BugComment>()
-                .HasMany(c => c.Votes)
-                .WithOne(v => v.BugComment)
-                .HasForeignKey(v => v.BugCommentId);
+            modelBuilder.Entity<BugComment>(entity =>
+            {
+                entity.HasMany(c => c.Votes)
+                      .WithOne(v => v.BugComment)
+                      .HasForeignKey(v => v.BugCommentId);
+
+                entity.HasOne(p => p.CreatedByUser)
+                      .WithMany()
+                      .HasForeignKey(p => p.CreatedBy)
+                      .OnDelete(DeleteBehavior.Restrict);
+            });
 
             modelBuilder.Entity<StoryStatus>().HasData(
                 new StoryStatus { Id = 1, Name = "New" },
@@ -271,9 +278,10 @@ namespace BRS.DAL.Data
             modelBuilder.Entity<TaskEntity>(entity =>
             {
                 entity.HasOne(t => t.Story)
-                      .WithMany(s => s.Tasks)
+                      .WithMany(s => s.Tasks) // #AA
                       .HasForeignKey(t => t.StoryId)
-                      .OnDelete(DeleteBehavior.Restrict);
+                      .OnDelete(DeleteBehavior.Cascade); // #AA
+                      //.OnDelete(DeleteBehavior.Restrict);
 
                 entity.HasOne(t => t.User)
                       .WithMany()
@@ -336,7 +344,31 @@ namespace BRS.DAL.Data
                       .WithMany(u => u.ProjectMembers) // ensure User has a collection property
                       .HasForeignKey(pm => pm.UserId)
                       .OnDelete(DeleteBehavior.Cascade);
+               
+                //entity.HasOne(pm => pm.CreatedByUser)
+                //      .WithMany()
+                //      .HasForeignKey(pm => pm.CreatedBy)
+                //      .OnDelete(DeleteBehavior.Restrict);
+
+                //entity.HasOne(pm => pm.UpdatedByUser)
+                //      .WithMany()
+                //      .HasForeignKey(pm => pm.UpdatedBy)
+                //      .OnDelete(DeleteBehavior.Restrict);
             });
+
+            modelBuilder.Entity<Project>(entity =>
+            {
+                entity.HasOne(p => p.CreatedByUser)
+                      .WithMany()
+                      .HasForeignKey(p => p.CreatedBy)
+                      .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(p => p.UpdatedByUser)
+                      .WithMany()
+                      .HasForeignKey(p => p.UpdatedBy)
+                      .OnDelete(DeleteBehavior.Restrict);
+            });
+       
             
             modelBuilder.Entity<BugsSeverity>().HasData(
                 new BugsSeverity { Id = 1, Name = "Critical", CreatedAt = DateTime.UtcNow },
@@ -397,7 +429,6 @@ namespace BRS.DAL.Data
                 .WithMany()
                 .HasForeignKey(b => b.CreatedBy)   
                 .HasConstraintName("FK_BugHistories_Users_CreatedBy");
-
         }
     }
 }

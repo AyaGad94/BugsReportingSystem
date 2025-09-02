@@ -25,8 +25,6 @@ namespace BRS.BLL.Services.Projects
             _mapper = mapper;
             _wsManager = wsManager;
         }
-
-
        
         public async Task<ProjectMemberDto> AssignUserAsync(ProjectMemberDto dto)
         {
@@ -146,6 +144,7 @@ namespace BRS.BLL.Services.Projects
 
             return result;
         }
+
         public async Task<IEnumerable<ProjectMemberUserDto>> GetUsersByProjectIdAsync(int projectId)
         {
             var members = (await _unitOfWork.ProjectMembers.GetAllAsync())

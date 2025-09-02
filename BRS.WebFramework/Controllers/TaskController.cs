@@ -47,11 +47,18 @@ namespace BRS.API.Controllers
         //[Authorize(Policy = "AdminOnly")]
         public async Task<ActionResult<TaskDto>> GetById(int id)
         {
-            var task = await _taskService.GetByIdAsync(id);
-            if (task == null)
-                return NotFound();
+            try
+            {
+                var task = await _taskService.GetByIdAsync(id);
+                if (task == null)
+                    return NotFound();
 
-            return Ok(task);
+                return Ok(task);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { message = "An error occurred while processing your request.", details = ex.Message });
+            }
         }
 
         // GET: api/tasks/story/2
@@ -73,9 +80,16 @@ namespace BRS.API.Controllers
         [HttpPost]
         [Authorize(Policy = "AdminOrDeveloper")]
         public async Task<ActionResult<TaskDto>> Create(TaskCreateDto dto)
-        {
-            var newTask = await _taskService.CreateAsync(dto);
-            return CreatedAtAction(nameof(GetById), new { id = newTask.Id }, newTask);
+        { 
+            try
+            {
+                var newTask = await _taskService.CreateAsync(dto);
+                return CreatedAtAction(nameof(GetById), new { id = newTask.Id }, newTask);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { message = "An error occurred while processing your request.", details = ex.Message });
+            }
         }
 
         // PUT: api/Task/5
@@ -151,7 +165,7 @@ namespace BRS.API.Controllers
             if (!deleted)
                 return NotFound();
 
-            return Ok();
+            return Ok(new { message = $"Task with ID {id} has been deleted successfully" });
         }
     }
 }
