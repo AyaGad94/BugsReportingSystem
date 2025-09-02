@@ -6,6 +6,10 @@ using System.Threading.Tasks;
 
 namespace BRS.API.Controllers
 {
+
+    /// <summary>
+    /// Story Statuses endpoints. Possible values: 1_New, 2_In Progress, 3_Completed
+    /// </summary>
     [Authorize]
     [Route("api/[controller]")]
     [ApiController]

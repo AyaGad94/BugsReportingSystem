@@ -9,6 +9,17 @@ using System.Threading.Tasks;
 
 namespace BRS.WebFramework.Controllers
 {
+    /// <summary>
+    ///  BugsSeverities . Possible values: 1_Critical, 2_High, 3_Medium,4_Low
+    ///
+    ///  BugsStatuses . Possible values: 1_ToDo, 2_In Review, 3_Done
+    ///  
+    ///  Bug Priorities . Possible values: 1_High, 2_Medium, 3_Low
+    /// </summary>
+
+
+
+
     [Authorize]
     [ApiController]
     [Route("api/[controller]")]
