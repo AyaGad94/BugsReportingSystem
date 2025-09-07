@@ -137,18 +137,17 @@ namespace BRS.BLL.Services.Tasks
             await _unitOfWork.CompleteAsync();
 
             var assignedUser = await _unitOfWork.Users.GetByIdAsync(dto.UserId);
-            var taskDetails = await _unitOfWork.Tasks.GetByIdAsync(dto.TaskId);
+            //var taskDetails = await _unitOfWork.Tasks.GetByIdAsync(dto.TaskId);
 
-            if (assignedUser != null && taskDetails != null)
-            {
-                var message = $" {assignedUser.Username} was assigned to Task #{taskDetails.Id}: {taskDetails.Title}";
-                await _wsManager.SendMessageAsync(message);
-            }
+            //if (assignedUser != null && taskDetails != null)
+            //{
+            //    var message = $" {assignedUser.Username} was assigned to Task #{taskDetails.Id}: {taskDetails.Title}";
+            //    await _wsManager.SendMessageAsync(message);
+            //}
 
 
             await _taskHistoryService.LogTaskAssignmentAsync(dto.TaskId, oldUserId, dto.UserId, actionByUserId);
 
-            var assignedUser = await _unitOfWork.Users.GetByIdAsync(dto.UserId);
             if (assignedUser != null)
             {
                 var message = $" {assignedUser.Username} was assigned to Task #{task.Id}: {task.Title}";
