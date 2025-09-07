@@ -11,14 +11,21 @@ using System.Threading.Tasks;
 
 namespace BRS.DAL.Repositories
 {
-    public class GenericRepository<T>(BRSDbContext context) : IGenericRepository<T> where T : class
+    public class GenericRepository<T> : IGenericRepository<T> where T : class
     {
-        protected readonly BRSDbContext _context = context;
-        protected readonly DbSet<T> _dbSet = context.Set<T>();
+       
+            protected readonly BRSDbContext _context;
+            protected readonly DbSet<T> _dbSet;
+
+            public GenericRepository(BRSDbContext context)
+            {
+                _context = context;
+                _dbSet = context.Set<T>();
+            }
 
 
-        // Read operations
-        public virtual IQueryable<T> GetQueryable()
+            // Read operations
+            public virtual IQueryable<T> GetQueryable()
         {
             return _dbSet.AsQueryable();
         }

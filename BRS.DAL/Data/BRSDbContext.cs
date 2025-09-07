@@ -37,9 +37,25 @@ namespace BRS.DAL.Data
         public DbSet<BugAttachment> BugAttachments { get; set; }
         public DbSet<BugComment> BugComments { get; set; } = null!;
         public DbSet<BugCommentVote> BugCommentVotes { get; set; }
+        public DbSet<Notification> Notifications { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
+
+
+            modelBuilder.Entity<Notification>(e =>
+            {
+                e.ToTable("Notifications");
+                e.HasKey(n => n.Id);
+                e.Property(n => n.Message).IsRequired();
+                e.Property(n => n.CreatedAt).HasDefaultValueSql("GETUTCDATE()");
+                e.HasOne(n => n.User)
+                    .WithMany() //  .WithMany(u => u.Notifications) 
+                    .HasForeignKey(n => n.UserId)
+                    .OnDelete(DeleteBehavior.Cascade);
+            });
+
+
             modelBuilder.Entity<BugComment>(entity =>
             {
                 entity.HasKey(bc => bc.Id);
@@ -399,5 +415,11 @@ namespace BRS.DAL.Data
                 .HasConstraintName("FK_BugHistories_Users_CreatedBy");
 
         }
+
+
     }
+    
+
+    
+
 }

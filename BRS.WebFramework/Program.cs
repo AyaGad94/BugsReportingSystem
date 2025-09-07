@@ -24,6 +24,8 @@ using System.Net.WebSockets;
 using BRS.BLL.Services;
 using BRS.BLL.Services.WebSockets;
 using System.Security.Claims;
+using BRS.DAL.Interfaces.NotificationRepo;
+using BRS.DAL.Repositories.NotificationRepo;
 
 namespace BRS.WebFramework
 {
@@ -241,6 +243,9 @@ namespace BRS.WebFramework
             builder.Services.AddScoped<IBugAttachmentService, BugAttachmentService>();
             builder.Services.AddScoped<IBugCommentService, BugCommentService>();//register my IBugCommentServiceand IBugCommentRepository in the dependency injection container
             builder.Services.AddScoped<IBugService, BugService>();
+            builder.Services.AddScoped<INotificationRepository, NotificationRepository>();
+            builder.Services.AddScoped<INotificationService, NotificationService>();
+
 
             //             builder.Services.AddScoped<IBugService>(sp =>
             //                 new BugService(
