@@ -3,6 +3,7 @@ using BRS.BLL.DTOs.Users;
 using BRS.BLL.Interfaces;
 using BRS.BLL.Services.Auth;
 using BRS.BLL.Services.Users;
+using BRS.WebFramework.Resources;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Localization;
