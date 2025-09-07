@@ -1,22 +1,22 @@
 ﻿using BRS.BLL.DTOs.ProjectMember;
 using BRS.BLL.Interfaces;
+using BRS.WebFramework.Resources;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Localization;
 using System.Threading.Tasks;
-using BRS.BLL.Services.WebSockets;
-
 
 namespace BRS.WebFramework.Controllers
 {
     [Authorize]
     [Route("api/[controller]")]
     [ApiController]
-    public class ProjectMembersController : ControllerBase
+    public class ProjectMembersController : BaseController
     {
         private readonly IProjectMemberService _projectMemberService;
 
-
-        public ProjectMembersController(IProjectMemberService projectMemberService)
+        public ProjectMembersController(IProjectMemberService projectMemberService, IStringLocalizer<SharedResource> localizer)
+            : base(localizer)
         {
             _projectMemberService = projectMemberService;
         }
@@ -27,16 +27,15 @@ namespace BRS.WebFramework.Controllers
         public async Task<IActionResult> GetAll()
         {
             var members = await _projectMemberService.GetAllMembersAsync();
-            return Ok(members);
+            return LocalizedResponse(members, "ProjectMembersFetchedSuccess", "ProjectMembersNotFound");
         }
 
         // GET: api/ProjectMembers/{projectId}/users
         [HttpGet("{projectId}/users")]
-        //[Authorize(Policy = "AdminOnly")]
         public async Task<IActionResult> GetUsersByProject(int projectId)
         {
             var users = await _projectMemberService.GetUsersByProjectIdAsync(projectId);
-            return Ok(users);
+            return LocalizedResponse(users, "UsersFetchedForProjectSuccess", "UsersNotFoundForProject");
         }
 
         [HttpPost("assign")]
@@ -44,7 +43,7 @@ namespace BRS.WebFramework.Controllers
         public async Task<IActionResult> Assign(ProjectMemberAssignDto dto)
         {
             var result = await _projectMemberService.AssignByNamesAsync(dto);
-            return Ok(result);
+            return LocalizedResponse(result, "UserAssignedToProjectSuccess", "UserAssignmentFailed");
         }
 
         // DELETE: api/ProjectMembers/{projectId}/{userId}
@@ -53,7 +52,7 @@ namespace BRS.WebFramework.Controllers
         public async Task<IActionResult> Remove(int projectId, int userId)
         {
             await _projectMemberService.RemoveAsync(projectId, userId);
-            return Ok(new { message = "User removed successfully" });
+            return LocalizedSuccess("UserRemovedFromProjectSuccess");
         }
     }
 }

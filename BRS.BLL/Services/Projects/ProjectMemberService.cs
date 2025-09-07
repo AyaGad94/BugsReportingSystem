@@ -25,8 +25,6 @@ namespace BRS.BLL.Services.Projects
             _mapper = mapper;
             _wsManager = wsManager;
         }
-
-
        
         public async Task<ProjectMemberDto> AssignUserAsync(ProjectMemberDto dto)
         {

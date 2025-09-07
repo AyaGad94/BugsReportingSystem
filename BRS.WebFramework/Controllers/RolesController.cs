@@ -1,23 +1,27 @@
 ﻿using BRS.BLL.DTOs.Users;
+using BRS.BLL.Interfaces;
 using BRS.BLL.Services.Users;
+using BRS.WebFramework.Resources;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Localization;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using BRS.BLL.Interfaces;
-using Microsoft.AspNetCore.Authorization;
-
 
 namespace BRS.WebFramework.Controllers
 {
+    /// <summary>
+    /// Project's Roles endpoints. 1_Admin, 2_Developer, 3_Tester
+    /// </summary>
     [Authorize]
     [ApiController]
     [Route("api/[controller]")]
-    public class RolesController : ControllerBase
+    public class RolesController : BaseController
     {
-
         private readonly IRoleService _roleService;
 
-        public RolesController(IRoleService roleService)
+        public RolesController(IRoleService roleService, IStringLocalizer<SharedResource> localizer)
+            : base(localizer)
         {
             _roleService = roleService;
         }
@@ -25,32 +29,34 @@ namespace BRS.WebFramework.Controllers
         // GET: api/roles
         [HttpGet]
         [Authorize(Policy = "AdminOnly")]
-        public async Task<ActionResult<IEnumerable<RoleDto>>> GetAll()
+        public async Task<IActionResult> GetAll()
         {
             var roles = await _roleService.GetAllRolesAsync();
-            return Ok(roles);
+            return LocalizedSuccess("RolesRetrievedSuccess", roles);
         }
 
         // GET: api/roles/{id}
         [HttpGet("{id}")]
         [Authorize(Policy = "AdminOnly")]
-        public async Task<ActionResult<RoleDto>> Get(int id)
+        public async Task<IActionResult> Get(int id)
         {
             var role = await _roleService.GetRoleByIdAsync(id);
-            if (role == null) return NotFound();
-            return Ok(role);
+            if (role == null)
+                return LocalizedFailure("RoleNotFound"); 
+
+            return LocalizedSuccess("RoleRetrievedSuccess", role);
         }
 
         // POST: api/roles
         [HttpPost]
         [Authorize(Policy = "AdminOnly")]
-        public async Task<ActionResult<RoleDto>> Create([FromBody] RoleDto roleDto)
+        public async Task<IActionResult> Create([FromBody] RoleDto roleDto)
         {
-            if (!ModelState.IsValid) return BadRequest(ModelState);
+            if (!ModelState.IsValid)
+                return LocalizedFailure("InvalidRoleData");
 
             var createdRole = await _roleService.CreateRoleAsync(roleDto);
-            return CreatedAtAction(nameof(Get), new { id = createdRole.RoleId }, createdRole);
-
+            return LocalizedSuccess("RoleCreatedSuccess", createdRole);
         }
 
         // PUT: api/roles/{id}
@@ -58,14 +64,17 @@ namespace BRS.WebFramework.Controllers
         [Authorize(Policy = "AdminOnly")]
         public async Task<IActionResult> Update(int id, [FromBody] RoleDto roleDto)
         {
-            if (!ModelState.IsValid) return BadRequest(ModelState);
+            if (!ModelState.IsValid)
+                return LocalizedFailure("InvalidRoleData");
 
-            if (id != roleDto.RoleId) return BadRequest("ID mismatch");
+            if (id != roleDto.RoleId)
+                return LocalizedFailure("RoleIdMismatch");
 
             var updated = await _roleService.UpdateRoleAsync(roleDto);
-            if (!updated) return NotFound();
+            if (!updated)
+                return LocalizedFailure("RoleNotFound"); 
 
-            return NoContent();
+            return LocalizedSuccess("RoleUpdatedSuccess");
         }
 
         // DELETE: api/roles/{id}
@@ -74,9 +83,10 @@ namespace BRS.WebFramework.Controllers
         public async Task<IActionResult> Delete(int id)
         {
             var deleted = await _roleService.DeleteRoleAsync(id);
-            if (!deleted) return NotFound();
+            if (!deleted)
+                return LocalizedFailure("RoleNotFound"); 
 
-            return NoContent();
+            return LocalizedSuccess("RoleDeletedSuccess");
         }
     }
 }

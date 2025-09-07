@@ -1,13 +1,17 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using BRS.BLL.DTOs.ProjectStatus;
 using BRS.BLL.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 
 namespace BRS.WebFramework.Controllers
 {
+    /// <summary>
+    /// Project Statuses endpoints. Possible values: 1_Delivered, 2_In Progress, 3_Canceled
+    /// </summary>
     [Authorize]
     [ApiController]
     [Route("api/[controller]")]
+
     public class ProjectStatusesController : ControllerBase
     {
         private readonly IProjectStatusService _projectStatusService;
@@ -17,6 +21,9 @@ namespace BRS.WebFramework.Controllers
             _projectStatusService = projectStatusService;
         }
 
+        /// <summary>
+        /// Get all project statuses.
+        /// </summary>
         [HttpGet]
         [Authorize(Policy = "AdminOnly")]
         public async Task<IActionResult> GetAll()
@@ -25,6 +32,9 @@ namespace BRS.WebFramework.Controllers
             return Ok(statuses);
         }
 
+        /// <summary>
+        /// Get a project status by its ID.
+        /// </summary>
         [HttpGet("{id}")]
         //[Authorize(Policy = "AdminOnly")]
         public async Task<IActionResult> GetById(int id)
@@ -35,6 +45,9 @@ namespace BRS.WebFramework.Controllers
             return Ok(status);
         }
 
+        /// <summary>
+        /// Create a new project status.
+        /// </summary>
         [HttpPost]
         [Authorize(Policy = "AdminOnly")]
         public async Task<IActionResult> Create(ProjectStatusDto dto)
@@ -43,6 +56,9 @@ namespace BRS.WebFramework.Controllers
             return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
         }
 
+        /// <summary>
+        /// Update an existing project status.
+        /// </summary>
         [HttpPut("{id}")]
         [Authorize(Policy = "AdminOnly")]
         public async Task<IActionResult> Update(int id, ProjectStatusDto dto)
@@ -54,6 +70,9 @@ namespace BRS.WebFramework.Controllers
             return Ok(updated);
         }
 
+        /// <summary>
+        /// Delete a project status by ID.
+        /// </summary>
         [HttpDelete("{id}")]
         [Authorize(Policy = "AdminOnly")]
         public async Task<IActionResult> Delete(int id)

@@ -9,6 +9,9 @@ namespace BRS.BLL.Profiles
         public StoryProfile()
         {
             CreateMap<Story, StoryDto>().ReverseMap();
+            //CreateMap<Story, StoryDto>()
+            //    .ForMember(dest => dest.Tasks, opt => opt.MapFrom(src => src.Tasks))
+            //    .ReverseMap();
             CreateMap<CreateStoryDto, Story>();
             CreateMap<Story, StoryStatusUpdateDto>().ReverseMap();
         }

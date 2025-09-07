@@ -188,11 +188,31 @@ namespace BRS.BLL.Services.Bugs
 
             return dtoResult;
         }
+ 
         public async Task<bool> UpdateAsync(int id, CreateBugCommentDto dto)
         {
-            var existing = await _unitOfWork.BugComments.GetByIdWithUserAsync(id); 
+            var existing = await _unitOfWork.BugComments.GetByIdWithUserAsync(id);
             if (existing == null) return false;
 
+            //  Validate parent comment rules (same as in CreateAsync)
+            if (dto.ParentCommentId.HasValue && dto.ParentCommentId.Value != 0)
+            {
+                var parent = await _unitOfWork.BugComments.GetByIdAsync(dto.ParentCommentId.Value);
+
+                if (parent == null)
+                    throw new ArgumentException("Parent comment does not exist.");
+
+                if (parent.ParentCommentId.HasValue)
+                    throw new InvalidOperationException("Cannot reply to a reply. Replies are allowed only on root comments.");
+
+                existing.ParentCommentId = dto.ParentCommentId;
+            }
+            else
+            {
+                existing.ParentCommentId = null;
+            }
+
+            //  Update the other fields
             existing.Content = dto.Content;
             existing.UserId = dto.UserId;
             existing.BugId = dto.BugId;

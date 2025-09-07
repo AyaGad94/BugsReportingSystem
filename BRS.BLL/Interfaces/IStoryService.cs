@@ -10,7 +10,7 @@ namespace BRS.BLL.Interfaces
         Task<StoryDto?> GetByIdAsync(int id);
         Task<StoryDto> CreateAsync(CreateStoryDto dto);
         Task<bool> UpdateAsync(int id, CreateStoryDto dto);
-        Task<bool> DeleteAsync(int id);
+        Task<(bool Success, string Message)> DeleteAsync(int id);
         Task<IEnumerable<StoryDto>> GetStoriesByProjectIdAsync(int projectId);
 
         Task<bool> UpdateStoryStatusAsync(StoryStatusUpdateDto dto);

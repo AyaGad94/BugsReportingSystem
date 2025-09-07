@@ -1,4 +1,4 @@
-﻿using BRS.DAL.Data;
+using BRS.DAL.Data;
 using BRS.DAL.Interfaces;
 using BRS.DAL.Interfaces.Bugs;
 
@@ -67,6 +67,8 @@ namespace BRS.DAL.UnitOfWork
         public async Task<int> SaveChangesAsync() => await _context.SaveChangesAsync();
 
         public async Task<int> CompleteAsync() => await _context.SaveChangesAsync();
+
+        //public async Task<int> SaveChangesAsync() => await _context.SaveChangesAsync();
 
         public async Task BeginTransactionAsync()
         {

@@ -72,15 +72,24 @@ namespace BRS.BLL.Services.Stories
             await _unitOfWork.Stories.SaveChangesAsync();
             return true;
         }
-
-        public async Task<bool> DeleteAsync(int id)
+        public async Task<(bool Success, string Message)> DeleteAsync(int id)
         {
-            var story = await _unitOfWork.Stories.GetByIdAsync(id);
-            if (story == null) return false;
+            var story = await _unitOfWork.Stories.GetByIdWithDetailsAsync(id);
+            if (story == null)
+            {
+                return (false, $"Story with ID {id} not found.");
+            }
 
-            _unitOfWork.Stories.DeleteAsync(story);
+            // check if it has related bugs
+            var bugs = await _unitOfWork.Bugs.FindAsync(b => b.StoryId == id);
+            if (bugs.Any())
+            {
+                return (false, $"Cannot delete Story {id} because it has related bugs.");
+            }
+            await _unitOfWork.Stories.DeleteAsync(story);
             await _unitOfWork.Stories.SaveChangesAsync();
-            return true;
+
+            return (true, $"Story {id} deleted successfully.");
         }
         public async Task<IEnumerable<StoryDto>> GetStoriesByProjectIdAsync(int projectId)
         {

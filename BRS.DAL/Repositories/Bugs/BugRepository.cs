@@ -60,5 +60,11 @@ namespace BRS.DAL.Repositories.Bugs
                 .Where(b => b.StoryId == storyId)
                 .ToListAsync();
         }
+        public async Task<IEnumerable<Bug>> FindByStoryIdAsync(int storyId)
+        {
+            return await _context.Bugs
+                .Where(b => b.StoryId == storyId && !b.IsDeleted)
+                .ToListAsync();
+        }
     }
 }
