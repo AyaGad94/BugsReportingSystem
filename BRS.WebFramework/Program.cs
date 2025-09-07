@@ -1,7 +1,11 @@
 using AutoMapper;
+using BRS.DAL.Data;
+using BRS.DAL.Interfaces;
+using BRS.DAL.UnitOfWork;
 using BRS.BLL.Configurations;
 using BRS.BLL.Interfaces;
 using BRS.BLL.Profiles;
+using BRS.BLL.Services;
 using BRS.BLL.Services.Auth;
 using BRS.BLL.Services.Notifications;
 using BRS.BLL.Services.Projects;
@@ -9,20 +13,14 @@ using BRS.BLL.Services.Stories;
 using BRS.BLL.Services.Tasks;
 using BRS.BLL.Services.Users;
 using BRS.BLL.Services.Bugs;
-using BRS.DAL.Data;
-using BRS.DAL.Interfaces;
-using BRS.DAL.UnitOfWork;
-using BRS.DAL.Interfaces.Bugs;
+using BRS.BLL.Services.WebSockets;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using System.IdentityModel.Tokens.Jwt;
 using System.Text;
 using System.Net.WebSockets;
-using BRS.BLL.Services;
-using BRS.BLL.Services.WebSockets;
 using System.Security.Claims;
 
 namespace BRS.WebFramework
@@ -44,12 +42,9 @@ namespace BRS.WebFramework
             builder.Services.AddDbContext<BRSDbContext>(options =>
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-
             builder.Services.AddControllers();
             builder.Services.AddSingleton<WebSocketConnectionManager>();
             
-
-
             // Add CORS #AH
             //builder.Services.AddCors(options =>
             //{
@@ -60,7 +55,6 @@ namespace BRS.WebFramework
             //              .AllowAnyHeader();
             //    });
             //});
-
 
             // Add CORS: allow frontend domains #AG
             builder.Services.AddCors(options =>
@@ -224,15 +218,16 @@ namespace BRS.WebFramework
             builder.Services.AddAutoMapper(typeof(TaskHistoryProfile).Assembly);
             builder.Services.AddAutoMapper(typeof(StoryProfile).Assembly);
             builder.Services.AddAutoMapper(typeof(RoleProfile).Assembly);
-            builder.Services.AddAutoMapper(typeof(ProjectMemberProfile).Assembly);
             builder.Services.AddAutoMapper(typeof(ProjectStatusProfile).Assembly);
             builder.Services.AddAutoMapper(typeof(ProjectProfile).Assembly);
-            builder.Services.AddAutoMapper(typeof(BugAttachmentProfile).Assembly);
+            builder.Services.AddAutoMapper(typeof(ProjectMemberProfile).Assembly);
             builder.Services.AddAutoMapper(typeof(BugProfile).Assembly);
+            builder.Services.AddAutoMapper(typeof(BugHistoryProfile).Assembly);
+            builder.Services.AddAutoMapper(typeof(BugCommentProfile).Assembly);
+            builder.Services.AddAutoMapper(typeof(BugAttachmentProfile).Assembly);
+            
             // Register Unit of Work
             builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
-
-            //builder.Services.AddScoped<IBugRepository, BugRepository>(); // #AG
 
             // Register Services
             builder.Services.AddScoped<IAuthService, AuthService>();
@@ -247,15 +242,8 @@ namespace BRS.WebFramework
             builder.Services.AddScoped<ITaskHistoryService, TaskHistoryService>();
             builder.Services.AddScoped<IBugHistoryService, BugHistoryService>();
             builder.Services.AddScoped<IBugAttachmentService, BugAttachmentService>();
-            builder.Services.AddScoped<IBugCommentService, BugCommentService>();//register my IBugCommentServiceand IBugCommentRepository in the dependency injection container
+            builder.Services.AddScoped<IBugCommentService, BugCommentService>();
             builder.Services.AddScoped<IBugService, BugService>();
-
-            //             builder.Services.AddScoped<IBugService>(sp =>
-            //                 new BugService(
-            //                     sp.GetRequiredService<IUnitOfWork>(),
-            //                     sp.GetRequiredService<IMapper>()
-            //                 )
-            //             );
 
             builder.Services.AddSingleton<ITokenBlacklistService, TokenBlacklistService>();
 

@@ -64,14 +64,14 @@ namespace BRS.API.Controllers
         // GET: api/tasks/story/2
         [HttpGet("story/{storyId}")]
         [Authorize]
-        public async Task<ActionResult<IEnumerable<TaskDto>>> GetTasksByStoryId(int storyId)
+        public async Task<ActionResult<IEnumerable<TaskDto>>?> GetTasksByStoryId(int storyId)
         {
             var tasks = await _taskService.GetTasksByStoryIdAsync(storyId);
 
-            if (tasks == null || !tasks.Any())
-            {
-                return NotFound($"No tasks found for storyId {storyId}");
-            }
+            //if (tasks == null || !tasks.Any())
+            //{
+            //    return (); ;//NotFound($"No tasks found for storyId {storyId}");
+            //}
 
             return Ok(tasks);
         }
