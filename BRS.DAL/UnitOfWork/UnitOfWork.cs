@@ -1,22 +1,26 @@
-﻿using BRS.DAL.Data;
+using BRS.DAL.Data;
 using BRS.DAL.Interfaces;
 using BRS.DAL.Interfaces.Bugs;
+
 using BRS.DAL.Interfaces.Projects;
 using BRS.DAL.Interfaces.Stories;
 using BRS.DAL.Interfaces.Tasks;
 using BRS.DAL.Interfaces.Users;
 using BRS.DAL.Repositories.Bugs;
+using BRS.DAL.Repositories.NotificationRepo;
 using BRS.DAL.Repositories.Projects;
 using BRS.DAL.Repositories.Stories;
 using BRS.DAL.Repositories.Tasks;
 using BRS.DAL.Repositories.Users;
 using Microsoft.EntityFrameworkCore.Storage;
 using System;
+
+using BRS.DAL.Interfaces.NotificationRepo;
 using System.Threading.Tasks;
 
 namespace BRS.DAL.UnitOfWork
 {
-    public class UnitOfWork : IUnitOfWork
+    public class UnitOfWork : IUnitOfWork, IDisposable
     {
         private readonly BRSDbContext _context;
         private IDbContextTransaction? _currentTransaction;
@@ -36,7 +40,7 @@ namespace BRS.DAL.UnitOfWork
         private IBugStatusRepository? _bugStatusRepo;
         private IBugCommentRepository? _bugCommentRepo;
         private IBugCommentVoteRepository? _bugCommentVoteRepo;
-
+        private INotificationRepository? _notificationRepo;
 
         public UnitOfWork(BRSDbContext context)
         {
@@ -58,10 +62,14 @@ namespace BRS.DAL.UnitOfWork
         public IBugStatusRepository BugStatuses => _bugStatusRepo ??= new BugStatusRepository(_context);
         public IBugCommentRepository BugComments => _bugCommentRepo ??= new BugCommentRepository(_context);
         public IBugCommentVoteRepository BugCommentVotes => _bugCommentVoteRepo ??= new BugCommentVoteRepository(_context);
-
-
+        public INotificationRepository Notifications => _notificationRepo ??= new NotificationRepository(_context);
 
         public async Task<int> SaveChangesAsync() => await _context.SaveChangesAsync();
+
+        public async Task<int> CompleteAsync() => await _context.SaveChangesAsync();
+
+        //public async Task<int> SaveChangesAsync() => await _context.SaveChangesAsync();
+
         public async Task BeginTransactionAsync()
         {
             if (_currentTransaction == null)
@@ -89,7 +97,6 @@ namespace BRS.DAL.UnitOfWork
         }
 
         public Task<bool> HasActiveTransactionAsync() => Task.FromResult(_currentTransaction != null);
-        public async Task<int> CompleteAsync() => await _context.SaveChangesAsync();
 
         public void Dispose()
         {

@@ -75,7 +75,7 @@ namespace BRS.BLL.Services.Users
 
             if (success)
             {
-                await _wsManager.SendMessageAsync($" {existingUser.Username} updated their profile.");
+                await _wsManager.SendMessageAsync($"+ {existingUser.Username} updated their profile.");
             }
 
             return success;

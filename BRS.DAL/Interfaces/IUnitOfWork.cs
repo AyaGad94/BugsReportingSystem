@@ -1,4 +1,5 @@
 using BRS.DAL.Interfaces.Bugs;
+using BRS.DAL.Interfaces.NotificationRepo;
 using BRS.DAL.Interfaces.Projects;
 using BRS.DAL.Interfaces.Stories;
 using BRS.DAL.Interfaces.Tasks;
@@ -25,6 +26,7 @@ namespace BRS.DAL.Interfaces
         IBugStatusRepository BugStatuses { get; }
         IBugCommentRepository BugComments { get; }
         IBugCommentVoteRepository BugCommentVotes { get; }
+        INotificationRepository Notifications { get; }
 
         Task<int> SaveChangesAsync();
         Task BeginTransactionAsync();

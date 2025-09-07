@@ -26,6 +26,8 @@ using System.Globalization;
 using System.IdentityModel.Tokens.Jwt;
 using System.Net.WebSockets;
 using System.Security.Claims;
+using BRS.DAL.Interfaces.NotificationRepo;
+using BRS.DAL.Repositories.NotificationRepo;
 using System.Text;
 
 namespace BRS.WebFramework
@@ -240,6 +242,9 @@ namespace BRS.WebFramework
             builder.Services.AddScoped<IBugAttachmentService, BugAttachmentService>();
             builder.Services.AddScoped<IBugCommentService, BugCommentService>();
             builder.Services.AddScoped<IBugService, BugService>();
+            builder.Services.AddScoped<INotificationRepository, NotificationRepository>();
+            builder.Services.AddScoped<INotificationService, NotificationService>();
+
 
             builder.Services.AddSingleton<ITokenBlacklistService, TokenBlacklistService>();
 
