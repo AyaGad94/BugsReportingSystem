@@ -10,5 +10,6 @@ namespace BRS.DAL.Interfaces.Bugs
         Task<IEnumerable<Bug>> GetAllBugsWithDetailsAsync();
         void Update(Bug bug);
         void Delete(Bug bug);
+        Task<IEnumerable<Bug>> FindByStoryIdAsync(int storyId);
     }
 }

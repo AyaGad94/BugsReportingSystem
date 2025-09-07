@@ -62,7 +62,6 @@ namespace BRS.DAL.UnitOfWork
 
 
         public async Task<int> SaveChangesAsync() => await _context.SaveChangesAsync();
-      //  public IBugCommentRepository BugComments { get; }
         public async Task BeginTransactionAsync()
         {
             if (_currentTransaction == null)

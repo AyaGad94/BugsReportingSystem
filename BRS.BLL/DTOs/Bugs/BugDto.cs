@@ -9,7 +9,6 @@
         public int StatusId { get; set; }
         public int SeverityId { get; set; }
         public int PriorityId { get; set; }
-        public string Status { get; set; }
         public string ExpectedResult { get; set; }
         public string ActualResult { get; set; }
         public string Title { get; set; }

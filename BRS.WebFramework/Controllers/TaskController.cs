@@ -1,59 +1,62 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using System.Collections.Generic;
-using System.Threading.Tasks;
 using BRS.BLL.DTOs.Tasks;
 using BRS.BLL.Interfaces;
+using BRS.WebFramework;
+using BRS.WebFramework.Resources;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Localization;
+using System;
+using System.Linq; 
 using System.Security.Claims;
+using System.Threading.Tasks;
 
 namespace BRS.API.Controllers
 {
     /// <summary>
-    /// TaskStatuses Values:  1_To Do, 2_In Progress, 3_In Review,4_Done
+    /// TaskStatuses Options: 1_To Do, 2_In Progress, 3_In Review, 4_Done
     /// </summary>
-
     [Authorize]
     [Route("api/[controller]")]
     [ApiController]
-    public class TaskController : ControllerBase
+    public class TaskController : BaseController
     {
         private readonly ITaskService _taskService;
 
-        public TaskController(ITaskService taskService)
+        public TaskController(ITaskService taskService, IStringLocalizer<SharedResource> localizer)
+            : base(localizer)
         {
             _taskService = taskService;
         }
+
         private int GetCurrentUserId()
         {
             var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
             if (int.TryParse(userIdClaim, out int userId))
-            {
                 return userId;
-            }
+
             throw new UnauthorizedAccessException("Unable to get current user ID");
         }
 
-        // GET: api/Task
+        // GET: api/task
         [HttpGet]
         [Authorize(Policy = "AdminOnly")]
-        public async Task<ActionResult<IEnumerable<TaskDto>>> GetAll()
+        public async Task<IActionResult> GetAll()
         {
             var tasks = await _taskService.GetAllAsync();
-            return Ok(tasks);
+            return LocalizedSuccess("TasksRetrievedSuccess", tasks);
         }
 
-        // GET: api/Task/5
+        // GET: api/task/{id}
         [HttpGet("{id}")]
-        //[Authorize(Policy = "AdminOnly")]
-        public async Task<ActionResult<TaskDto>> GetById(int id)
+        public async Task<IActionResult> GetById(int id)
         {
             try
             {
                 var task = await _taskService.GetByIdAsync(id);
                 if (task == null)
-                    return NotFound();
+                    return LocalizedFailure("TaskNotFound");
 
-                return Ok(task);
+                return LocalizedSuccess("TaskRetrievedSuccess", task);
             }
             catch (Exception ex)
             {
@@ -61,38 +64,38 @@ namespace BRS.API.Controllers
             }
         }
 
-        // GET: api/tasks/story/2
+        // GET: api/task/story/{storyId}
         [HttpGet("story/{storyId}")]
-        [Authorize]
-        public async Task<ActionResult<IEnumerable<TaskDto>>> GetTasksByStoryId(int storyId)
+        public async Task<IActionResult> GetTasksByStoryId(int storyId)
         {
             var tasks = await _taskService.GetTasksByStoryIdAsync(storyId);
 
             if (tasks == null || !tasks.Any())
-            {
-                return NotFound($"No tasks found for storyId {storyId}");
-            }
+                return LocalizedFailure("NoTasksForStory");
 
-            return Ok(tasks);
+            return LocalizedSuccess("TasksRetrievedByStorySuccess", tasks);
         }
 
-        // POST: api/Task
+        // POST: api/task
         [HttpPost]
         [Authorize(Policy = "AdminOrDeveloper")]
-        public async Task<ActionResult<TaskDto>> Create(TaskCreateDto dto)
-        { 
+      public async Task<IActionResult> Create(TaskCreateDto dto)
+        {
+            if (!ModelState.IsValid)
+                return LocalizedFailure("InvalidTaskData");
+
             try
             {
                 var newTask = await _taskService.CreateAsync(dto);
-                return CreatedAtAction(nameof(GetById), new { id = newTask.Id }, newTask);
+                return LocalizedSuccess("TaskCreatedSuccess", newTask);
             }
-            catch (Exception ex)
+            catch (ArgumentException)
             {
-                return StatusCode(500, new { message = "An error occurred while processing your request.", details = ex.Message });
+                return LocalizedFailure("OnlyDevelopersCanBeAssigned");
             }
         }
 
-        // PUT: api/Task/5
+        // PUT: api/task/{id}
         [HttpPut("{id}")]
         [Authorize(Policy = "AdminOrDeveloper")]
         public async Task<IActionResult> Update(int id, TaskUpdateDto dto)
@@ -100,72 +103,71 @@ namespace BRS.API.Controllers
             var currentUserId = GetCurrentUserId();
             var updated = await _taskService.UpdateAsync(id, dto, currentUserId);
             if (!updated)
-                return NotFound();
+                return LocalizedFailure("TaskNotFound");
 
-            return Ok();
+            return LocalizedSuccess("TaskUpdatedSuccess");
         }
 
+        // PATCH: api/task/change-task-status
         [HttpPatch("change-task-status")]
         [Authorize(Policy = "AdminOrDeveloper")]
         public async Task<IActionResult> UpdateTaskStatus(TaskStatusUpdateDto dto)
         {
             if (!ModelState.IsValid)
-            {
-                return BadRequest(ModelState);
-            }
+                return LocalizedFailure("InvalidTaskData");
+
             var currentUserId = GetCurrentUserId();
             var updated = await _taskService.UpdateTaskStatusAsync(dto, currentUserId);
             if (!updated)
-            {
-                return BadRequest("Failed to update task status");
-            }
-       
-            return Ok(new { message = "Task Status is Updated Successfully" });
+                return LocalizedFailure("TaskStatusUpdateFailed");
+
+            return LocalizedSuccess("TaskStatusUpdatedSuccess");
         }
 
+        // POST: api/task/assign
         [HttpPost("assign")]
         [Authorize(Policy = "AdminOrDeveloper")]
-        public async Task<ActionResult<TaskDto>> AssignTask(TaskAssignDto dto)
+        public async Task<IActionResult> AssignTask(TaskAssignDto dto)
         {
             try
             {
                 var currentUserId = GetCurrentUserId();
                 var assignedTask = await _taskService.AssignTaskAsync(dto, currentUserId);
-                return Ok(assignedTask);
+                return LocalizedSuccess("TaskAssignedSuccess", assignedTask);
             }
-            catch (ArgumentException ex)
+            catch (ArgumentException)
             {
-                return BadRequest(ex.Message);
+                return LocalizedFailure("TaskAssignmentFailed");
             }
         }
 
-        // POST: api/Task/unassign/{taskId}
+        // POST: api/task/unassign/{taskId}
         [HttpPost("unassign/{taskId}")]
         [Authorize(Policy = "AdminOrDeveloper")]
-        public async Task<ActionResult<TaskDto>> UnassignTask(int taskId)
+        public async Task<IActionResult> UnassignTask(int taskId)
         {
             try
             {
                 var currentUserId = GetCurrentUserId();
                 var unassignedTask = await _taskService.UnassignTaskAsync(taskId, currentUserId);
-                return Ok(unassignedTask);
+                return LocalizedSuccess("TaskUnassignedSuccess", unassignedTask);
             }
-            catch (ArgumentException ex)
+            catch (ArgumentException)
             {
-                return BadRequest(ex.Message);
+                return LocalizedFailure("TaskUnassignmentFailed");
             }
         }
 
-        // DELETE: api/Task/5
+        // DELETE: api/task/{id}
         [HttpDelete("{id}")]
         [Authorize(Policy = "AdminOrDeveloper")]
         public async Task<IActionResult> Delete(int id)
         {
             var deleted = await _taskService.DeleteAsync(id);
             if (!deleted)
-                return NotFound();
+                return LocalizedFailure("TaskNotFound");
 
-            return Ok(new { message = $"Task with ID {id} has been deleted successfully" });
+            return LocalizedSuccess("TaskDeletedSuccess");
         }
     }
 }
