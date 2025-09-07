@@ -41,13 +41,15 @@ namespace BRS.BLL.Services.Notifications
             await _uow.Notifications.AddAsync(notification);
             await _uow.CompleteAsync();
 
-            await _ws.SendMessageAsync(message); // Optional: broadcast
+            await _ws.SendMessageAsync(message); 
         }
 
         public async Task<IEnumerable<NotificationDto>> GetForUserAsync(int userId, int page = 1, int pageSize = 20, bool? isRead = null)
         {
             var skip = (page - 1) * pageSize;
-            var query = await _uow.Notifications.GetByUserIdAsync(userId, skip, pageSize);
+            var query = await _uow.Notifications.GetByUserIdAsync(userId, skip, pageSize, isRead);
+            return _mapper.Map<IEnumerable<NotificationDto>>(query);
+
             if (isRead.HasValue) query = query.Where(n => n.IsRead == isRead.Value);
             return _mapper.Map<IEnumerable<NotificationDto>>(query.OrderByDescending(n => n.CreatedAt));
         }
