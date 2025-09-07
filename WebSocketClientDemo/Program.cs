@@ -23,9 +23,14 @@ class Program
 
         // Receive a message
         var buffer = new byte[1024];
-        var result = await client.ReceiveAsync(new ArraySegment<byte>(buffer), CancellationToken.None);
-        string receivedMessage = Encoding.UTF8.GetString(buffer, 0, result.Count);
-        Console.WriteLine($"Received: {receivedMessage}");
+
+        while (client.State == WebSocketState.Open)
+        {
+            var result = await client.ReceiveAsync(new ArraySegment<byte>(buffer), CancellationToken.None);
+            var receivedMessage = Encoding.UTF8.GetString(buffer, 0, result.Count);
+            Console.WriteLine($"📨 Notification received: {receivedMessage}");
+        }
+
 
         // Close connection
         await client.CloseAsync(WebSocketCloseStatus.NormalClosure, "Done", CancellationToken.None);

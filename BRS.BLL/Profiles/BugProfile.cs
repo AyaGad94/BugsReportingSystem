@@ -8,18 +8,9 @@ namespace BRS.BLL.Profiles
     {
         public BugProfile()
         {
-            
-            CreateMap<BugCreateDto, Bug>()
-    .ForMember(dest => dest.Status, opt => opt.Ignore()) 
-    .ForMember(dest => dest.ExpectedResult, opt => opt.MapFrom(src => src.ExpectedResult))
-    .ForMember(dest => dest.ActualResult, opt => opt.MapFrom(src => src.ActualResult));
-            CreateMap<BugUpdateDto, Bug>()
-    .ForMember(dest => dest.Status, opt => opt.Ignore())
-    .ForMember(dest => dest.ExpectedResult, opt => opt.MapFrom(src => src.ExpectedResult))
-    .ForMember(dest => dest.ActualResult, opt => opt.MapFrom(src => src.ActualResult));
-            
-            CreateMap<Bug, BugDto>()
-                .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.Status!.Name));
+            CreateMap<Bug, BugDto>().ReverseMap();
+            CreateMap<Bug, BugCreateDto>().ReverseMap();
+            CreateMap<Bug, BugUpdateDto>().ReverseMap();
         }
     }
 }
