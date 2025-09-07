@@ -4,6 +4,7 @@ using BRS.WebFramework.Resources;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Localization;
+using System.Security.Claims;
 
 namespace BRS.WebFramework.Controllers
 {
@@ -18,6 +19,16 @@ namespace BRS.WebFramework.Controllers
             : base(localizer)
         {
             _projectService = projectService;
+        }
+
+        private int GetCurrentUserId()
+        {
+            var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (int.TryParse(userIdClaim, out int userId))
+            {
+                return userId;
+            }
+            throw new UnauthorizedAccessException("Unable to get current user ID");
         }
 
         [HttpGet]
@@ -48,8 +59,9 @@ namespace BRS.WebFramework.Controllers
         {
             try
             {
-                var result = await _projectService.AddAsync(dto);
-                return LocalizedResponse(result, "ProjectCreatedSuccess", "ProjectCreationFailed");
+                var currentUserId = GetCurrentUserId();
+                var result = await _projectService.AddAsync(dto, currentUserId);
+                //return CreatedAtAction(nameof(GetById), new { id = result.Id }, result);
             }
             catch (Exception)
             {
@@ -63,9 +75,21 @@ namespace BRS.WebFramework.Controllers
         {
             if (id != projectDto.Id)
                 return LocalizedFailure("ProjectIdMismatch");
+            try
+            {
+                var currentUserId = GetCurrentUserId();
+                var updatedProject = await _projectService.UpdateAsync(projectDto, currentUserId);
+                return LocalizedResponse(updatedProject, "ProjectUpdatedSuccess", "ProjectUpdateFailed");
+                //if (!updatedProject)
+                 //   return NotFound();
 
-            var updatedProject = await _projectService.UpdateAsync(projectDto);
-            return LocalizedResponse(updatedProject, "ProjectUpdatedSuccess", "ProjectUpdateFailed");
+                //return Ok(new { message = "Project updated successfully" });
+                //return Ok(updatedProject);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { message = "An error occurred while processing your request.", details = ex.Message });
+            }
         }
 
         [HttpDelete("{id}")]
@@ -73,9 +97,7 @@ namespace BRS.WebFramework.Controllers
         public async Task<IActionResult> Delete(int id)
         {
             var deleted = await _projectService.DeleteAsync(id);
-            return deleted
-                ? LocalizedSuccess("ProjectDeletedSuccess")
-                : LocalizedFailure("ProjectNotFound");
+            return deleted ? LocalizedSuccess("ProjectDeletedSuccess") : LocalizedFailure("ProjectNotFound");
         }
     }
 }

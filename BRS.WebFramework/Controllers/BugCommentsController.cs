@@ -1,4 +1,4 @@
-﻿using BRS.BLL.DTOs.Bugs;
+using BRS.BLL.DTOs.Bugs;
 using BRS.BLL.Interfaces;
 using BRS.WebFramework.Resources;
 using Microsoft.AspNetCore.Mvc;
@@ -91,7 +91,14 @@ namespace BRS.WebFramework.Controllers
             {
                 return LocalizedResponse<object>(null, "ReplyDepthNotAllowed", "ReplyDepthNotAllowed");
             }
-        }
+          }
+
+        // public async Task<IActionResult> Update(int id, [FromBody] CreateBugCommentDto dto)
+        // {
+        //     var updated = await _service.UpdateAsync(id, dto);
+        //     if (!updated) return NotFound();
+        //     return Ok(new { message = $"Bug Comment with ID {id} has been updated successfully" });
+        // }
 
         [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(int id)

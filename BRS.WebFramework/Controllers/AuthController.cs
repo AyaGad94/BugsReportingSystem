@@ -78,26 +78,36 @@ namespace BRS.WebFramework.Controllers
         [HttpPost("login")]
         public async Task<IActionResult> Login(LoginDto loginDto)
         {
-            var user = await _authService.AuthenticateAsync(loginDto.Email, loginDto.Password);
-
-            if (user == null)
-                return LocalizedResponse<AuthResponseDto?>(null, "InvalidCredentials", "InvalidCredentials");
-
-            var token = _authService.GenerateAccessToken(user);
-            var refreshToken = await _authService.GenerateRefreshTokenAsync(user);
-
-            var response = new AuthResponseDto
+            try
             {
-                Token = token,
-                RefreshToken = refreshToken,
-                UserId = user.Id,
-                Email = user.Email,
-                UserName = $"{user.FirstName} {user.LastName}",
-                Role_Id = user.RoleId,
-                ExpiresAt = _authService.GetTokenExpirationDate(token)
-            };
+                var user = await _authService.AuthenticateAsync(loginDto.Email, loginDto.Password);
 
-            return LocalizedResponse(response, "LoginSuccess", "LoginFailed");
+                if (user == null)
+                     return LocalizedResponse<AuthResponseDto?>(null, "InvalidCredentials", "InvalidCredentials");
+
+                //if (user == null)
+                    //return Unauthorized(new { message = "Invalid email or password" });
+
+                var token = _authService.GenerateAccessToken(user);
+                var refreshToken = await _authService.GenerateRefreshTokenAsync(user);
+                var response = new AuthResponseDto
+                {
+                    Token = token,
+                    RefreshToken = refreshToken,
+                    UserId = user.Id,
+                    Email = user.Email,
+                    UserName = $"{user.FirstName} {user.LastName}",
+                    Role_Id = user.RoleId,
+                    ExpiresAt = _authService.GetTokenExpirationDate(token)
+                };
+
+                return LocalizedResponse(response, "LoginSuccess", "LoginFailed");
+                
+            }
+             catch (Exception ex)
+            {
+                return StatusCode(500, new { message = "An error occurred while processing your request.", details = ex.Message });
+            }
         }
 
         [HttpPost("refresh")]

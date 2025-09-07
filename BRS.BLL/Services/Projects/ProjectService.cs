@@ -29,7 +29,7 @@ namespace BRS.BLL.Services.Projects
             return _mapper.Map<IEnumerable<ProjectDto>>(projects);
         }
   
-        public async Task<ProjectDto> AddAsync(CreateProjectDto createDto)
+        public async Task<ProjectDto> AddAsync(CreateProjectDto createDto, int userId)
         {
             var status = await _unitOfWork.ProjectStatuses
                 .FindAsync(s => s.Id == createDto.ProjectStatusId);
@@ -39,35 +39,58 @@ namespace BRS.BLL.Services.Projects
             if (statusEntity == null)
                 throw new Exception("Invalid Project Status");
 
+            var user = await _unitOfWork.Users.GetByIdAsync(userId);
+            if (user == null)
+            {
+                throw new Exception("Invalid User ID");
+            }
+
             var project = _mapper.Map<Project>(createDto);
             project.ProjectStatusId = statusEntity.Id;
 
             var now = DateTime.UtcNow;
-            project.CreatedBy = "system";
+            project.CreatedBy = userId;
             project.CreatedAt = now;
-            project.UpdatedBy = "system";
+            project.UpdatedBy = userId;
             project.UpdatedAt = now;
 
             await _unitOfWork.Projects.AddAsync(project);
             await _unitOfWork.CompleteAsync();
 
+            var projectMember = new ProjectMember
+            {
+                ProjectId = project.Id,
+                UserId = userId,
+                CreatedBy = userId,
+                CreatedAt = now
+            };
+
+            await _unitOfWork.ProjectMembers.AddAsync(projectMember);
+            await _unitOfWork.CompleteAsync();
+
             // Send email notification after saving
             await _emailService.SendEmailAsync(
                 subject: "New Project Created",
-                body: $"A new project titled <b>{project.Name}</b> has been created with status <b>{statusEntity.Name}</b>."
+                body: $"A new project titled <b>{project.Name}</b> has been created with status <b>{statusEntity.Name}</b> by <b>{user.Username}</b>."
             );
 
             return _mapper.Map<ProjectDto>(project);
         }
-        public async Task<bool> UpdateAsync(ProjectDto projectDto)
+        public async Task<bool> UpdateAsync(ProjectDto projectDto, int userId)
         {
             var project = await _unitOfWork.Projects.GetByIdAsync(projectDto.Id);
             if (project == null)
                 return false;
 
+            var user = await _unitOfWork.Users.GetByIdAsync(userId);
+            if (user == null)
+            {
+                throw new Exception("Invalid User ID");
+            }
+
             _mapper.Map(projectDto, project);
 
-            project.UpdatedBy = "system";
+            project.UpdatedBy = userId;
             project.UpdatedAt = DateTime.UtcNow;
 
             _unitOfWork.Projects.UpdateAsync(project);

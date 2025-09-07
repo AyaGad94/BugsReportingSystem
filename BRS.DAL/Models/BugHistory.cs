@@ -11,8 +11,8 @@ namespace BRS.DAL.Models
         public string OldStatus { get; set; }
         public string NewStatus { get; set; }
         public string ChangedField { get; set; }
-        public int? CreatedBy { get; set; }
-        public int? UpdatedBy { get; set; }
+        //public int? CreatedBy { get; set; }
+        //public int? UpdatedBy { get; set; }
         // Navigation properties
         public virtual User? ChangedByUser { get; set; }
         public virtual User? CreatedByUser { get; set; } 

@@ -1,4 +1,4 @@
-﻿using BRS.API.Controllers;
+using BRS.API.Controllers;
 using BRS.BLL.DTOs.Bugs;
 using BRS.BLL.Services.Bugs;
 using BRS.WebFramework;
@@ -106,6 +106,7 @@ namespace BRS.WebFramework.Controllers
         {
             var result = await _bugService.DeleteAsync(bugId);
             return LocalizedResponse(result, "BugDeletedSuccess", "BugNotFound");
+
         }
     }
 }

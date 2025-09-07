@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using BRS.BLL.DTOs.ProjectStatus;
 using BRS.BLL.Interfaces;
 using Microsoft.AspNetCore.Authorization;

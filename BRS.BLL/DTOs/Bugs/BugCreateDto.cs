@@ -1,4 +1,4 @@
-﻿
+using Microsoft.AspNetCore.Http;
 using System.ComponentModel.DataAnnotations;
 
 namespace BRS.BLL.DTOs.Bugs
@@ -26,6 +26,9 @@ namespace BRS.BLL.DTOs.Bugs
         public string ActualResult { get; set; }
         [Required]
         public bool IsDeleted { get; set; }
-
+      
+        //public string Status { get; set; }
+        //public int ReportedBy { get; set; }
+        //public List<IFormFile>? Files { get; set; }
     }
 }

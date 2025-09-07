@@ -1,8 +1,8 @@
 using BRS.BLL.DTOs.Auth;
 using BRS.BLL.DTOs.Users;
 using BRS.BLL.Interfaces;
-using BRS.WebFramework.Requests;
-using BRS.WebFramework.Resources;
+using BRS.BLL.Services.Auth;
+using BRS.BLL.Services.Users;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Localization;
@@ -87,6 +87,10 @@ namespace BRS.WebFramework.Controllers
             }
 
             var userUpdateDto = new UserUpdateDto
+
+
+            //var userUpdateDto = new BLL.DTOs.Users.UserUpdateDto
+
             {
                 Id = request.Id,
                 Username = request.Username,
@@ -100,6 +104,10 @@ namespace BRS.WebFramework.Controllers
 
             var updatedUser = await _userService.GetUserByIdAsync(id);
             return Ok(new { data = updatedUser, message = _localizer["UserUpdatedSuccess"] });
+            //main-fixed
+            //var updatedUser = await _userService.GetUserByIdAsync(id);
+            //return Ok(updatedUser);
+            //return Ok(new { message = "Profile is Updated Successfully" });
         }
 
         // PUT: api/Users/change-password
@@ -140,6 +148,7 @@ namespace BRS.WebFramework.Controllers
                 return NotFound(new { message = _localizer["UserNotFound"] });
 
             return Ok(new { message = _localizer["UserDeletedSuccess"] });
+            //return Ok(new { message = $"User with ID {id} has been deleted successfully" });
         }
     }
 }
