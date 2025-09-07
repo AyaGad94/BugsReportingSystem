@@ -135,15 +135,10 @@ namespace BRS.WebFramework
                             var user = await unitOfWork.Users.GetByIdAsync(userId);
                             if (user == null || user.TokenVersion != tokenVersion)
                             {
-                                var unitOfWork = context.HttpContext.RequestServices.GetRequiredService<IUnitOfWork>();
-                                var user = await unitOfWork.Users.GetByIdAsync(userId);
-
-                                if (user == null || user.TokenVersion != tokenVersion)
-                                {
-                                    // Token version mismatch or user not found, force re-login
-                                    context.Fail("Token version mismatch. Please log in again.");
-                                    return;
-                                }
+                                
+                                // Token version mismatch or user not found, force re-login
+                                context.Fail("Token version mismatch. Please log in again.");
+                                return; 
                             }
                         }
                     }

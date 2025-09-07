@@ -61,6 +61,7 @@ namespace BRS.WebFramework.Controllers
             {
                 var currentUserId = GetCurrentUserId();
                 var result = await _projectService.AddAsync(dto, currentUserId);
+                return LocalizedResponse(result, "ProjectCreatedSuccess", "ProjectCreationFailed");
                 //return CreatedAtAction(nameof(GetById), new { id = result.Id }, result);
             }
             catch (Exception)
