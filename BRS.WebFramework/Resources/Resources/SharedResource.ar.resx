@@ -1,0 +1,562 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="BugCreatedSuccess" xml:space="preserve">
+    <value>تم إنشاء البلاغ بنجاح</value>
+  </data>
+  <data name="BugCreationFailed" xml:space="preserve">
+    <value>فشل إنشاء البلاغ</value>
+  </data>
+  <data name="BugUpdatedSuccess" xml:space="preserve">
+    <value>تم تحديث البلاغ بنجاح</value>
+  </data>
+  <data name="BugDeletedSuccess" xml:space="preserve">
+    <value>تم حذف البلاغ بنجاح</value>
+  </data>
+  <data name="BugNotFound" xml:space="preserve">
+    <value>البلاغ غير موجود</value>
+  </data>
+  <data name="ProjectCreatedSuccess" xml:space="preserve">
+    <value>تم إنشاء المشروع بنجاح</value>
+  </data>
+  <data name="ProjectDeletedSuccess" xml:space="preserve">
+    <value>تم حذف المشروع بنجاح</value>
+  </data>
+  <data name="ProjectNotFound" xml:space="preserve">
+    <value>المشروع غير موجود</value>
+  </data>
+  <data name="ProjectStatusCreatedSuccess" xml:space="preserve">
+    <value>تم إنشاء حالة المشروع بنجاح</value>
+  </data>
+  <data name="ProjectStatusUpdatedSuccess" xml:space="preserve">
+    <value>تم تحديث حالة المشروع بنجاح</value>
+  </data>
+  <data name="ProjectStatusDeletedSuccess" xml:space="preserve">
+    <value>تم حذف حالة المشروع بنجاح</value>
+  </data>
+  <data name="ProjectStatusNotFound" xml:space="preserve">
+    <value>حالة المشروع غير موجودة</value>
+  </data>
+  <data name="CommentAddedSuccess" xml:space="preserve">
+    <value>تم إضافة التعليق بنجاح</value>
+  </data>
+  <data name="CommentUpdatedSuccess" xml:space="preserve">
+    <value>تم تحديث التعليق بنجاح</value>
+  </data>
+  <data name="CommentDeletedSuccess" xml:space="preserve">
+    <value>تم حذف التعليق بنجاح</value>
+  </data>
+  <data name="CommentNotFound" xml:space="preserve">
+    <value>التعليق غير موجود</value>
+  </data>
+	<data name="BugFetchedSuccess" xml:space="preserve">
+  <value>تم جلب البلاغ بنجاح</value>
+</data>
+	<data name="BugsFetchedSuccess" xml:space="preserve">
+  <value>تم جلب البلاغات بنجاح</value>
+</data>
+	<data name="EmailInUse" xml:space="preserve">
+  <value>البريد الإلكتروني مستخدم بالفعل</value>
+</data>
+	<data name="UserCreationFailed" xml:space="preserve">
+  <value>حدث خطأ أثناء استرجاع بيانات المستخدم</value>
+</data>
+	<data name="RegisterSuccess" xml:space="preserve">
+  <value>تم التسجيل بنجاح</value>
+</data>
+	<data name="RegisterFailed" xml:space="preserve">
+  <value>فشل في عملية التسجيل</value>
+</data>
+	<data name="InvalidCredentials" xml:space="preserve">
+  <value>البريد الإلكتروني أو كلمة المرور غير صحيحة</value>
+</data>
+	<data name="LoginSuccess" xml:space="preserve">
+  <value>تم تسجيل الدخول بنجاح</value>
+</data>
+	<data name="LoginFailed" xml:space="preserve">
+  <value>فشل تسجيل الدخول</value>
+</data>
+	<data name="InvalidOrExpiredRefreshToken" xml:space="preserve">
+  <value>رمز التحديث غير صالح أو منتهي الصلاحية</value>
+</data>
+	<data name="TokenRefreshed" xml:space="preserve">
+  <value>تم تحديث الرمز بنجاح</value>
+</data>
+	<data name="TokenRefreshFailed" xml:space="preserve">
+  <value>فشل في تحديث الرمز</value>
+</data>
+	<data name="TokenNotFound" xml:space="preserve">
+  <value>الرمز غير موجود</value>
+</data>
+	<data name="TokenRevokedSuccess" xml:space="preserve">
+  <value>تم إلغاء الرمز بنجاح</value>
+</data>
+	<data name="TokenRevokedFailed" xml:space="preserve">
+  <value>فشل في إلغاء الرمز</value>
+</data>
+	<data name="LogoutSuccess" xml:space="preserve">
+  <value>تم تسجيل الخروج بنجاح</value>
+</data>
+	<data name="LogoutFailed" xml:space="preserve">
+  <value>فشل تسجيل الخروج</value>
+</data>
+
+	<data name="BugAttachmentsFetchedSuccess" xml:space="preserve">
+  <value>تم جلب المرفقات بنجاح</value>
+</data>
+	<data name="BugAttachmentsNotFound" xml:space="preserve">
+  <value>لم يتم العثور على مرفقات</value>
+</data>
+	<data name="BugAttachmentFetchedSuccess" xml:space="preserve">
+  <value>تم جلب المرفق بنجاح</value>
+</data>
+	<data name="BugAttachmentNotFound" xml:space="preserve">
+  <value>المرفق غير موجود</value>
+</data>
+	<data name="BugAttachmentCreatedSuccess" xml:space="preserve">
+  <value>تم إنشاء المرفق بنجاح</value>
+</data>
+	<data name="BugAttachmentCreationFailed" xml:space="preserve">
+  <value>فشل في إنشاء المرفق</value>
+</data>
+	<data name="BugAttachmentUpdatedSuccess" xml:space="preserve">
+  <value>تم تحديث المرفق بنجاح</value>
+</data>
+	<data name="BugAttachmentUpdateFailed" xml:space="preserve">
+  <value>فشل في تحديث المرفق</value>
+</data>
+	<data name="BugAttachmentDeletedSuccess" xml:space="preserve">
+  <value>تم حذف المرفق بنجاح</value>
+</data>
+	<data name="BugAttachmentDeleteFailed" xml:space="preserve">
+  <value>فشل في حذف المرفق</value>
+</data>
+	<data name="InvalidAttachmentId" xml:space="preserve">
+  <value>معرف المرفق غير صالح</value>
+</data>
+	<data name="CommentUpvotedSuccess" xml:space="preserve">
+  <value>تم تسجيل إعجابك بالتعليق بنجاح</value>
+</data>
+	<data name="CommentDownvotedSuccess" xml:space="preserve">
+  <value>تم تسجيل عدم إعجابك بالتعليق بنجاح</value>
+</data>
+	<data name="CommentsFetchedSuccess" xml:space="preserve">
+  <value>تم جلب التعليقات بنجاح</value>
+</data>
+	<data name="CommentsNotFound" xml:space="preserve">
+  <value>لم يتم العثور على تعليقات</value>
+</data>
+	<data name="CommentFetchedSuccess" xml:space="preserve">
+  <value>تم جلب التعليق بنجاح</value>
+</data>
+	<data name="CommentNotFound" xml:space="preserve">
+  <value>التعليق غير موجود</value>
+</data>
+	<data name="CommentAddedSuccess" xml:space="preserve">
+  <value>تم إضافة التعليق بنجاح</value>
+</data>
+	<data name="CommentCreationFailed" xml:space="preserve">
+  <value>فشل في إنشاء التعليق</value>
+</data>
+	<data name="ReplyAddedSuccess" xml:space="preserve">
+  <value>تم إضافة الرد بنجاح</value>
+</data>
+	<data name="ReplyCreationFailed" xml:space="preserve">
+  <value>فشل في إنشاء الرد</value>
+</data>
+	<data name="CommentUpdatedSuccess" xml:space="preserve">
+  <value>تم تحديث التعليق بنجاح</value>
+</data>
+	<data name="CommentDeletedSuccess" xml:space="preserve">
+  <value>تم حذف التعليق بنجاح</value>
+</data>
+	<data name="CommentNotFound" xml:space="preserve">
+  <value>لم يتم العثور على التعليق</value>
+</data>
+
+	<data name="CommentUpdatedSuccess" xml:space="preserve">
+  <value>تم تحديث التعليق بنجاح</value>
+</data>
+
+	<data name="CommentUpdatedFailed" xml:space="preserve">
+  <value>فشل تحديث التعليق</value>
+</data>
+
+	<data name="ParentCommentNotFound" xml:space="preserve">
+  <value>التعليق الأب غير موجود</value>
+</data>
+
+	<data name="ReplyDepthNotAllowed" xml:space="preserve">
+  <value>لا يمكن الرد على الرد، الردود مسموح بها فقط على التعليقات الجذرية</value>
+</data>
+	<data name="BugHistoriesFetchedSuccess" xml:space="preserve">
+  <value>تم جلب سجلات الأخطاء بنجاح.</value>
+</data>
+	<data name="BugHistoriesNotFound" xml:space="preserve">
+  <value>لم يتم العثور على سجلات أخطاء.</value>
+</data>
+	<data name="BugHistoryFetchedSuccess" xml:space="preserve">
+  <value>تم جلب سجل الخطأ بنجاح.</value>
+</data>
+	<data name="BugHistoryNotFound" xml:space="preserve">
+  <value>لم يتم العثور على سجل الخطأ.</value>
+</data>
+	<data name="BugHistoryCreatedSuccess" xml:space="preserve">
+  <value>تم إنشاء سجل الخطأ بنجاح.</value>
+</data>
+	<data name="BugHistoryCreationFailed" xml:space="preserve">
+  <value>فشل في إنشاء سجل الخطأ.</value>
+</data>
+	<data name="BugHistoryUpdatedSuccess" xml:space="preserve">
+  <value>تم تحديث سجل الخطأ بنجاح.</value>
+</data>
+	<data name="BugHistoryUpdateFailed" xml:space="preserve">
+  <value>فشل في تحديث سجل الخطأ.</value>
+</data>
+	<data name="BugHistoryDeletedSuccess" xml:space="preserve">
+  <value>تم حذف سجل الخطأ بنجاح.</value>
+</data>
+
+	<data name="ProjectsFetchedSuccess" xml:space="preserve">
+  <value>تم جلب المشاريع بنجاح.</value>
+</data>
+	<data name="ProjectsNotFound" xml:space="preserve">
+  <value>لم يتم العثور على مشاريع.</value>
+</data>
+	<data name="ProjectFetchedSuccess" xml:space="preserve">
+  <value>تم جلب المشروع بنجاح.</value>
+</data>
+	<data name="ProjectNotFound" xml:space="preserve">
+  <value>لم يتم العثور على المشروع.</value>
+</data>
+	<data name="ProjectCreatedSuccess" xml:space="preserve">
+  <value>تم إنشاء المشروع بنجاح.</value>
+</data>
+	<data name="ProjectCreationFailed" xml:space="preserve">
+  <value>فشل في إنشاء المشروع.</value>
+</data>
+	<data name="ProjectUpdatedSuccess" xml:space="preserve">
+  <value>تم تحديث المشروع بنجاح.</value>
+</data>
+	<data name="ProjectUpdateFailed" xml:space="preserve">
+  <value>فشل في تحديث المشروع.</value>
+</data>
+	<data name="ProjectDeletedSuccess" xml:space="preserve">
+  <value>تم حذف المشروع بنجاح.</value>
+</data>
+	<data name="ProjectIdMismatch" xml:space="preserve">
+  <value>عدم تطابق معرف المشروع.</value>
+</data>
+	<data name="ProjectMembersFetchedSuccess" xml:space="preserve">
+  <value>تم جلب أعضاء المشروع بنجاح.</value>
+</data>
+	<data name="ProjectMembersNotFound" xml:space="preserve">
+  <value>لم يتم العثور على أعضاء للمشروع.</value>
+</data>
+	<data name="UsersFetchedForProjectSuccess" xml:space="preserve">
+  <value>تم جلب المستخدمين لهذا المشروع بنجاح.</value>
+</data>
+	<data name="UsersNotFoundForProject" xml:space="preserve">
+  <value>لم يتم العثور على مستخدمين لهذا المشروع.</value>
+</data>
+	<data name="UserAssignedToProjectSuccess" xml:space="preserve">
+  <value>تم تعيين المستخدم للمشروع بنجاح.</value>
+</data>
+	<data name="UserAssignmentFailed" xml:space="preserve">
+  <value>فشل في تعيين المستخدم للمشروع.</value>
+</data>
+	<data name="UserRemovedFromProjectSuccess" xml:space="preserve">
+  <value>تم إزالة المستخدم من المشروع بنجاح.</value>
+</data>
+	<data name="UserRemovalFailed" xml:space="preserve">
+  <value>فشل في إزالة المستخدم من المشروع.</value>
+</data>
+	<data name="RolesRetrievedSuccess" xml:space="preserve">
+  <value>تم استرجاع الأدوار بنجاح.</value>
+</data>
+	<data name="RoleRetrievedSuccess" xml:space="preserve">
+  <value>تم استرجاع الدور بنجاح.</value>
+</data>
+	<data name="RoleNotFound" xml:space="preserve">
+  <value>لم يتم العثور على الدور.</value>
+</data>
+	<data name="InvalidRoleData" xml:space="preserve">
+  <value>بيانات الدور غير صحيحة.</value>
+</data>
+	<data name="RoleIdMismatch" xml:space="preserve">
+  <value>تعارض في معرف الدور.</value>
+</data>
+	<data name="RoleCreatedSuccess" xml:space="preserve">
+  <value>تم إنشاء الدور بنجاح.</value>
+</data>
+	<data name="RoleUpdatedSuccess" xml:space="preserve">
+  <value>تم تحديث الدور بنجاح.</value>
+</data>
+	<data name="RoleDeletedSuccess" xml:space="preserve">
+  <value>تم حذف الدور بنجاح.</value>
+</data>
+	<data name="StoriesRetrievedSuccess" xml:space="preserve">
+  <value>تم جلب القصص بنجاح</value>
+</data>
+	<data name="StoryRetrievedSuccess" xml:space="preserve">
+  <value>تم جلب القصة بنجاح</value>
+</data>
+	<data name="StoryNotFound" xml:space="preserve">
+  <value>القصة غير موجودة</value>
+</data>
+	<data name="InvalidStoryData" xml:space="preserve">
+  <value>بيانات القصة غير صالحة</value>
+</data>
+	<data name="StoryCreatedSuccess" xml:space="preserve">
+  <value>تم إنشاء القصة بنجاح</value>
+</data>
+	<data name="StoryUpdatedSuccess" xml:space="preserve">
+  <value>تم تحديث القصة بنجاح</value>
+</data>
+	<data name="StoryStatusUpdatedSuccess" xml:space="preserve">
+  <value>تم تحديث حالة القصة بنجاح</value>
+</data>
+	<data name="StoryStatusUpdateFailed" xml:space="preserve">
+  <value>فشل في تحديث حالة القصة</value>
+</data>
+	<data name="StoryDeletedSuccess" xml:space="preserve">
+  <value>تم حذف القصة بنجاح</value>
+</data>
+	<data name="StoryDeletionFailed" xml:space="preserve">
+  <value>فشل في حذف القصة</value>
+</data>
+	<data name="StoriesRetrievedByProjectSuccess" xml:space="preserve">
+  <value>تم جلب القصص الخاصة بالمشروع بنجاح</value>
+</data>
+	<data name="TasksRetrievedSuccess" xml:space="preserve">
+    <value>تم استرجاع المهام بنجاح.</value>
+  </data>
+	<data name="TaskRetrievedSuccess" xml:space="preserve">
+    <value>تم استرجاع المهمة بنجاح.</value>
+  </data>
+	<data name="TaskNotFound" xml:space="preserve">
+    <value>لم يتم العثور على المهمة.</value>
+  </data>
+	<data name="NoTasksForStory" xml:space="preserve">
+    <value>لا توجد مهام لهذه القصة.</value>
+  </data>
+	<data name="InvalidTaskData" xml:space="preserve">
+    <value>بيانات المهمة غير صحيحة.</value>
+  </data>
+	<data name="TaskCreatedSuccess" xml:space="preserve">
+    <value>تم إنشاء المهمة بنجاح.</value>
+  </data>
+	<data name="TaskUpdatedSuccess" xml:space="preserve">
+    <value>تم تحديث المهمة بنجاح.</value>
+  </data>
+	<data name="TaskStatusUpdateFailed" xml:space="preserve">
+    <value>فشل في تحديث حالة المهمة.</value>
+  </data>
+	<data name="TaskStatusUpdatedSuccess" xml:space="preserve">
+    <value>تم تحديث حالة المهمة بنجاح.</value>
+  </data>
+	<data name="TaskAssignedSuccess" xml:space="preserve">
+    <value>تم إسناد المهمة بنجاح.</value>
+  </data>
+	<data name="TaskAssignmentFailed" xml:space="preserve">
+    <value>فشل في إسناد المهمة.</value>
+  </data>
+	<data name="TaskUnassignedSuccess" xml:space="preserve">
+    <value>تم إلغاء إسناد المهمة بنجاح.</value>
+  </data>
+	<data name="TaskUnassignmentFailed" xml:space="preserve">
+    <value>فشل في إلغاء إسناد المهمة.</value>
+  </data>
+	<data name="TaskDeletedSuccess" xml:space="preserve">
+    <value>تم حذف المهمة بنجاح.</value>
+  </data>
+	<data name="OnlyDevelopersCanBeAssigned" xml:space="preserve">
+  <value>يمكن فقط للمطورين أن يتم إسناد المهام إليهم.</value>
+</data>
+	<data name="TasksRetrievedByStorySuccess" xml:space="preserve">
+  <value>تم استرجاع المهام الخاصة بالقصة بنجاح</value>
+</data>
+	<data name="UserNotAuthenticated" xml:space="preserve">
+  <value>المستخدم غير مصرح له بشكل صحيح</value>
+</data>
+	<data name="TestEndpointWorking" xml:space="preserve">
+  <value>نقطة الاختبار تعمل بنجاح!</value>
+</data>
+	<data name="Unauthorized" xml:space="preserve">
+  <value>دخول غير مصرح به</value>
+</data>
+	<data name="TokenExpired" xml:space="preserve">
+  <value>انتهت صلاحية التوكن!</value>
+</data>
+	<data name="TokenValid" xml:space="preserve">
+  <value>التوكن مازال صالحاً!</value>
+</data>
+	<data name="TokenCheckError" xml:space="preserve">
+  <value>حدث خطأ أثناء التحقق من التوكن</value>
+</data>
+	<data name="InvalidUser" xml:space="preserve">
+  <value>مستخدم غير صالح</value>
+</data>
+	<data name="ActiveTokensRetrieved" xml:space="preserve">
+  <value>تم استرجاع الرموز النشطة الحالية</value>
+</data>
+	<data name="ActiveTokensError" xml:space="preserve">
+  <value>حدث خطأ أثناء استرجاع الرموز النشطة</value>
+</data>
+	<data name="RefreshTokenRequired" xml:space="preserve">
+  <value>مطلوب رمز التحديث</value>
+</data>
+	<data name="RefreshTokenExpired" xml:space="preserve">
+  <value>انتهت صلاحية رمز التحديث</value>
+</data>
+	<data name="RefreshTokenValid" xml:space="preserve">
+  <value>رمز التحديث مازال صالحاً</value>
+</data>
+	<data name="UserNotFound" xml:space="preserve">
+		<value>المستخدم غير موجود</value>
+	</data>
+	<data name="UserRetrievedSuccess" xml:space="preserve">
+		<value>تم استرجاع المستخدم بنجاح</value>
+	</data>
+	<data name="UserNotAuthenticated" xml:space="preserve">
+		<value>المستخدم غير مصرح له</value>
+	</data>
+	<data name="UserProfileRetrieved" xml:space="preserve">
+		<value>تم استرجاع الملف الشخصي للمستخدم</value>
+	</data>
+	<data name="UserIdMismatch" xml:space="preserve">
+		<value>معرف المستخدم غير متطابق</value>
+	</data>
+	<data name="UserUpdatedSuccess" xml:space="preserve">
+		<value>تم تحديث المستخدم بنجاح</value>
+	</data>
+	<data name="PasswordChangeFailed" xml:space="preserve">
+		<value>فشل تغيير كلمة المرور! يرجى المحاولة مرة أخرى</value>
+	</data>
+	<data name="PasswordChangedSuccess" xml:space="preserve">
+		<value>تم تغيير كلمة المرور بنجاح</value>
+	</data>
+	<data name="UserRoleUpdatedSuccess" xml:space="preserve">
+		<value>تم تحديث دور المستخدم بنجاح</value>
+	</data>
+	<data name="UserDeletedSuccess" xml:space="preserve">
+		<value>تم حذف المستخدم بنجاح</value>
+	</data>
+
+</root>
