@@ -1,43 +1,37 @@
 using BRS.BLL.DTOs.Auth;
 using BRS.BLL.DTOs.Users;
 using BRS.BLL.Interfaces;
-using BRS.BLL.Services.Auth;
-using BRS.BLL.Services.Users;
 using BRS.WebFramework.Requests;
+using BRS.WebFramework.Resources;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Localization;
 using System.Collections.Generic;
 using System.Security.Claims;
 using System.Threading.Tasks;
-using BRS.BLL.Interfaces; //#JA
-using Microsoft.AspNetCore.Hosting; //#JA
 
 namespace BRS.WebFramework.Controllers
 {
     [Authorize]
     [ApiController]
     [Route("api/[controller]")]
-    
     public class UsersController : ControllerBase
     {
         private readonly IUserService _userService;
         private readonly IAuthService _authService;
         private readonly IWebHostEnvironment _env;
+        private readonly IStringLocalizer<SharedResource> _localizer;
 
-        public UsersController(IUserService userService, IAuthService authService, IWebHostEnvironment env)
+        public UsersController(
+            IUserService userService,
+            IAuthService authService,
+            IWebHostEnvironment env,
+            IStringLocalizer<SharedResource> localizer)
         {
             _userService = userService;
             _authService = authService;
             _env = env;
-        }
-        
-        // GET: api/Users
-        [HttpGet]
-        [Authorize(Policy = "AdminOnly")]
-        public async Task<ActionResult<IEnumerable<UserDto>>> GetAll()
-        {
-            var users = await _userService.GetAllUsersAsync();
-            return Ok(users);
+            _localizer = localizer;
         }
 
         // GET: api/Users/5
@@ -47,37 +41,24 @@ namespace BRS.WebFramework.Controllers
         {
             var user = await _userService.GetUserByIdAsync(id);
             if (user == null)
-                return NotFound();
+                return NotFound(new { message = _localizer["UserNotFound"] });
 
-            return Ok(user);
+            return Ok(new { data = user, message = _localizer["UserRetrievedSuccess"] });
         }
 
-        // GET: api/users/me
+        // GET: api/users/my-profile
         [HttpGet("my-profile")]
         public async Task<IActionResult> GetCurrentUser()
         {
             var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
             if (string.IsNullOrEmpty(userId) || !int.TryParse(userId, out int id))
-            {
-                return Unauthorized();
-            }
+                return Unauthorized(new { message = _localizer["UserNotAuthenticated"] });
 
             var user = await _userService.GetUserByIdAsync(id);
             if (user == null)
-            {
-                return NotFound();
-            }
+                return NotFound(new { message = _localizer["UserNotFound"] });
 
-            return Ok(user);
-        }
-
-        // POST: api/Users
-        [Authorize(Policy = "AdminOnly")]
-        [HttpPost]
-        public async Task<ActionResult<UserDto>> Create(UserDto userDto)
-        {
-            var createdUser = await _userService.CreateUserAsync(userDto);
-            return CreatedAtAction(nameof(GetById), new { id = createdUser.Id }, createdUser);
+            return Ok(new { data = user, message = _localizer["UserProfileRetrieved"] });
         }
 
         // PUT: api/Users/5
@@ -86,16 +67,13 @@ namespace BRS.WebFramework.Controllers
         public async Task<IActionResult> Update(int id, [FromForm] UserUpdateRequest request)
         {
             if (id != request.Id)
-                return BadRequest("User ID mismatch");
+                return BadRequest(new { message = _localizer["UserIdMismatch"] });
 
             string? profilePicturePath = null;
 
             if (request.ProfilePicture is not null)
             {
                 var uploadsFolder = Path.Combine(_env.WebRootPath, "uploads");
-
-
-                
                 if (!Directory.Exists(uploadsFolder))
                     Directory.CreateDirectory(uploadsFolder);
 
@@ -108,43 +86,36 @@ namespace BRS.WebFramework.Controllers
                 profilePicturePath = $"/uploads/{fileName}";
             }
 
-
             var userUpdateDto = new UserUpdateDto
             {
                 Id = request.Id,
                 Username = request.Username,
                 Email = request.Email,
-                
-                ProfilePicturePath= profilePicturePath
-                
+                ProfilePicturePath = profilePicturePath
             };
 
             var updated = await _userService.UpdateUserAsync(userUpdateDto);
             if (!updated)
-                return NotFound();
+                return NotFound(new { message = _localizer["UserNotFound"] });
 
             var updatedUser = await _userService.GetUserByIdAsync(id);
-            return Ok(updatedUser);
-
+            return Ok(new { data = updatedUser, message = _localizer["UserUpdatedSuccess"] });
         }
 
+        // PUT: api/Users/change-password
         [Authorize]
         [HttpPut("change-password")]
         public async Task<IActionResult> ChangePassword(ChangePasswordDto changePasswordDto)
         {
-            var token = HttpContext.Request.Headers.Authorization.ToString().Replace("Bearer ", "");
-            //Console.WriteLine($"[CHANGE-PASSWORD] User attempting to change password with token: {token.Substring(0, Math.Min(20, token.Length))}...");
-
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            //Console.WriteLine($"[CHANGE-PASSWORD] User ID from token: {userId}");
-
             if (userId == null)
-                return Unauthorized(new { message = "User not authenticated" });
+                return Unauthorized(new { message = _localizer["UserNotAuthenticated"] });
 
             var result = await _authService.ChangePasswordAsync(int.Parse(userId), changePasswordDto);
             if (!result)
-                return BadRequest(new { message = "Request Failed! Please Try again" });
-            return Ok(new { message = "Password changed successfully" });
+                return BadRequest(new { message = _localizer["PasswordChangeFailed"] });
+
+            return Ok(new { message = _localizer["PasswordChangedSuccess"] });
         }
 
         // PUT: api/Users/change-role
@@ -154,11 +125,9 @@ namespace BRS.WebFramework.Controllers
         {
             var result = await _userService.ChangeUserRoleAsync(changeRoleDto.UserId, changeRoleDto.RoleId);
             if (!result)
-            {
-                return NotFound(new { message = "User not found" });
-            }
+                return NotFound(new { message = _localizer["UserNotFound"] });
 
-            return Ok(new { message = "User role updated successfully" });
+            return Ok(new { message = _localizer["UserRoleUpdatedSuccess"] });
         }
 
         // DELETE: api/Users/5
@@ -168,9 +137,9 @@ namespace BRS.WebFramework.Controllers
         {
             var deleted = await _userService.DeleteUserAsync(id);
             if (!deleted)
-                return NotFound();
+                return NotFound(new { message = _localizer["UserNotFound"] });
 
-            return Ok();
+            return Ok(new { message = _localizer["UserDeletedSuccess"] });
         }
     }
 }

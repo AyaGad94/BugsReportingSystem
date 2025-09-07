@@ -14,9 +14,6 @@ namespace BRS.DAL.Models
         public int PriorityId { get; set; }
         public Priority Priority { get; set; }
 
-        //public int ProjectStatusId { get; set; } #AG
-        //public ProjectStatus ProjectStatus { get; set; } #AG
-
         public int StatusId { get; set; }
         public Taskstatus Status { get; set; }
 

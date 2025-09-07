@@ -2,53 +2,61 @@ using AutoMapper;
 using BRS.BLL.DTOs.Auth;
 using BRS.BLL.Interfaces;
 using BRS.DAL.Models;
+using BRS.WebFramework.Resources;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Localization;
 using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
-using System.Text;
-using System.Threading.Channels;
 
 namespace BRS.WebFramework.Controllers
 {
     [Route("api/auth")]
     [ApiController]
-    public class AuthController(IConfiguration config, IAuthService authService, IUserService userService, ITokenBlacklistService tokenBlacklistService, IMapper mapper) : ControllerBase
+    public class AuthController : BaseController
     {
-        private readonly IConfiguration _config = config;
-        private readonly IAuthService _authService = authService;
-        private readonly IUserService _userService = userService;
-        private readonly ITokenBlacklistService _tokenBlacklistService = tokenBlacklistService;
-        private readonly IMapper _mapper = mapper;
+        private readonly IConfiguration _config;
+        private readonly IAuthService _authService;
+        private readonly IUserService _userService;
+        private readonly ITokenBlacklistService _tokenBlacklistService;
+        private readonly IMapper _mapper;
+
+        public AuthController(
+            IConfiguration config,
+            IAuthService authService,
+            IUserService userService,
+            ITokenBlacklistService tokenBlacklistService,
+            IMapper mapper,
+            IStringLocalizer<SharedResource> localizer
+        ) : base(localizer)
+        {
+            _config = config;
+            _authService = authService;
+            _userService = userService;
+            _tokenBlacklistService = tokenBlacklistService;
+            _mapper = mapper;
+        }
 
         [HttpPost("register")]
-        public async Task<ActionResult<AuthResponseDto>> Register(RegisterDto registeruserDto)
+        public async Task<IActionResult> Register(RegisterDto registeruserDto)
         {
             try
             {
-                // Check if email already exists
                 if (await _authService.EmailExistsAsync(registeruserDto.Email))
-                    return BadRequest(new { message = "Email is already in use" });
+                    return LocalizedResponse<AuthResponseDto?>(null, "EmailInUse", "EmailInUse");
 
-                // Register new user
                 var useId = await _authService.RegisterUserAsync(registeruserDto);
-
-                // Get created user
                 var userDto = await _userService.GetUserByIdAsync(useId.Id);
                 if (userDto == null)
-                    return StatusCode(500, new { message = "Error retrieving created user" });
+                    return LocalizedResponse<AuthResponseDto?>(null, "UserCreationFailed", "UserCreationFailed");
 
-                // Map DTO to entity for token generation
                 var userEntity = _mapper.Map<User>(userDto);
 
-                // Generate token
                 var token = _authService.GenerateAccessToken(userEntity);
                 var refreshToken = await _authService.GenerateRefreshTokenAsync(userEntity);
 
-                return Ok(new AuthResponseDto
+                var response = new AuthResponseDto
                 {
                     Token = token,
                     RefreshToken = refreshToken,
@@ -57,26 +65,28 @@ namespace BRS.WebFramework.Controllers
                     UserName = $"{userDto.FirstName} {userDto.LastName}",
                     Role_Id = userEntity.RoleId,
                     ExpiresAt = _authService.GetTokenExpirationDate(token)
-                });
+                };
+
+                return LocalizedResponse(response, "RegisterSuccess", "RegisterFailed");
             }
             catch (Exception ex)
             {
-                return StatusCode(500, new { message = "An error occurred while processing your request.", details = ex.Message });
-            } 
+                return LocalizedResponse<AuthResponseDto?>(null, "RegisterFailed", "RegisterFailed", ex.Message);
+            }
         }
 
         [HttpPost("login")]
-        public async Task<ActionResult<AuthResponseDto>> Login(LoginDto loginDto)
+        public async Task<IActionResult> Login(LoginDto loginDto)
         {
             var user = await _authService.AuthenticateAsync(loginDto.Email, loginDto.Password);
 
             if (user == null)
-                return Unauthorized(new { message = "Invalid email or password" });
+                return LocalizedResponse<AuthResponseDto?>(null, "InvalidCredentials", "InvalidCredentials");
 
             var token = _authService.GenerateAccessToken(user);
             var refreshToken = await _authService.GenerateRefreshTokenAsync(user);
 
-            return Ok(new AuthResponseDto
+            var response = new AuthResponseDto
             {
                 Token = token,
                 RefreshToken = refreshToken,
@@ -85,18 +95,20 @@ namespace BRS.WebFramework.Controllers
                 UserName = $"{user.FirstName} {user.LastName}",
                 Role_Id = user.RoleId,
                 ExpiresAt = _authService.GetTokenExpirationDate(token)
-            });
+            };
+
+            return LocalizedResponse(response, "LoginSuccess", "LoginFailed");
         }
 
         [HttpPost("refresh")]
-        public async Task<ActionResult<AuthResponseDto>> RefreshToken(RefreshTokenDto refreshTokenDto)
+        public async Task<IActionResult> RefreshToken(RefreshTokenDto refreshTokenDto)
         {
             var result = await _authService.RefreshTokenAsync(refreshTokenDto.RefreshToken);
 
             if (result == null)
-                return Unauthorized(new { message = "Invalid / Expired Refresh Token" });
+                return LocalizedResponse<AuthResponseDto?>(null, "InvalidOrExpiredRefreshToken", "InvalidOrExpiredRefreshToken");
 
-            return Ok(result);
+            return LocalizedResponse(result, "TokenRefreshed", "TokenRefreshFailed");
         }
 
         [Authorize]
@@ -106,34 +118,30 @@ namespace BRS.WebFramework.Controllers
             var result = await _authService.RevokeRefreshTokenAsync(refreshTokenDto.RefreshToken);
 
             if (!result)
-                return BadRequest(new { message = "Token not found" });
+                return LocalizedResponse<bool>(false, "TokenNotFound", "TokenNotFound");
 
-            return Ok(new { message = "Token revoked successfully" });
+            return LocalizedResponse<bool>(true, "TokenRevokedSuccess", "TokenRevokedFailed");
         }
+
 
         [Authorize]
         [HttpPost("logout")]
         public async Task<IActionResult> Logout(RefreshTokenDto? refreshTokenDto = null)
         {
             var token = HttpContext.Request.Headers.Authorization.ToString().Replace("Bearer ", "");
-            //Console.WriteLine($"[LOGOUT] Logging out user with token: {token.Substring(0, Math.Min(20, token.Length))}...");
 
-            // Get token expiry from the JWT
             var handler = new JwtSecurityTokenHandler();
             var jwtToken = handler.ReadJwtToken(token);
             var expiry = jwtToken.ValidTo;
-            //Console.WriteLine($"[LOGOUT] Token expiry: {expiry}");
 
-            // Add access token to blacklist until its expiry
             _tokenBlacklistService.BlacklistToken(token, expiry);
-            //Console.WriteLine($"[LOGOUT] Token added to blacklist");
 
-            // Revoke refresh token if provided
             if (refreshTokenDto != null && !string.IsNullOrEmpty(refreshTokenDto.RefreshToken))
             {
                 await _authService.RevokeRefreshTokenAsync(refreshTokenDto.RefreshToken);
             }
-            return Ok(new { message = "Successfully logged out" });
+            return LocalizedResponse<bool>(true, "LogoutSuccess", "LogoutFailed");
+
         }
     }
-}  
+}
