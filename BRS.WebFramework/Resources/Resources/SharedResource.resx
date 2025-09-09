@@ -591,5 +591,31 @@
 	<data name="UserDeletedSuccess" xml:space="preserve">
 		<value>User deleted successfully</value>
 	</data>
-
+	<data name="TaskHistoryNotFound" xml:space="preserve">
+  <value>No task history found.</value>
+</data>
+	<data name="TaskHistoryRetrieved" xml:space="preserve">
+  <value>Task history retrieved.</value>
+</data>
+	<data name="UnauthorizedUser" xml:space="preserve">
+  <value>Unable to get current user ID.</value>
+</data>
+	<data name="NotificationsRetrieved" xml:space="preserve">
+  <value>Notifications retrieved successfully.</value>
+</data>
+	<data name="UnreadNotificationsCount" xml:space="preserve">
+  <value>Unread notifications count retrieved.</value>
+</data>
+	<data name="NotificationNotFound" xml:space="preserve">
+  <value>Notification not found.</value>
+</data>
+	<data name="NotificationMarkedAsRead" xml:space="preserve">
+  <value>Notification marked as read successfully.</value>
+</data>
+	<data name="AllNotificationsMarkedAsRead" xml:space="preserve">
+  <value>All notifications marked as read successfully.</value>
+</data>
+	<data name="NoNotificationsToMarkAsRead" xml:space="preserve">
+  <value>No notifications to mark as read.</value>
+</data>
 </root>

@@ -1,8 +1,10 @@
 ﻿using BRS.BLL.DTOs.Tasks;
 using BRS.BLL.Interfaces;
+using BRS.WebFramework.Resources; 
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Localization;
 
 namespace BRS.WebFramework.Controllers
 {
@@ -12,10 +14,14 @@ namespace BRS.WebFramework.Controllers
     public class TaskHistoryController : ControllerBase
     {
         private readonly ITaskHistoryService _taskHistoryService;
+        private readonly IStringLocalizer<SharedResource> _localizer;
 
-        public TaskHistoryController(ITaskHistoryService taskHistoryService)
+        public TaskHistoryController(
+            ITaskHistoryService taskHistoryService,
+            IStringLocalizer<SharedResource> localizer)
         {
             _taskHistoryService = taskHistoryService;
+            _localizer = localizer;
         }
 
         [HttpGet("task-history/{taskId}")]
@@ -25,10 +31,18 @@ namespace BRS.WebFramework.Controllers
 
             if (taskHistory == null || !taskHistory.Any())
             {
-                return Ok(new List<TaskHistoryDto>()); 
+                return NotFound(new
+                {
+                    message = _localizer["TaskHistoryNotFound"],
+                    taskId = taskId
+                });
             }
 
-            return Ok(taskHistory);
+            return Ok(new
+            {
+                message = _localizer["TaskHistoryRetrieved"],
+                data = taskHistory
+            });
         }
     }
 }
