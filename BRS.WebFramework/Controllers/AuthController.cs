@@ -1,4 +1,4 @@
-using AutoMapper;
+﻿using AutoMapper;
 using BRS.BLL.DTOs.Auth;
 using BRS.BLL.Interfaces;
 using BRS.DAL.Models;
@@ -6,9 +6,8 @@ using BRS.WebFramework.Resources;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Localization;
-using Microsoft.IdentityModel.Tokens;
+using System.Globalization;
 using System.IdentityModel.Tokens.Jwt;
-using System.Security.Claims;
 
 namespace BRS.WebFramework.Controllers
 {
@@ -52,7 +51,7 @@ namespace BRS.WebFramework.Controllers
                     return LocalizedResponse<AuthResponseDto?>(null, "UserCreationFailed", "UserCreationFailed");
 
                 var userEntity = _mapper.Map<User>(userDto);
-
+                var lang = userEntity.PreferredLanguage ?? "en";
                 var token = _authService.GenerateAccessToken(userEntity);
                 var refreshToken = await _authService.GenerateRefreshTokenAsync(userEntity);
 
@@ -64,7 +63,8 @@ namespace BRS.WebFramework.Controllers
                     Email = userDto.Email,
                     UserName = $"{userDto.FirstName} {userDto.LastName}",
                     Role_Id = userEntity.RoleId,
-                    ExpiresAt = _authService.GetTokenExpirationDate(token)
+                    ExpiresAt = _authService.GetTokenExpirationDate(token),
+                    PreferredLang = lang 
                 };
 
                 return LocalizedResponse(response, "RegisterSuccess", "RegisterFailed");
@@ -76,20 +76,22 @@ namespace BRS.WebFramework.Controllers
         }
 
         [HttpPost("login")]
-        public async Task<IActionResult> Login(LoginDto loginDto)
+        public async Task<IActionResult> Login([FromBody] LoginDto loginDto)
         {
             try
             {
                 var user = await _authService.AuthenticateAsync(loginDto.Email, loginDto.Password);
 
                 if (user == null)
-                     return LocalizedResponse<AuthResponseDto?>(null, "InvalidCredentials", "InvalidCredentials");
-
-                //if (user == null)
-                    //return Unauthorized(new { message = "Invalid email or password" });
+                    return BadRequest(new { message = _localizer["InvalidCredentials"] });
+                var userLang = user.PreferredLanguage ?? "en";
+                var culture = new CultureInfo(userLang);
+                CultureInfo.CurrentCulture = culture;
+                CultureInfo.CurrentUICulture = culture;
 
                 var token = _authService.GenerateAccessToken(user);
                 var refreshToken = await _authService.GenerateRefreshTokenAsync(user);
+
                 var response = new AuthResponseDto
                 {
                     Token = token,
@@ -98,15 +100,16 @@ namespace BRS.WebFramework.Controllers
                     Email = user.Email,
                     UserName = $"{user.FirstName} {user.LastName}",
                     Role_Id = user.RoleId,
-                    ExpiresAt = _authService.GetTokenExpirationDate(token)
+                    ExpiresAt = _authService.GetTokenExpirationDate(token),
+                    PreferredLang = userLang
                 };
 
-                return LocalizedResponse(response, "LoginSuccess", "LoginFailed");
-                
+               
+                return Ok(new { data = response, message = _localizer["LoginSuccess"] });
             }
-             catch (Exception ex)
+            catch (Exception ex)
             {
-                return StatusCode(500, new { message = "An error occurred while processing your request.", details = ex.Message });
+                return StatusCode(500, new { message = _localizer["LoginFailed"], details = ex.Message });
             }
         }
 
@@ -133,7 +136,6 @@ namespace BRS.WebFramework.Controllers
             return LocalizedResponse<bool>(true, "TokenRevokedSuccess", "TokenRevokedFailed");
         }
 
-
         [Authorize]
         [HttpPost("logout")]
         public async Task<IActionResult> Logout(RefreshTokenDto? refreshTokenDto = null)
@@ -151,7 +153,6 @@ namespace BRS.WebFramework.Controllers
                 await _authService.RevokeRefreshTokenAsync(refreshTokenDto.RefreshToken);
             }
             return LocalizedResponse<bool>(true, "LogoutSuccess", "LogoutFailed");
-
         }
     }
 }

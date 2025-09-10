@@ -22,6 +22,7 @@ using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
+using Microsoft.Extensions.Options;
 using System.Globalization;
 using System.IdentityModel.Tokens.Jwt;
 using System.Net.WebSockets;
@@ -49,24 +50,32 @@ namespace BRS.WebFramework
             builder.Services.AddDbContext<BRSDbContext>(options =>
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-
             // Localization
             builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
+
+            // Supported cultures
+            var supportedCultures = new[] { "en", "ar-EG" }
+                .Select(c => new CultureInfo(c))
+                .ToList();
+
+            builder.Services.Configure<RequestLocalizationOptions>(o =>
+            {
+                o.DefaultRequestCulture = new RequestCulture("en");
+                o.SupportedCultures = supportedCultures;
+                o.SupportedUICultures = supportedCultures;
+
+                // fallback when user not logged in
+                o.RequestCultureProviders = new IRequestCultureProvider[]
+                {
+                    new QueryStringRequestCultureProvider(),   
+                    new AcceptLanguageHeaderRequestCultureProvider()
+                };
+            });
+
             builder.Services.AddControllers();
             builder.Services.AddSingleton<WebSocketConnectionManager>();
-            
-            // Add CORS #AH
-            //builder.Services.AddCors(options =>
-            //{
-            //    options.AddPolicy("AllowAll", policy =>
-            //    {
-            //        policy.AllowAnyOrigin()
-            //              .AllowAnyMethod()
-            //              .AllowAnyHeader();
-            //    });
-            //});
 
-            // Add CORS: allow frontend domains #AG
+            // CORS
             builder.Services.AddCors(options =>
             {
                 options.AddPolicy("AllowFrontend", policy =>
@@ -90,28 +99,25 @@ namespace BRS.WebFramework
             })
             .AddJwtBearer(options =>
             {
-                //options.SaveToken = true; // save the token in the request
-                //options.RequireHttpsMetadata = true;
                 options.TokenValidationParameters = new TokenValidationParameters
                 {
-
-                    ValidateIssuer = true, // check the issuer of the token
-                    ValidateAudience = true, // check the audience of the token
-                    ValidateLifetime = true, // check the lifetime of the token
-                    ValidateIssuerSigningKey = true, // check the signature of the token
-                    ValidIssuer = builder.Configuration["Jwt:Issuer"], // issuer of the token
-                    ValidAudience = builder.Configuration["Jwt:Audience"], // audience of the token
-                    IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["Jwt:SecretKey"] ?? throw new InvalidOperationException("JWT Secret Key is not configured"))), // key to sign the token (reverse of the creat ion)
-                    ClockSkew = TimeSpan.Zero, // No tolerance for clock skew - tokens must be exactly valid
-                    RequireExpirationTime = true, // Token must have expiration time
-                    RequireSignedTokens = true, // Token must be signed
-                    ValidateTokenReplay = true // Prevent token replay attacks
+                    ValidateIssuer = true,
+                    ValidateAudience = true,
+                    ValidateLifetime = true,
+                    ValidateIssuerSigningKey = true,
+                    ValidIssuer = builder.Configuration["Jwt:Issuer"],
+                    ValidAudience = builder.Configuration["Jwt:Audience"],
+                    IssuerSigningKey = new SymmetricSecurityKey(
+                        Encoding.UTF8.GetBytes(builder.Configuration["Jwt:SecretKey"]
+                        ?? throw new InvalidOperationException("JWT Secret Key is not configured"))),
+                    ClockSkew = TimeSpan.Zero,
+                    RequireExpirationTime = true,
+                    RequireSignedTokens = true,
+                    ValidateTokenReplay = true
                 };
 
-                // Add custom token validation to check the blacklist and token version
                 options.Events = new JwtBearerEvents
                 {
-                    //OnTokenValidated = context =>
                     OnTokenValidated = async context =>
                     {
                         var tokenBlacklistService = context.HttpContext.RequestServices.GetRequiredService<ITokenBlacklistService>();
@@ -119,13 +125,10 @@ namespace BRS.WebFramework
 
                         if (tokenBlacklistService.IsBlacklisted(tokenString))
                         {
-                            // If token is blacklisted, invalidate the authentication
                             context.Fail("Token has been revoked");
-                            //return Task.CompletedTask;
                             return;
                         }
 
-                        // Check token version
                         var userIdClaim = context.Principal?.FindFirst(ClaimTypes.NameIdentifier)?.Value;
                         var tokenVersionClaim = context.Principal?.FindFirst("token_version")?.Value;
 
@@ -137,42 +140,33 @@ namespace BRS.WebFramework
                             var user = await unitOfWork.Users.GetByIdAsync(userId);
                             if (user == null || user.TokenVersion != tokenVersion)
                             {
-                                
-                                // Token version mismatch or user not found, force re-login
                                 context.Fail("Token version mismatch. Please log in again.");
-                                return; 
+                                return;
                             }
                         }
                     }
                 };
             });
 
-            //Configure Authorization Policies
+            // Authorization Policies
             builder.Services.AddAuthorization(options =>
             {
                 options.AddPolicy("AdminOnly", policy =>
                     policy.RequireRole("1"));
-                //policy.RequireRole("Admin"));
 
                 options.AddPolicy("AdminOrDeveloper", policy =>
                     policy.RequireRole("1", "2"));
-                //policy.RequireRole("Admin", "Developer"));
 
                 options.AddPolicy("AdminOrTester", policy =>
                     policy.RequireRole("1", "3"));
-                //policy.RequireRole("Admin", "Tester"));
-
-                //options.AddPolicy("AllUsers", policy =>
-                //    policy.RequireRole("Admin", "Developer", "Tester"));
             });
 
-            // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
+            // Swagger
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen(c =>
             {
                 c.SwaggerDoc("v1", new OpenApiInfo
                 {
-                    //Title = "BRS Backend API", Version = "v1" 
                     Title = "Bugs Reporting System APIs",
                     Version = "v1",
                     Description = "API documentation for the Bug Reporting System",
@@ -195,22 +189,26 @@ namespace BRS.WebFramework
                 c.AddSecurityRequirement(new OpenApiSecurityRequirement
                 {
                     {
-                        new OpenApiSecurityScheme { Reference = new OpenApiReference { Type = ReferenceType.SecurityScheme, Id = "Bearer" } },
+                        new OpenApiSecurityScheme
+                        {
+                            Reference = new OpenApiReference
+                            {
+                                Type = ReferenceType.SecurityScheme,
+                                Id = "Bearer"
+                            }
+                        },
                         Array.Empty<string>()
                     }
                 });
 
-                // XML Comments
                 var xmlFile = $"{System.Reflection.Assembly.GetExecutingAssembly().GetName().Name}.xml";
                 var xmlPath = Path.Combine(AppContext.BaseDirectory, xmlFile);
                 if (File.Exists(xmlPath))
                     c.IncludeXmlComments(xmlPath, includeControllerXmlComments: true);
             });
 
-            // Add AutoMapper
+            // AutoMapper
             builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
-
-            // Register AutoMapper profiles
             builder.Services.AddAutoMapper(typeof(UserProfile).Assembly);
             builder.Services.AddAutoMapper(typeof(TaskProfile).Assembly);
             builder.Services.AddAutoMapper(typeof(TaskHistoryProfile).Assembly);
@@ -223,11 +221,9 @@ namespace BRS.WebFramework
             builder.Services.AddAutoMapper(typeof(BugHistoryProfile).Assembly);
             builder.Services.AddAutoMapper(typeof(BugCommentProfile).Assembly);
             builder.Services.AddAutoMapper(typeof(BugAttachmentProfile).Assembly);
-            
-            // Register Unit of Work
-            builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 
-            // Register Services
+            // UoW + Services
+            builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
             builder.Services.AddScoped<IAuthService, AuthService>();
             builder.Services.AddScoped<IRoleService, RoleService>();
             builder.Services.AddScoped<IUserService, UserService>();
@@ -245,9 +241,7 @@ namespace BRS.WebFramework
             builder.Services.AddScoped<INotificationRepository, NotificationRepository>();
             builder.Services.AddScoped<INotificationService, NotificationService>();
 
-
             builder.Services.AddSingleton<ITokenBlacklistService, TokenBlacklistService>();
-
             builder.Services.AddHostedService<RefreshTokenCleanupService>();
 
             // Configurations
@@ -255,78 +249,34 @@ namespace BRS.WebFramework
 
             var app = builder.Build();
 
-            // Supported cultures
-            var supportedCultures = new[] { new CultureInfo("en"), new CultureInfo("ar") };
-
-            // Global request localization
-            var localizationOptions = new RequestLocalizationOptions
-            {
-                DefaultRequestCulture = new RequestCulture("en"),
-                SupportedCultures = supportedCultures,
-                SupportedUICultures = supportedCultures
-            };
-            app.UseRequestLocalization(localizationOptions);
-
-            // Custom middleware to handle ?lang=ar query string
-            app.UseMiddleware<RequestCultureMiddleware>();
-
-            // Use CORS #AG
+            // Middleware order (important!)
+            app.UseRequestLocalization(app.Services.GetRequiredService<IOptions<RequestLocalizationOptions>>().Value);
             app.UseCors("AllowFrontend");
 
-            // Swagger (enabled in all environments)
-            //app.UseSwagger();
-            //app.UseSwaggerUI();
-
-            // Configure the HTTP request pipeline.
-            //if (app.Environment.IsDevelopment())
-            //{
-            //    app.UseSwagger();
-            //    app.UseSwaggerUI();
-            //}
-
-            // Enable Swagger in all environments
-            app.UseSwagger();
-            app.UseSwaggerUI(c =>
-            {
-                c.SwaggerEndpoint("/swagger/v1/swagger.json", "BRS API v1");
-                //c.RoutePrefix = string.Empty; // Swagger UI opens at root
-            });
-
-            //Solving Deployment Error #AG
             if (app.Environment.IsDevelopment())
-            {
-                app.UseDeveloperExceptionPage(); // show full error
-            }
+                app.UseDeveloperExceptionPage();
             else
                 app.UseExceptionHandler("/error");
 
             app.UseHttpsRedirection();
-          
-            //enable websocket
-            var webSocketOptions = new WebSocketOptions
-            {
-                KeepAliveInterval = TimeSpan.FromSeconds(120)
-            };
 
+            var webSocketOptions = new WebSocketOptions { KeepAliveInterval = TimeSpan.FromSeconds(120) };
             app.UseWebSockets(webSocketOptions);
-
-            //// Use CORS
-            //app.UseCors("AllowAll");
 
             app.UseRouting();
 
-            app.UseAuthentication(); // need to check JWT token
-
+            app.UseAuthentication();
+            app.UseMiddleware<UserCultureMiddleware>(); // <— NEW: user language from claims
             app.UseAuthorization();
 
-            //implement-localization-feature
-            // WebSockets
-            //app.UseWebSockets(new WebSocketOptions { KeepAliveInterval = TimeSpan.FromSeconds(120) });
+            app.UseSwagger();
+            app.UseSwaggerUI(c =>
+            {
+                c.SwaggerEndpoint("/swagger/v1/swagger.json", "BRS API v1");
+            });
 
-            // Map API routes
             app.MapControllers();
 
-            //mapping a websocket endpoint
             app.Map("/ws", async context =>
             {
                 var manager = context.RequestServices.GetRequiredService<WebSocketConnectionManager>();
@@ -356,7 +306,6 @@ namespace BRS.WebFramework
                 }
             });
 
-            // Optional: root redirect to Swagger
             app.MapGet("/", context =>
             {
                 context.Response.Redirect("/swagger");

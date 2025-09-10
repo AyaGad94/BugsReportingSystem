@@ -18,7 +18,7 @@ namespace BRS.BLL.DTOs.Bugs
         public int SeverityId { get; set; }
         [Required]
         public int StatusId { get; set; }
-        [Required]
+       
         public int AssignedTo { get; set; }
         [Required]
         public string ExpectedResult { get; set; }
@@ -26,9 +26,7 @@ namespace BRS.BLL.DTOs.Bugs
         public string ActualResult { get; set; }
         [Required]
         public bool IsDeleted { get; set; }
-      
-        //public string Status { get; set; }
-        //public int ReportedBy { get; set; }
-        //public List<IFormFile>? Files { get; set; }
+       
+        
     }
 }

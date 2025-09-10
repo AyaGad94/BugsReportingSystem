@@ -87,17 +87,26 @@ namespace BRS.WebFramework.Controllers
             try
             {
                 var result = await _bugService.GetByStoryIdAsync(storyId);
-                return LocalizedResponse(result, "BugsFetchedSuccess", "BugsNotFound");
+
+                if (result == null || !result.Any())
+                {
+                    //  Always return 200 with null data
+                    return Ok(new { data = (object?)null, message = _localizer["BugsNotFound"] });
+                }
+
+                return Ok(new { data = result, message = _localizer["BugsFetchedSuccess"] });
             }
             catch (InvalidOperationException ex)
             {
-                return LocalizedResponse<object?>(null, "InvalidOperation", "InvalidOperation", ex.Message);
+                return Ok(new { data = (object?)null, message = _localizer["InvalidOperation"], details = ex.Message });
             }
             catch (KeyNotFoundException)
             {
-                return LocalizedResponse<object?>(null, "BugsNotFound", "BugsNotFound");
+  
+                return Ok(new { data = (object?)null, message = _localizer["BugsNotFound"] });
             }
         }
+
 
         // DELETE /api/bugs/{bugId}
         [HttpDelete("{bugId}")]
