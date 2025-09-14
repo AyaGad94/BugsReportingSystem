@@ -8,6 +8,10 @@ using BRS.BLL.DTOs.Notifications;
 using BRS.BLL.DTOs.Users;
 using BRS.BLL.DTOs.Tasks;
 using BRS.DAL.Models;
+using BRS.BLL.DTOs.Project;
+using BRS.BLL.DTOs.Bugs;
+using BRS.BLL.DTOs.Stories;
+using BRS.BLL.DTOs.ProjectMember;
 
 namespace BRS.BLL.Profiles
 {
@@ -18,6 +22,11 @@ namespace BRS.BLL.Profiles
             CreateMap<Notification, NotificationDto>();
             CreateMap<TaskEntity, TaskDto>();
             CreateMap<User, UserDto>();
+            CreateMap<Project, ProjectDto>();
+            CreateMap<BugComment, BugCommentDto>();
+            CreateMap< Bug, BugDto>();
+            CreateMap<Story, StoryDto>();
+            CreateMap<ProjectMember, ProjectMemberDto>();
         }
 
     }

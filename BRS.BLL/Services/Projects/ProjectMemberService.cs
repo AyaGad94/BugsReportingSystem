@@ -9,6 +9,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using BRS.BLL.Services.WebSockets;
+using BRS.BLL.Services.Notifications;
 
 namespace BRS.BLL.Services.Projects
 {
@@ -16,14 +17,15 @@ namespace BRS.BLL.Services.Projects
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
-
+        private readonly INotificationService _notificationService;
         private readonly WebSocketConnectionManager _wsManager;
 
-        public ProjectMemberService(IUnitOfWork unitOfWork, IMapper mapper, WebSocketConnectionManager wsManager)
+        public ProjectMemberService(IUnitOfWork unitOfWork, IMapper mapper, WebSocketConnectionManager wsManager, INotificationService notificationService)
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;
             _wsManager = wsManager;
+            _notificationService = notificationService;
         }
        
         public async Task<ProjectMemberDto> AssignUserAsync(ProjectMemberDto dto)
@@ -35,6 +37,21 @@ namespace BRS.BLL.Services.Projects
 
             // reload with Project & User
             var result = await _unitOfWork.ProjectMembers.GetWithDetailsAsync(projectMember.Id);
+
+            if (result?.User != null && result?.Project != null)
+            {
+                var message = $" You were assigned to Project '{result.Project.Name}'";
+
+                await _notificationService.AddAsync(
+                    result.User.Id,
+                    message,
+                    "ProjectAssigned",
+                    new { projectId = result.Project.Id, projectName = result.Project.Name }
+                );
+
+                await _wsManager.SendMessageAsync(message);
+            }
+
 
             return _mapper.Map<ProjectMemberDto>(result);
         }
@@ -92,6 +109,10 @@ namespace BRS.BLL.Services.Projects
             await _unitOfWork.CompleteAsync();
 
             await _wsManager.SendMessageAsync($" {user.Username} was assigned to project '{project.Name}'.");
+
+            await _notificationService.AddAsync( user.Id, $" You were assigned to Project '{project.Name}'", "ProjectAssigned",
+            new { projectId = project.Id, projectName = project.Name });
+
 
 
             var role = await _unitOfWork.Roles.GetByIdAsync(user.RoleId);
