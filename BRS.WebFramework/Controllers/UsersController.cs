@@ -35,6 +35,15 @@ namespace BRS.WebFramework.Controllers
             _localizer = localizer;
         }
 
+        // GET: api/Users
+        [HttpGet]
+        [Authorize(Policy = "AdminOnly")]
+        public async Task<ActionResult<IEnumerable<UserDto>>> GetAll()
+        {
+            var users = await _userService.GetAllUsersAsync();
+            return Ok(users);
+        }
+
         // GET: api/Users/5
         [HttpGet("{id}")]
         [Authorize(Policy = "AdminOnly")]
