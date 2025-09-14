@@ -94,7 +94,7 @@ namespace BRS.WebFramework
             {
                 //options.SaveToken = true; // save the token in the request
                 //options.RequireHttpsMetadata = true;
-                //options.RequireHttpsMetadata = !builder.Environment.IsDevelopment();
+                options.RequireHttpsMetadata = !builder.Environment.IsDevelopment();
                 options.TokenValidationParameters = new TokenValidationParameters
                 {
 
