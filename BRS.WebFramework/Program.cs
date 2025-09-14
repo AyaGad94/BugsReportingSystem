@@ -94,7 +94,7 @@ namespace BRS.WebFramework
             {
                 //options.SaveToken = true; // save the token in the request
                 //options.RequireHttpsMetadata = true;
-                //options.RequireHttpsMetadata = !builder.Environment.IsDevelopment();
+                options.RequireHttpsMetadata = !builder.Environment.IsDevelopment();
                 options.TokenValidationParameters = new TokenValidationParameters
                 {
 
@@ -275,7 +275,7 @@ namespace BRS.WebFramework
             app.UseMiddleware<RequestCultureMiddleware>();
 
             // Use CORS #AG
-            app.UseCors("AllowFrontend");
+            //app.UseCors("AllowFrontend");
 
             // Swagger (enabled in all environments)
             //app.UseSwagger();
@@ -289,12 +289,12 @@ namespace BRS.WebFramework
             //}
 
             // Enable Swagger in all environments
-            app.UseSwagger();
-            app.UseSwaggerUI(c =>
-            {
-                c.SwaggerEndpoint("/swagger/v1/swagger.json", "BRS API v1");
-                //c.RoutePrefix = string.Empty; // Swagger UI opens at root
-            });
+            //app.UseSwagger();
+            //app.UseSwaggerUI(c =>
+            //{
+            //    c.SwaggerEndpoint("/swagger/v1/swagger.json", "BRS API v1");
+            //    //c.RoutePrefix = string.Empty; // Swagger UI opens at root
+            //});
 
             //Solving Deployment Error #AG
             if (app.Environment.IsDevelopment())
@@ -305,7 +305,18 @@ namespace BRS.WebFramework
                 app.UseExceptionHandler("/error");
 
             app.UseHttpsRedirection();
-          
+
+            // Use CORS after HTTPS redirection #AG
+            app.UseCors("AllowFrontend");
+
+            // Enable Swagger in all environments
+            app.UseSwagger();
+            app.UseSwaggerUI(c =>
+            {
+                c.SwaggerEndpoint("/swagger/v1/swagger.json", "BRS API v1");
+                //c.RoutePrefix = string.Empty; // Swagger UI opens at root
+            });
+
             //enable websocket
             var webSocketOptions = new WebSocketOptions
             {
