@@ -75,10 +75,12 @@ namespace BRS.WebFramework
                             "http://localhost:3000",
                             "http://localhost:4200",
                             "http://127.0.0.1:5500",
-                            "http://bds44.runasp.net"
+                            "http://bds44.runasp.net",
+                            "https://bds44.runasp.net"
                     )
                     .AllowAnyHeader()
-                    .AllowAnyMethod();
+                    .AllowAnyMethod()
+                    .AllowCredentials();
                 });
             });
 
@@ -92,6 +94,7 @@ namespace BRS.WebFramework
             {
                 //options.SaveToken = true; // save the token in the request
                 //options.RequireHttpsMetadata = true;
+                //options.RequireHttpsMetadata = !builder.Environment.IsDevelopment();
                 options.TokenValidationParameters = new TokenValidationParameters
                 {
 
@@ -223,7 +226,7 @@ namespace BRS.WebFramework
             builder.Services.AddAutoMapper(typeof(BugHistoryProfile).Assembly);
             builder.Services.AddAutoMapper(typeof(BugCommentProfile).Assembly);
             builder.Services.AddAutoMapper(typeof(BugAttachmentProfile).Assembly);
-            
+
             // Register Unit of Work
             builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 
