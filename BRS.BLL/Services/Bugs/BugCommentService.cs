@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using BRS.BLL.DTOs.Bugs;
 using BRS.BLL.Interfaces;
+using BRS.BLL.Services.Notifications;
 using BRS.BLL.Services.WebSockets;
 using BRS.DAL.Interfaces;
 using BRS.DAL.Models;
@@ -15,14 +16,16 @@ namespace BRS.BLL.Services.Bugs
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
+        private readonly INotificationService _notificationService;
 
         private readonly WebSocketConnectionManager _wsManager;
 
-        public BugCommentService(IUnitOfWork unitOfWork, IMapper mapper, WebSocketConnectionManager wsManager)
+        public BugCommentService(IUnitOfWork unitOfWork, IMapper mapper, WebSocketConnectionManager wsManager, INotificationService notificationService)
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;
             _wsManager = wsManager;
+            _notificationService = notificationService;
         }
 
         public async Task<IEnumerable<BugCommentDto>> GetCommentsByBugIdAsync(int bugId)
@@ -180,6 +183,23 @@ namespace BRS.BLL.Services.Bugs
                 var message = $"{saved.User.Username} commented on Bug #{bug.Id}: \"{saved.Content}\"";
                 await _wsManager.SendMessageAsync(message);
             }
+            if (bug != null && saved.User != null)
+            {
+                var message = $" {saved.User.Username} commented on Bug #{bug.Id}: \"{saved.Content}\"";
+                await _wsManager.SendMessageAsync(message);
+
+                var bugReporter = await _unitOfWork.Users.GetByIdAsync(bug.ReportedBy);
+                if (bugReporter != null && bugReporter.Id != saved.User.Id)
+                {
+                    await _notificationService.AddAsync(
+                        bugReporter.Id,
+                        message,
+                        "BugComment",
+                        new { bugId = bug.Id, commentId = saved.Id }
+                    );
+                }
+            }
+
 
 
             var dtoResult = _mapper.Map<BugCommentDto>(saved);

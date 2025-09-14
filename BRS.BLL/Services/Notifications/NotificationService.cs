@@ -53,8 +53,9 @@ namespace BRS.BLL.Services.Notifications
             if (notifications == null)
                 return Enumerable.Empty<NotificationDto>();
 
-            var sorted = notifications.OrderByDescending(n => n.CreatedAt);
+            var sorted = notifications.OrderByDescending(n => n.CreatedAt).ToList();
             return _mapper.Map<IEnumerable<NotificationDto>>(sorted);
+
         }
 
 

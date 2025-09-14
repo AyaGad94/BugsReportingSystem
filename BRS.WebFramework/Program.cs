@@ -226,7 +226,8 @@ namespace BRS.WebFramework
             builder.Services.AddAutoMapper(typeof(BugHistoryProfile).Assembly);
             builder.Services.AddAutoMapper(typeof(BugCommentProfile).Assembly);
             builder.Services.AddAutoMapper(typeof(BugAttachmentProfile).Assembly);
-
+            builder.Services.AddAutoMapper(typeof(NotificationProfile).Assembly);
+            
             // Register Unit of Work
             builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 
