@@ -80,8 +80,8 @@ namespace BRS.WebFramework
                     //)
                     policy.AllowAnyOrigin()
                     .AllowAnyHeader()
-                    .AllowAnyMethod()
-                    .AllowCredentials();
+                    .AllowAnyMethod();
+                    //.AllowCredentials();
                 });
             });
 
