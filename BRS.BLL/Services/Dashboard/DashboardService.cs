@@ -38,18 +38,18 @@ namespace BRS.BLL.Services.Dashboard
         public async Task<DashboardSummaryDto> GetSummaryMetricsAsync(int userId, int roleId)
         {
             var summary = new DashboardSummaryDto();
+            var excludedStatuses = new[] { 3, 4 };
             if (roleId == 1)
             {
                 var allProjects = await _unitOfWork.Projects.GetAllAsync();
                 summary.TotalProjects = allProjects.Count();
 
                 var allTasks = await _unitOfWork.Tasks.GetAllAsync();
-                summary.TasksOverdue = allTasks.Count(t => !IsDoneTaskStatus(t.StatusId) && !IsInReviewTaskStatus(t.StatusId));
+                summary.TasksOverdue = allTasks.Count(t => !excludedStatuses.Contains(t.StatusId));
                 //1 -> "To Do", 2 -> "In Progress", 3 -> "In Review", 4 -> "Done"
 
                 var allBugs = await _unitOfWork.Bugs.GetAllAsync();
                 summary.BugsOverdue = allBugs.Count(b => !IsClosedStatus(b.StatusId));
-                // Assuming bugs should be resolved within 7 days
                 // 1 -> "ToDo", 2 -> "In Review", 3 -> "Done"
 
             }
@@ -60,15 +60,14 @@ namespace BRS.BLL.Services.Dashboard
                 summary.TotalProjects = userProjectIds.Count;
 
                 // want to manage here tasks that don't have status Done (4)
-                var userTasks = await _unitOfWork.Tasks.FindAsync(t =>
-                    t.UserId == userId && t.DurationDate < DateTime.UtcNow);
+                //var userTasks = await _unitOfWork.Tasks.FindAsync(t => !IsDoneTaskStatus(t.StatusId) && !IsInReviewTaskStatus(t.StatusId));
+
+                var userTasks = await _unitOfWork.Tasks.FindAsync(t => !excludedStatuses.Contains(t.StatusId));
+                // .FindAsync(t => t.StatusId != 3 && t.StatusId != 4);
                 summary.TasksOverdue = userTasks.Count();
 
                 // want to manage here bugs that don't have status Done (3)
-                var userBugs = await _unitOfWork.Bugs.FindAsync(b =>
-                    (b.AssignedTo == userId || b.ReportedBy == userId) &&
-                    b.CreatedAt.AddDays(7) < DateTime.UtcNow &&
-                    !IsClosedStatus(b.StatusId));
+                var userBugs = await _unitOfWork.Bugs.FindAsync(b => (b.AssignedTo == userId || b.ReportedBy == userId) && !IsClosedStatus(b.StatusId));
                 summary.BugsOverdue = userBugs.Count();
             }
 
@@ -352,7 +351,6 @@ namespace BRS.BLL.Services.Dashboard
         {
             return statusId == 3;
         }
-
     }
 }
 
