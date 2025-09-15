@@ -49,9 +49,8 @@ namespace BRS.BLL.Services.Dashboard
                 //1 -> "To Do", 2 -> "In Progress", 3 -> "In Review", 4 -> "Done"
 
                 var allBugs = await _unitOfWork.Bugs.GetAllAsync();
-                summary.BugsOverdue = allBugs.Count(b => !IsClosedStatus(b.StatusId));
+                summary.BugsOverdue = allBugs.Count(b => !excludedStatuses.Contains(b.StatusId));
                 // 1 -> "ToDo", 2 -> "In Review", 3 -> "Done"
-
             }
             else
             {
@@ -67,7 +66,7 @@ namespace BRS.BLL.Services.Dashboard
                 summary.TasksOverdue = userTasks.Count();
 
                 // want to manage here bugs that don't have status Done (3)
-                var userBugs = await _unitOfWork.Bugs.FindAsync(b => (b.AssignedTo == userId || b.ReportedBy == userId) && !IsClosedStatus(b.StatusId));
+                var userBugs = await _unitOfWork.Bugs.FindAsync(b => (b.AssignedTo == userId || b.ReportedBy == userId) && !excludedStatuses.Contains(b.StatusId));
                 summary.BugsOverdue = userBugs.Count();
             }
 
@@ -85,10 +84,11 @@ namespace BRS.BLL.Services.Dashboard
 
                 var bugs = await _unitOfWork.Bugs.FindAsync(b =>
                     b.ProjectId == project.Id && !b.IsDeleted);
-                
+
+                var excludedStatuses = 3;
                 // adjust this
-                var openBugs = bugs.Count(b => !IsClosedStatus(b.StatusId));
-                var closedBugs = bugs.Count(b => IsClosedStatus(b.StatusId));
+                var openBugs = bugs.Count(b => b.StatusId != excludedStatuses);
+                var closedBugs = bugs.Count(b => b.StatusId == excludedStatuses);
                 var totalBugs = openBugs + closedBugs;
 
                 var bugsPercentage = totalBugs > 0 ? (decimal)openBugs / totalBugs * 100 : 0;
@@ -121,10 +121,12 @@ namespace BRS.BLL.Services.Dashboard
                 var bugs = await _unitOfWork.Bugs.FindAsync(b =>
                     b.ProjectId == project.Id && !b.IsDeleted);
 
-                var completedTasks = tasks.Count(t => IsDoneTaskStatus(t.StatusId));
+                var excludedStatuses = new[] { 3, 4 };
+
+                var completedTasks = tasks.Count(t => excludedStatuses.Contains(t.StatusId));
                 var totalTasks = tasks.Count();
-                var openBugs = bugs.Count(b => !IsClosedStatus(b.StatusId));
-                var closedBugs = bugs.Count(b => IsClosedStatus(b.StatusId));
+                var openBugs = bugs.Count(b => !excludedStatuses.Contains(b.StatusId));
+                var closedBugs = bugs.Count(b => excludedStatuses.Contains(b.StatusId));
 
                 var progressPercentage = totalTasks > 0 ? (decimal)completedTasks / totalTasks * 100 : 0;
                 var healthRatio = openBugs > 0 ? (decimal)closedBugs / openBugs : closedBugs > 0 ? 100 : 0;
@@ -170,9 +172,11 @@ namespace BRS.BLL.Services.Dashboard
                 var bugs = await _unitOfWork.Bugs.FindAsync(b =>
                     b.ProjectId == project.Id && !b.IsDeleted);
 
-                var completedTasks = tasks.Count(t => IsDoneTaskStatus(t.StatusId));
+                var excludedStatuses = new[] { 3, 4 };
+
+                var completedTasks = tasks.Count(t => excludedStatuses.Contains(t.StatusId));
                 var totalTasks = tasks.Count();
-                var closedBugs = bugs.Count(b => IsClosedStatus(b.StatusId));
+                var closedBugs = bugs.Count(b => excludedStatuses.Contains(b.StatusId));
                 var totalBugs = bugs.Count();
 
                 var totalWork = totalTasks + totalBugs;
@@ -338,18 +342,6 @@ namespace BRS.BLL.Services.Dashboard
                 .Include(b => b.Project)
                 .FirstOrDefaultAsync(b => b.Id == bugId);
             return bug?.Project?.Name ?? "Unknown";
-        }
-        private bool IsDoneTaskStatus(int statusId)
-        {
-            return statusId == 4;
-        }
-        private bool IsInReviewTaskStatus(int statusId)
-        {
-            return statusId == 3;
-        }
-        private bool IsClosedStatus(int statusId)
-        {
-            return statusId == 3;
         }
     }
 }
