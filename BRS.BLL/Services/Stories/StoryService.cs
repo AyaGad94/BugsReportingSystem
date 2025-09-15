@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using BRS.BLL.DTOs.Stories;
 using BRS.BLL.Interfaces;
+using BRS.BLL.Services.WebSockets;
 using BRS.DAL.Interfaces;
 using BRS.DAL.Interfaces.Stories;
 using BRS.DAL.Models;
@@ -15,11 +16,15 @@ namespace BRS.BLL.Services.Stories
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
+        private readonly INotificationService _notificationService;
+        private readonly WebSocketConnectionManager _wsManager;
 
-        public StoryService(IUnitOfWork unitOfWork, IMapper mapper)
+        public StoryService(IUnitOfWork unitOfWork, IMapper mapper, WebSocketConnectionManager wsManager, INotificationService notificationService)
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;
+            _wsManager = wsManager;
+            _notificationService = notificationService;
         }
 
         public async Task<IEnumerable<StoryDto>> GetAllAsync()
@@ -60,6 +65,15 @@ namespace BRS.BLL.Services.Stories
             await _unitOfWork.Stories.AddAsync(story);
             await _unitOfWork.Stories.SaveChangesAsync();
             return _mapper.Map<StoryDto>(story);
+            await _notificationService.AddAsync(
+                story.CreatedBy.Value,
+                $"You created Story #{story.Id}: {story.Name}",
+                "StoryCreated",
+                new { storyId = story.Id, title = story.Name }
+            );
+
+            await _wsManager.SendMessageAsync($" Story #{story.Id} created: {story.Name}");
+
         }
 
         public async Task<bool> UpdateAsync(int id, CreateStoryDto updateStoryDto)

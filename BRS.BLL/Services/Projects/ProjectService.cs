@@ -1,6 +1,8 @@
 ﻿using AutoMapper;
 using BRS.BLL.DTOs.Project;
 using BRS.BLL.Interfaces;
+using BRS.BLL.Services.Notifications;
+using BRS.BLL.Services.WebSockets;
 using BRS.DAL.Interfaces;
 using BRS.DAL.Interfaces.Projects;
 using BRS.DAL.Models;
@@ -13,14 +15,18 @@ namespace BRS.BLL.Services.Projects
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
         private readonly IEmailService _emailService; //  Injected email service
+        private readonly INotificationService _notificationService;
+        private readonly WebSocketConnectionManager _wsManager;
 
         // Add emailService to constructor
-        public ProjectService(IUnitOfWork unitOfWork, IMapper mapper, IEmailService emailService)
+        public ProjectService(IUnitOfWork unitOfWork, IMapper mapper, IEmailService emailService, INotificationService notificationService, WebSocketConnectionManager wsManager)
         {
             _unitOfWork = unitOfWork;
-           // _projectRepository = projectRepository;
+            // _projectRepository = projectRepository;
             _mapper = mapper;
             _emailService = emailService;
+            _notificationService = notificationService;
+            _wsManager = wsManager;
         }
 
         public async Task<IEnumerable<ProjectDto>> GetAllAsync()
@@ -67,6 +73,10 @@ namespace BRS.BLL.Services.Projects
 
             await _unitOfWork.ProjectMembers.AddAsync(projectMember);
             await _unitOfWork.CompleteAsync();
+            await _notificationService.AddAsync(userId,$" You were added to Project #{project.Id}: {project.Name}","ProjectAssigned",
+            new { projectId = project.Id, projectName = project.Name });
+            await _wsManager.SendMessageAsync($" {user.Username} was added to Project #{project.Id}: {project.Name}");
+
 
             // Send email notification after saving
             await _emailService.SendEmailAsync(

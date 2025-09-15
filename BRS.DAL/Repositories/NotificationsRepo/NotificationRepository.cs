@@ -11,8 +11,7 @@ namespace BRS.DAL.Repositories.NotificationRepo
 
         public async Task<IEnumerable<Notification>> GetByUserIdAsync(int userId, int skip = 0, int take = 50, bool? isRead = null)
         {
-            var query = _context.Set<Notification>()
-                .Where(n => n.UserId == userId);
+            var query = _context.Set<Notification>().Where(n => n.UserId == userId);
 
             if (isRead.HasValue)
                 query = query.Where(n => n.IsRead == isRead.Value);
@@ -24,6 +23,7 @@ namespace BRS.DAL.Repositories.NotificationRepo
                 .AsNoTracking()
                 .ToListAsync();
         }
+
 
 
         public async Task<int> GetUnreadCountAsync(int userId)

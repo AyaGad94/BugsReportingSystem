@@ -28,9 +28,17 @@ namespace BRS.WebFramework.Controllers
         [HttpGet("mine")]
         public async Task<IActionResult> GetMine([FromQuery] int page = 1, [FromQuery] int pageSize = 20, [FromQuery] bool? isRead = null)
         {
-            var userId = GetCurrentUserId();
-            var items = await _service.GetForUserAsync(userId, page, pageSize, isRead);
-            return Ok(items);
+            try
+            {
+                var userId = GetCurrentUserId();
+                var items = await _service.GetForUserAsync(userId, page, pageSize, isRead);
+                return Ok(items);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+           
         }
 
         [HttpGet("unread-count")]

@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using BRS.BLL.DTOs.Bugs;
+using BRS.BLL.Interfaces;
 using BRS.BLL.Services.WebSockets;
 using BRS.DAL.Interfaces;
 using BRS.DAL.Models;
@@ -17,12 +18,14 @@ namespace BRS.BLL.Services.Bugs
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
         private readonly WebSocketConnectionManager _wsManager;
+        private readonly INotificationService _notificationService;
 
-        public BugService(IUnitOfWork unitOfWork, IMapper mapper, WebSocketConnectionManager wsManager)
+        public BugService(IUnitOfWork unitOfWork, IMapper mapper, WebSocketConnectionManager wsManager, INotificationService notificationService)
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;
             _wsManager = wsManager;
+            _notificationService = notificationService;
         }
         public async Task<BugDto> CreateAsync(int projectId, BugCreateDto dto, int userId)
         {
@@ -35,6 +38,10 @@ namespace BRS.BLL.Services.Bugs
 
             await _unitOfWork.Bugs.AddAsync(bug);
             await _unitOfWork.CompleteAsync();
+            await _notificationService.AddAsync(userId,$" You reported Bug #{bug.Id}: {bug.Title}","BugReported",
+            new { bugId = bug.Id, title = bug.Title });
+            await _wsManager.SendMessageAsync($" Bug #{bug.Id} reported by {userId}: {bug.Title}");
+
 
             return _mapper.Map<BugDto>(bug);
         }

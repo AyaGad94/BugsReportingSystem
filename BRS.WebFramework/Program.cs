@@ -76,10 +76,12 @@ namespace BRS.WebFramework
                             "http://localhost:3000",
                             "http://localhost:4200",
                             "http://127.0.0.1:5500",
-                            "http://bds44.runasp.net"
+                            "http://bds44.runasp.net",
+                            "https://bds44.runasp.net"
                     )
                     .AllowAnyHeader()
-                    .AllowAnyMethod();
+                    .AllowAnyMethod()
+                    .AllowCredentials();
                 });
             });
 
@@ -93,6 +95,7 @@ namespace BRS.WebFramework
             {
                 //options.SaveToken = true; // save the token in the request
                 //options.RequireHttpsMetadata = true;
+                options.RequireHttpsMetadata = !builder.Environment.IsDevelopment();
                 options.TokenValidationParameters = new TokenValidationParameters
                 {
 
@@ -225,7 +228,8 @@ namespace BRS.WebFramework
             builder.Services.AddAutoMapper(typeof(BugCommentProfile).Assembly);
             builder.Services.AddAutoMapper(typeof(BugAttachmentProfile).Assembly);
             builder.Services.AddAutoMapper(typeof(DashboardProfile).Assembly);
-
+            builder.Services.AddAutoMapper(typeof(NotificationProfile).Assembly);
+      
             // Register Unit of Work
             builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 
@@ -274,7 +278,7 @@ namespace BRS.WebFramework
             app.UseMiddleware<RequestCultureMiddleware>();
 
             // Use CORS #AG
-            app.UseCors("AllowFrontend");
+            //app.UseCors("AllowFrontend");
 
             // Swagger (enabled in all environments)
             //app.UseSwagger();
@@ -288,12 +292,12 @@ namespace BRS.WebFramework
             //}
 
             // Enable Swagger in all environments
-            app.UseSwagger();
-            app.UseSwaggerUI(c =>
-            {
-                c.SwaggerEndpoint("/swagger/v1/swagger.json", "BRS API v1");
-                //c.RoutePrefix = string.Empty; // Swagger UI opens at root
-            });
+            //app.UseSwagger();
+            //app.UseSwaggerUI(c =>
+            //{
+            //    c.SwaggerEndpoint("/swagger/v1/swagger.json", "BRS API v1");
+            //    //c.RoutePrefix = string.Empty; // Swagger UI opens at root
+            //});
 
             //Solving Deployment Error #AG
             if (app.Environment.IsDevelopment())
@@ -304,7 +308,18 @@ namespace BRS.WebFramework
                 app.UseExceptionHandler("/error");
 
             app.UseHttpsRedirection();
-          
+
+            // Use CORS after HTTPS redirection #AG
+            app.UseCors("AllowFrontend");
+
+            // Enable Swagger in all environments
+            app.UseSwagger();
+            app.UseSwaggerUI(c =>
+            {
+                c.SwaggerEndpoint("/swagger/v1/swagger.json", "BRS API v1");
+                //c.RoutePrefix = string.Empty; // Swagger UI opens at root
+            });
+
             //enable websocket
             var webSocketOptions = new WebSocketOptions
             {
