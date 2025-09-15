@@ -1,8 +1,4 @@
 using AutoMapper;
-using BRS.DAL.Data;
-using BRS.DAL.Interfaces;
-using BRS.DAL.Interfaces.Bugs;
-using BRS.DAL.UnitOfWork;
 using BRS.BLL.Configurations;
 using BRS.BLL.Interfaces;
 using BRS.BLL.Profiles;
@@ -11,24 +7,29 @@ using BRS.BLL.Services.Auth;
 using BRS.BLL.Services.Bugs;
 using BRS.BLL.Services.Notifications;
 using BRS.BLL.Services.Projects;
+using BRS.BLL.Services.Reports;
 using BRS.BLL.Services.Stories;
 using BRS.BLL.Services.Tasks;
 using BRS.BLL.Services.Users;
 using BRS.BLL.Services.WebSockets;
+using BRS.DAL.Data;
+using BRS.DAL.Interfaces;
+using BRS.DAL.Interfaces.Bugs;
+using BRS.DAL.Interfaces.NotificationRepo;
+using BRS.DAL.Repositories.NotificationRepo;
+using BRS.DAL.UnitOfWork;
 using BRS.WebFramework.Middleware;
 using BRS.WebFramework.Swagger;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
-using Microsoft.Extensions.Options;
 using System.Globalization;
 using System.IdentityModel.Tokens.Jwt;
 using System.Net.WebSockets;
 using System.Security.Claims;
-using BRS.DAL.Interfaces.NotificationRepo;
-using BRS.DAL.Repositories.NotificationRepo;
 using System.Text;
 
 namespace BRS.WebFramework
@@ -240,6 +241,8 @@ namespace BRS.WebFramework
             builder.Services.AddScoped<IBugService, BugService>();
             builder.Services.AddScoped<INotificationRepository, NotificationRepository>();
             builder.Services.AddScoped<INotificationService, NotificationService>();
+            builder.Services.AddScoped<PdfReportService>();
+            builder.Services.AddScoped<PdfProjectReportService>();
 
             builder.Services.AddSingleton<ITokenBlacklistService, TokenBlacklistService>();
             builder.Services.AddHostedService<RefreshTokenCleanupService>();

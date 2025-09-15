@@ -585,4 +585,7 @@
 	<data name="NoNotificationsToMarkAsRead" xml:space="preserve">
   <value>لا توجد إشعارات لوضعها كمقروءة.</value>
 </data>
+	<data name="BugsNotFound" xml:space="preserve">
+  <value>لم يتم العثور على بلاغات</value>
+</data>
 </root>

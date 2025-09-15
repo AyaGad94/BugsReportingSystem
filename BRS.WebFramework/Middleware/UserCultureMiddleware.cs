@@ -7,23 +7,6 @@ public class UserCultureMiddleware
 
     public UserCultureMiddleware(RequestDelegate next) => _next = next;
 
-    //public async Task InvokeAsync(HttpContext context)
-    //{
-    //    // Only if authenticated and a lang claim exists
-    //    var user = context.User;
-    //    var claim = user?.FindFirst("lang");
-
-    //    if (user?.Identity?.IsAuthenticated == true && claim is not null)
-    //    {
-    //        var cultureName = NormalizeToCulture(claim.Value);
-    //        var culture = new CultureInfo(cultureName);
-
-    //        CultureInfo.CurrentCulture = culture;
-    //        CultureInfo.CurrentUICulture = culture;
-    //    }
-
-    //    await _next(context);
-    //}
     public async Task InvokeAsync(HttpContext context)
     {
         string? cultureName = null;

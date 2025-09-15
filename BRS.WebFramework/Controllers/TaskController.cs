@@ -63,30 +63,22 @@ namespace BRS.API.Controllers
                 return StatusCode(500, new { message = "An error occurred while processing your request.", details = ex.Message });
             }
         }
-
         // GET: api/task/story/{storyId}
         [HttpGet("story/{storyId}")]
-
         //[Authorize]
-        //public async Task<ActionResult<IEnumerable<TaskDto>>?> GetTasksByStoryId(int storyId)
-        //{
-            //var tasks = await _taskService.GetTasksByStoryIdAsync(storyId);
-
-            //if (tasks == null || !tasks.Any())
-            //{
-            //    return (); ;//NotFound($"No tasks found for storyId {storyId}");
-            //}
-
         public async Task<IActionResult> GetTasksByStoryId(int storyId)
         {
             var tasks = await _taskService.GetTasksByStoryIdAsync(storyId);
 
             if (tasks == null || !tasks.Any())
-                return LocalizedFailure("NoTasksForStory");
+            {
+                //  Return 200 OK with localized message + empty list
+                return LocalizedSuccess("NoTasksForStory", new List<object>());
+            }
 
+            //  Return 200 OK with localized message + tasks
             return LocalizedSuccess("TasksRetrievedByStorySuccess", tasks);
         }
-
         // POST: api/task
         [HttpPost]
         [Authorize(Policy = "AdminOrDeveloper")]

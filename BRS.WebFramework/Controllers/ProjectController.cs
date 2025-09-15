@@ -1,5 +1,6 @@
 using BRS.BLL.DTOs.Project;
 using BRS.BLL.Interfaces;
+using BRS.BLL.Services.Reports;
 using BRS.WebFramework.Resources;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -14,11 +15,12 @@ namespace BRS.WebFramework.Controllers
     public class ProjectController : BaseController
     {
         private readonly IProjectService _projectService;
-
-        public ProjectController(IProjectService projectService, IStringLocalizer<SharedResource> localizer)
+        private readonly PdfProjectReportService _pdfProjectReportService;
+        public ProjectController(IProjectService projectService, PdfProjectReportService pdfProjectReportService, IStringLocalizer<SharedResource> localizer)
             : base(localizer)
         {
             _projectService = projectService;
+            _pdfProjectReportService = pdfProjectReportService;
         }
 
         private int GetCurrentUserId()
@@ -99,6 +101,13 @@ namespace BRS.WebFramework.Controllers
         {
             var deleted = await _projectService.DeleteAsync(id);
             return deleted ? LocalizedSuccess("ProjectDeletedSuccess") : LocalizedFailure("ProjectNotFound");
+        }
+        [HttpGet("export/projects")]
+        public async Task<IActionResult> ExportProjectsReport()
+        {
+            var projects = await _projectService.GetAllAsync();
+            var pdfBytes = _pdfProjectReportService.GenerateProjectsTablePdf(projects.ToList());
+            return File(pdfBytes, "application/pdf", "ProjectsReport.pdf");
         }
     }
 }
