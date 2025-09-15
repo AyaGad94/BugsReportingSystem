@@ -15,8 +15,6 @@ namespace BRS.BLL.Profiles
         {
             CreateMap<Notification, RecentActivityDto>()
                 .ForMember(dest => dest.Message, opt => opt.MapFrom(src => src.Message))
-                .ForMember(dest => dest.DataJson, opt => opt.MapFrom(src => src.DataJson))
-                .ForMember(dest => dest.IsRead, opt => opt.MapFrom(src => src.IsRead))
                 .ForMember(dest => dest.CreatedAt, opt => opt.MapFrom(src => src.CreatedAt));
         }
     }

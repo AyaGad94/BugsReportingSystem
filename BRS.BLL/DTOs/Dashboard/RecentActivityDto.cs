@@ -11,8 +11,6 @@ namespace BRS.BLL.DTOs.Dashboard
         public int Id { get; set; }
         public string Type { get; set; } = string.Empty;
         public string Message { get; set; } = string.Empty;
-        public string? DataJson { get; set; }
         public DateTime CreatedAt { get; set; }
-        public bool IsRead { get; set; }
     }
 }

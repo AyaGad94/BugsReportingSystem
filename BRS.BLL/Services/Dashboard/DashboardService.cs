@@ -38,17 +38,17 @@ namespace BRS.BLL.Services.Dashboard
         public async Task<DashboardSummaryDto> GetSummaryMetricsAsync(int userId, int roleId)
         {
             var summary = new DashboardSummaryDto();
-            if (roleId == 1) // Admin
+            if (roleId == 1)
             {
                 var allProjects = await _unitOfWork.Projects.GetAllAsync();
                 summary.TotalProjects = allProjects.Count();
 
                 var allTasks = await _unitOfWork.Tasks.GetAllAsync();
-                summary.TasksOverdue = allTasks.Count(t => t.DurationDate < DateTime.UtcNow);
+                summary.TasksOverdue = allTasks.Count(t => !IsDoneTaskStatus(t.StatusId) && !IsInReviewTaskStatus(t.StatusId));
                 //1 -> "To Do", 2 -> "In Progress", 3 -> "In Review", 4 -> "Done"
 
                 var allBugs = await _unitOfWork.Bugs.GetAllAsync();
-                summary.BugsOverdue = allBugs.Count(b => b.CreatedAt.AddDays(7) < DateTime.UtcNow && !IsClosedStatus(b.StatusId));
+                summary.BugsOverdue = allBugs.Count(b => !IsClosedStatus(b.StatusId));
                 // Assuming bugs should be resolved within 7 days
                 // 1 -> "ToDo", 2 -> "In Review", 3 -> "Done"
 
@@ -122,7 +122,7 @@ namespace BRS.BLL.Services.Dashboard
                 var bugs = await _unitOfWork.Bugs.FindAsync(b =>
                     b.ProjectId == project.Id && !b.IsDeleted);
 
-                var completedTasks = tasks.Count(t => IsCompletedTaskStatus(t.StatusId));
+                var completedTasks = tasks.Count(t => IsDoneTaskStatus(t.StatusId));
                 var totalTasks = tasks.Count();
                 var openBugs = bugs.Count(b => !IsClosedStatus(b.StatusId));
                 var closedBugs = bugs.Count(b => IsClosedStatus(b.StatusId));
@@ -171,7 +171,7 @@ namespace BRS.BLL.Services.Dashboard
                 var bugs = await _unitOfWork.Bugs.FindAsync(b =>
                     b.ProjectId == project.Id && !b.IsDeleted);
 
-                var completedTasks = tasks.Count(t => IsCompletedTaskStatus(t.StatusId));
+                var completedTasks = tasks.Count(t => IsDoneTaskStatus(t.StatusId));
                 var totalTasks = tasks.Count();
                 var closedBugs = bugs.Count(b => IsClosedStatus(b.StatusId));
                 var totalBugs = bugs.Count();
@@ -297,7 +297,6 @@ namespace BRS.BLL.Services.Dashboard
         {
             try
             {
-                // Based on the WorkItemStatus enum or Taskstatus entity
                 switch (statusId)
                 {
                     case 1: return "To Do";
@@ -341,11 +340,14 @@ namespace BRS.BLL.Services.Dashboard
                 .FirstOrDefaultAsync(b => b.Id == bugId);
             return bug?.Project?.Name ?? "Unknown";
         }
-        private bool IsCompletedTaskStatus(int statusId)
+        private bool IsDoneTaskStatus(int statusId)
         {
             return statusId == 4;
         }
-
+        private bool IsInReviewTaskStatus(int statusId)
+        {
+            return statusId == 3;
+        }
         private bool IsClosedStatus(int statusId)
         {
             return statusId == 3;

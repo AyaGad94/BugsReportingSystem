@@ -9,6 +9,7 @@ using BRS.BLL.Profiles;
 using BRS.BLL.Services;
 using BRS.BLL.Services.Auth;
 using BRS.BLL.Services.Bugs;
+using BRS.BLL.Services.Dashboard;
 using BRS.BLL.Services.Notifications;
 using BRS.BLL.Services.Projects;
 using BRS.BLL.Services.Stories;
@@ -223,7 +224,8 @@ namespace BRS.WebFramework
             builder.Services.AddAutoMapper(typeof(BugHistoryProfile).Assembly);
             builder.Services.AddAutoMapper(typeof(BugCommentProfile).Assembly);
             builder.Services.AddAutoMapper(typeof(BugAttachmentProfile).Assembly);
-            
+            builder.Services.AddAutoMapper(typeof(DashboardProfile).Assembly);
+
             // Register Unit of Work
             builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 
@@ -244,6 +246,7 @@ namespace BRS.WebFramework
             builder.Services.AddScoped<IBugService, BugService>();
             builder.Services.AddScoped<INotificationRepository, NotificationRepository>();
             builder.Services.AddScoped<INotificationService, NotificationService>();
+            builder.Services.AddScoped<IDashboardService, DashboardService>();
 
 
             builder.Services.AddSingleton<ITokenBlacklistService, TokenBlacklistService>();
