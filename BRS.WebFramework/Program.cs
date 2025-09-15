@@ -54,7 +54,7 @@ namespace BRS.WebFramework
             builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
             builder.Services.AddControllers();
             builder.Services.AddSingleton<WebSocketConnectionManager>();
-            
+
             // Add CORS #AH
             //builder.Services.AddCors(options =>
             //{
@@ -71,13 +71,14 @@ namespace BRS.WebFramework
             {
                 options.AddPolicy("AllowFrontend", policy =>
                 {
-                    policy.WithOrigins(
-                            "http://localhost:3000",
-                            "http://localhost:4200",
-                            "http://127.0.0.1:5500",
-                            "http://bds44.runasp.net",
-                            "https://bds44.runasp.net"
-                    )
+                    //policy.WithOrigins(
+                    //        "http://localhost:3000",
+                    //        "http://localhost:4200",
+                    //        "http://127.0.0.1:5500",
+                    //        "http://bds44.runasp.net",
+                    //        "https://bds44.runasp.net"
+                    //)
+                    policy.AllowAnyOrigin()
                     .AllowAnyHeader()
                     .AllowAnyMethod()
                     .AllowCredentials();
