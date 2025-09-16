@@ -38,7 +38,7 @@ namespace BRS.BLL.Services.Auth
 
                 var user = _mapper.Map<User>(registerDto);
                 user.Password = HashPassword(registerDto.Password);
-                
+
                 // Get the default "User" role dynamically instead of hardcoding ID
                 var defaultRole = await _unitOfWork.Roles.GetByTypeAsync("Developer");
                 if (defaultRole == null)
@@ -84,18 +84,16 @@ namespace BRS.BLL.Services.Auth
             {
                 await _unitOfWork.BeginTransactionAsync();
                 var user = await _unitOfWork.Users.GetByIdAsync(id);
-                if (user == null )
+                if (user == null)
                 {
                     await _unitOfWork.RollbackTransactionAsync();
                     throw new KeyNotFoundException("User not found.");
-                    //return false; // User not found
                 }
                 // Verify current password
                 if (!VerifyPasswordHash(changePasswordDto.OldPassword, user.Password))
                 {
                     await _unitOfWork.RollbackTransactionAsync();
                     throw new UnauthorizedAccessException("Current password is incorrect.");
-                    //return false; // Current password is incorrect
                 }
                 // Hash the new password and update
                 user.Password = HashPassword(changePasswordDto.NewPassword);
@@ -131,14 +129,16 @@ namespace BRS.BLL.Services.Auth
             SecurityKey securityKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_configuration["Jwt:SecretKey"]));
             SigningCredentials signingCredentials = new SigningCredentials(securityKey, SecurityAlgorithms.HmacSha256);
 
+            // Determine user language (fallback to "en")
+            var lang = string.IsNullOrWhiteSpace(user.PreferredLanguage) ? "en" : user.PreferredLanguage;
+
             var claims = new[]
             {
                 new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
                 new Claim(ClaimTypes.Email, user.Email),
                 new Claim(ClaimTypes.Role, user.RoleId.ToString()),
-                new Claim("token_version", user.TokenVersion.ToString())
-                //new Claim(ClaimTypes.Role, user.Role.Type)
-                //new Claim("RoleId", user.RoleId.ToString())
+                new Claim("token_version", user.TokenVersion.ToString()),
+                new Claim("lang", lang) // user language claim
             };
 
             JwtSecurityToken token = new JwtSecurityToken(

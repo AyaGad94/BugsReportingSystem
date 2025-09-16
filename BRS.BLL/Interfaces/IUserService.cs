@@ -18,5 +18,6 @@ namespace BRS.BLL.Interfaces
 
         Task<bool> DeleteUserAsync(int id);
         Task<bool> ChangeUserRoleAsync(int userId, int newRoleId);
+        Task<bool> UpdatePreferredLanguageAsync(int userId, string lang);
     }
 }

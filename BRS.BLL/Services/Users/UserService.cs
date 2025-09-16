@@ -136,7 +136,16 @@ namespace BRS.BLL.Services.Users
             return success;
 
         }
+        public async Task<bool> UpdatePreferredLanguageAsync(int userId, string lang)
+        {
+            var user = await _unitOfWork.Users.GetByIdAsync(userId);
+            if (user == null) return false;
 
+            user.PreferredLanguage = lang;
+            _unitOfWork.Users.UpdateAsync(user);
+
+            return await _unitOfWork.CompleteAsync() > 0;
+        }
         //public async Task<IEnumerable<UserDto>> GetUsersByRoleAsync(int roleId)
         //{
         //    var users = await _unitOfWork.Users.GetUsersByRoleAsync(roleId);

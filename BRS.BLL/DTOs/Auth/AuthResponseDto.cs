@@ -16,5 +16,7 @@ namespace BRS.BLL.DTOs.Auth
         public string UserName { get; set; } = null!;
         public int Role_Id { get; set; }
         public DateTime ExpiresAt { get; set; }
-    }
+        public string PreferredLang { get; set; } = "en";
+    
+}
 }

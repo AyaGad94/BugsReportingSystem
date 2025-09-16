@@ -21,21 +21,22 @@ namespace BRS.WebFramework.Controllers
         {
             _service = service;
         }
-
-        [HttpPost("{id}/upvote")]
-        public async Task<IActionResult> Upvote(int id, [FromQuery] int userId)
+        [HttpPost("upvote")]
+        public async Task<IActionResult> Upvote([FromBody] VoteRequestDto request)
         {
-            var success = await _service.VoteAsync(id, userId, true);
+            var success = await _service.VoteAsync(request.Id, request.UserId, true);
+
             if (!success)
                 return LocalizedFailure("CommentNotFound");
 
             return LocalizedSuccess("CommentUpvotedSuccess");
         }
 
-        [HttpPost("{id}/downvote")]
-        public async Task<IActionResult> Downvote(int id, [FromQuery] int userId)
+        [HttpPost("downvote")]
+        public async Task<IActionResult> Downvote([FromBody] VoteRequestDto request)
         {
-            var success = await _service.VoteAsync(id, userId, false);
+            var success = await _service.VoteAsync(request.Id, request.UserId, false);
+
             if (!success)
                 return LocalizedFailure("CommentNotFound");
 
@@ -92,13 +93,6 @@ namespace BRS.WebFramework.Controllers
                 return LocalizedResponse<object>(null, "ReplyDepthNotAllowed", "ReplyDepthNotAllowed");
             }
           }
-
-        // public async Task<IActionResult> Update(int id, [FromBody] CreateBugCommentDto dto)
-        // {
-        //     var updated = await _service.UpdateAsync(id, dto);
-        //     if (!updated) return NotFound();
-        //     return Ok(new { message = $"Bug Comment with ID {id} has been updated successfully" });
-        // }
 
         [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(int id)

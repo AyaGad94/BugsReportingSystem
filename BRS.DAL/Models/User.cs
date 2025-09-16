@@ -41,6 +41,6 @@ namespace BRS.DAL.Models
         [Column("user_id")]   // Map Id -> user_id
         public new int Id { get; set; }
 
-
+        public string PreferredLanguage { get; set; } = "en";
     }
 }

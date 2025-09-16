@@ -2,6 +2,7 @@ using AutoMapper;
 using BRS.DAL.Data;
 using BRS.DAL.Interfaces;
 using BRS.DAL.Interfaces.Bugs;
+using BRS.DAL.Interfaces.NotificationRepo;
 using BRS.DAL.UnitOfWork;
 using BRS.BLL.Configurations;
 using BRS.BLL.Interfaces;
@@ -12,6 +13,7 @@ using BRS.BLL.Services.Bugs;
 using BRS.BLL.Services.Dashboard;
 using BRS.BLL.Services.Notifications;
 using BRS.BLL.Services.Projects;
+using BRS.BLL.Services.Reports;
 using BRS.BLL.Services.Stories;
 using BRS.BLL.Services.Tasks;
 using BRS.BLL.Services.Users;
@@ -21,14 +23,13 @@ using BRS.WebFramework.Swagger;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using System.Globalization;
 using System.IdentityModel.Tokens.Jwt;
 using System.Net.WebSockets;
 using System.Security.Claims;
-using BRS.DAL.Interfaces.NotificationRepo;
-using BRS.DAL.Repositories.NotificationRepo;
 using System.Text;
 
 namespace BRS.WebFramework
@@ -53,19 +54,27 @@ namespace BRS.WebFramework
 
             // Localization
             builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
+            
+            // Supported cultures
+            var supportedCultures = new[] { "en", "ar-EG" }
+                .Select(c => new CultureInfo(c))
+                .ToList();
+
+            builder.Services.Configure<RequestLocalizationOptions>(o =>
+            {
+                o.DefaultRequestCulture = new RequestCulture("en");
+                o.SupportedCultures = supportedCultures;
+                o.SupportedUICultures = supportedCultures;
+
+                // fallback when user not logged in
+                o.RequestCultureProviders = new IRequestCultureProvider[]
+                {
+                    new QueryStringRequestCultureProvider(),
+                    new AcceptLanguageHeaderRequestCultureProvider()
+                };
+            });
             builder.Services.AddControllers();
             builder.Services.AddSingleton<WebSocketConnectionManager>();
-
-            // Add CORS #AH
-            //builder.Services.AddCors(options =>
-            //{
-            //    options.AddPolicy("AllowAll", policy =>
-            //    {
-            //        policy.AllowAnyOrigin()
-            //              .AllowAnyMethod()
-            //              .AllowAnyHeader();
-            //    });
-            //});
 
             // Add CORS: allow frontend domains #AG
             builder.Services.AddCors(options =>
@@ -249,9 +258,11 @@ namespace BRS.WebFramework
             builder.Services.AddScoped<IBugAttachmentService, BugAttachmentService>();
             builder.Services.AddScoped<IBugCommentService, BugCommentService>();
             builder.Services.AddScoped<IBugService, BugService>();
-            builder.Services.AddScoped<INotificationRepository, NotificationRepository>();
             builder.Services.AddScoped<INotificationService, NotificationService>();
             builder.Services.AddScoped<IDashboardService, DashboardService>();
+
+            builder.Services.AddScoped<PdfReportService>();
+            builder.Services.AddScoped<PdfProjectReportService>();
 
 
             builder.Services.AddSingleton<ITokenBlacklistService, TokenBlacklistService>();
@@ -263,23 +274,7 @@ namespace BRS.WebFramework
 
             var app = builder.Build();
 
-            // Supported cultures
-            var supportedCultures = new[] { new CultureInfo("en"), new CultureInfo("ar") };
-
-            // Global request localization
-            var localizationOptions = new RequestLocalizationOptions
-            {
-                DefaultRequestCulture = new RequestCulture("en"),
-                SupportedCultures = supportedCultures,
-                SupportedUICultures = supportedCultures
-            };
-            app.UseRequestLocalization(localizationOptions);
-
-            // Custom middleware to handle ?lang=ar query string
-            app.UseMiddleware<RequestCultureMiddleware>();
-
-            // Use CORS #AG
-            //app.UseCors("AllowFrontend");
+            app.UseRequestLocalization(app.Services.GetRequiredService<IOptions<RequestLocalizationOptions>>().Value);
 
             // Swagger (enabled in all environments)
             //app.UseSwagger();
@@ -306,11 +301,13 @@ namespace BRS.WebFramework
                 app.UseDeveloperExceptionPage(); // show full error
             }
             else
+            {
                 app.UseExceptionHandler("/error");
+            }
 
             app.UseHttpsRedirection();
 
-            // Use CORS after HTTPS redirection #AG
+            // Use CORS after HTTPS redirection
             app.UseCors("AllowFrontend");
 
             // Enable Swagger in all environments
@@ -335,6 +332,8 @@ namespace BRS.WebFramework
             app.UseRouting();
 
             app.UseAuthentication(); // need to check JWT token
+
+            app.UseMiddleware<UserCultureMiddleware>(); // < NEW: user language from claims
 
             app.UseAuthorization();
 

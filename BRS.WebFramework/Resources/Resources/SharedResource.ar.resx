@@ -558,5 +558,34 @@
 	<data name="UserDeletedSuccess" xml:space="preserve">
 		<value>تم حذف المستخدم بنجاح</value>
 	</data>
-
+	<data name="TaskHistoryNotFound" xml:space="preserve">
+  <value>لا يوجد سجل للمهام.</value>
+</data>
+	<data name="TaskHistoryRetrieved" xml:space="preserve">
+  <value>تم جلب سجل المهام بنجاح.</value>
+</data>
+	<data name="UnauthorizedUser" xml:space="preserve">
+  <value>غير قادر على الحصول على معرف المستخدم الحالي.</value>
+</data>
+	<data name="NotificationsRetrieved" xml:space="preserve">
+  <value>تم جلب الإشعارات بنجاح.</value>
+</data>
+	<data name="UnreadNotificationsCount" xml:space="preserve">
+  <value>تم جلب عدد الإشعارات غير المقروءة.</value>
+</data>
+	<data name="NotificationNotFound" xml:space="preserve">
+  <value>الإشعار غير موجود.</value>
+</data>
+	<data name="NotificationMarkedAsRead" xml:space="preserve">
+  <value>تم وضع الإشعار كمقروء بنجاح.</value>
+</data>
+	<data name="AllNotificationsMarkedAsRead" xml:space="preserve">
+  <value>تم وضع جميع الإشعارات كمقروءة بنجاح.</value>
+</data>
+	<data name="NoNotificationsToMarkAsRead" xml:space="preserve">
+  <value>لا توجد إشعارات لوضعها كمقروءة.</value>
+</data>
+	<data name="BugsNotFound" xml:space="preserve">
+  <value>لم يتم العثور على بلاغات</value>
+</data>
 </root>

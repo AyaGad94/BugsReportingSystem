@@ -30,11 +30,13 @@ namespace BRS.WebFramework.Controllers
     public class BugsController : BaseController
     {
         private readonly IBugService _bugService;
+        private readonly PdfReportService _pdfReportService;
 
-        public BugsController(IBugService bugService, IStringLocalizer<SharedResource> localizer)
-             : base(localizer)
+      
+        public BugsController(IBugService bugService,PdfReportService pdfReportService,IStringLocalizer<SharedResource> localizer) : base(localizer)
         {
             _bugService = bugService;
+            _pdfReportService = pdfReportService;
         }
 
         // POST /api/projects/{projectId}/bugs
@@ -79,7 +81,6 @@ namespace BRS.WebFramework.Controllers
             var bugs = await _bugService.GetAllAsync();
             return LocalizedResponse(bugs, "BugsFetchedSuccess", "BugsNotFound");
         }
-
         // GET /api/bugs/story/{storyId}
         [HttpGet("story/{storyId}")]
         public async Task<IActionResult> GetBugsByStoryId(int storyId)
@@ -87,15 +88,39 @@ namespace BRS.WebFramework.Controllers
             try
             {
                 var result = await _bugService.GetByStoryIdAsync(storyId);
-                return LocalizedResponse(result, "BugsFetchedSuccess", "BugsNotFound");
+
+                if (result == null || !result.Any())
+                {
+                    // Always return 200 with null data
+                    return Ok(new
+                    {
+                        data = (object?)null,
+                        message = _localizer["BugsNotFound"].Value
+                    });
+                }
+
+                return Ok(new
+                {
+                    data = result,
+                    message = _localizer["BugsFetchedSuccess"].Value
+                });
             }
             catch (InvalidOperationException ex)
             {
-                return LocalizedResponse<object?>(null, "InvalidOperation", "InvalidOperation", ex.Message);
+                return Ok(new
+                {
+                    data = (object?)null,
+                    message = _localizer["InvalidOperation"].Value,
+                    details = ex.Message
+                });
             }
             catch (KeyNotFoundException)
             {
-                return LocalizedResponse<object?>(null, "BugsNotFound", "BugsNotFound");
+                return Ok(new
+                {
+                    data = (object?)null,
+                    message = _localizer["BugsNotFound"].Value
+                });
             }
         }
 
@@ -108,5 +133,14 @@ namespace BRS.WebFramework.Controllers
             return LocalizedResponse(result, "BugDeletedSuccess", "BugNotFound");
 
         }
+        [HttpGet("export/bugs")]
+        public async Task<IActionResult> ExportBugsReport()
+        {
+            var bugs = await _bugService.GetAllAsync();
+            var pdfBytes = _pdfReportService.GenerateBugsTablePdf(bugs.ToList());
+            return File(pdfBytes, "application/pdf", "BugsReport.pdf");
+        }
+
+
     }
 }
