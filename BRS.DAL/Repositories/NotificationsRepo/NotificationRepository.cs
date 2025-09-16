@@ -9,16 +9,22 @@ namespace BRS.DAL.Repositories.NotificationRepo
     {
         public NotificationRepository(BRSDbContext context) : base(context) { }
 
-        public async Task<IEnumerable<Notification>> GetByUserIdAsync(int userId, int skip = 0, int take = 50)
+        public async Task<IEnumerable<Notification>> GetByUserIdAsync(int userId, int skip = 0, int take = 50, bool? isRead = null)
         {
-            return await _context.Notifications
-                .Where(n => n.UserId == userId)
+            var query = _context.Set<Notification>().Where(n => n.UserId == userId);
+
+            if (isRead.HasValue)
+                query = query.Where(n => n.IsRead == isRead.Value);
+
+            return await query
                 .OrderByDescending(n => n.CreatedAt)
                 .Skip(skip)
                 .Take(take)
                 .AsNoTracking()
                 .ToListAsync();
         }
+
+
 
         public async Task<int> GetUnreadCountAsync(int userId)
         {

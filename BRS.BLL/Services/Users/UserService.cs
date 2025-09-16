@@ -4,6 +4,7 @@ using BRS.DAL.Interfaces;
 using BRS.DAL.Models;
 using BRS.BLL.Interfaces;
 using BRS.BLL.Services.WebSockets;
+using BRS.BLL.Services.Notifications;
 
 namespace BRS.BLL.Services.Users
 {
@@ -12,12 +13,14 @@ namespace BRS.BLL.Services.Users
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
         private readonly WebSocketConnectionManager _wsManager;
+        private readonly INotificationService _notificationService;
 
-        public UserService(IUnitOfWork unitOfWork, IMapper mapper, WebSocketConnectionManager wsManager)
+        public UserService(IUnitOfWork unitOfWork, IMapper mapper, WebSocketConnectionManager wsManager, INotificationService notificationService)
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;
             _wsManager = wsManager;
+            _notificationService = notificationService;
         }
 
         public async Task<IEnumerable<UserDto>> GetAllUsersAsync()
@@ -72,6 +75,20 @@ namespace BRS.BLL.Services.Users
 
             _unitOfWork.Users.UpdateAsync(existingUser);
             var success = await _unitOfWork.CompleteAsync() > 0;
+
+            if (success)
+            {
+                var message = $" Your profile was updated.";
+                await _notificationService.AddAsync(
+                    existingUser.Id,
+                    message,
+                    "ProfileUpdated",
+                    new { userId = existingUser.Id, username = existingUser.Username }
+                );
+
+                await _wsManager.SendMessageAsync(message); 
+            }
+
 
             if (success)
             {
