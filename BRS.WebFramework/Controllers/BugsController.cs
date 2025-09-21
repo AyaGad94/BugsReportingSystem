@@ -81,6 +81,7 @@ namespace BRS.WebFramework.Controllers
             var bugs = await _bugService.GetAllAsync();
             return LocalizedResponse(bugs, "BugsFetchedSuccess", "BugsNotFound");
         }
+
         // GET /api/bugs/story/{storyId}
         [HttpGet("story/{storyId}")]
         public async Task<IActionResult> GetBugsByStoryId(int storyId)
@@ -91,10 +92,10 @@ namespace BRS.WebFramework.Controllers
 
                 if (result == null || !result.Any())
                 {
-                    // Always return 200 with null data
+                    // Always return 200 with empty array
                     return Ok(new
                     {
-                        data = (object?)null,
+                        data = Array.Empty<object>(),
                         message = _localizer["BugsNotFound"].Value
                     });
                 }
@@ -109,7 +110,7 @@ namespace BRS.WebFramework.Controllers
             {
                 return Ok(new
                 {
-                    data = (object?)null,
+                    data = Array.Empty<object>(),
                     message = _localizer["InvalidOperation"].Value,
                     details = ex.Message
                 });
@@ -118,7 +119,7 @@ namespace BRS.WebFramework.Controllers
             {
                 return Ok(new
                 {
-                    data = (object?)null,
+                    data = Array.Empty<object>(),
                     message = _localizer["BugsNotFound"].Value
                 });
             }

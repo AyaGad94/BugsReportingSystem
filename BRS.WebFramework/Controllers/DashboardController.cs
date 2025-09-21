@@ -42,15 +42,11 @@ namespace BRS.WebFramework.Controllers
                 var (userId, userRole) = await GetUserInfo();
                 var dashboardData = await _dashboardService.GetDashboardDataAsync(userId, userRole);
 
-                return LocalizedSuccess("DashboardDataRetrievedSuccess", dashboardData);
+                return LocalizedResponse(dashboardData, "DashboardDataRetrievedSuccess", "DashboardDataRetrievalFailed");
             }
             catch (UnauthorizedAccessException)
             {
                 return LocalizedFailure("Unauthorized");
-            }
-            catch (Exception ex)
-            {
-                return LocalizedFailure("DashboardDataRetrievalFailed", ex.Message);
             }
         }
 
@@ -59,24 +55,14 @@ namespace BRS.WebFramework.Controllers
         /// - Admin: all projects, all overdue tasks/bugs
         /// - Developer/Tester: assigned projects, own overdue tasks/bugs
         /// </summary>
+  
         [HttpGet("summary")]
         public async Task<IActionResult> GetSummaryMetrics()
         {
-            try
-            {
-                var (userId, userRole) = await GetUserInfo();
-                var summary = await _dashboardService.GetSummaryMetricsAsync(userId, userRole);
+            var (userId, userRole) = await GetUserInfo();
+            var summary = await _dashboardService.GetSummaryMetricsAsync(userId, userRole);
 
-                return LocalizedSuccess("SummaryMetricsRetrievedSuccess", summary);
-            }
-            catch (UnauthorizedAccessException)
-            {
-                return LocalizedFailure("Unauthorized");
-            }
-            catch (Exception ex)
-            {
-                return LocalizedFailure("SummaryMetricsRetrievalFailed", ex.Message);
-            }
+            return LocalizedResponse(summary, "SummaryMetricsRetrievedSuccess", "SummaryMetricsRetrievalFailed");
         }
 
         /// <summary>

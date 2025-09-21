@@ -28,7 +28,16 @@ namespace BRS.BLL.Services.Auth
             _unitOfWork = unitOfWork;
             _mapper = mapper;
         }
+        public async Task UpdatePreferredLanguageAsync(int userId, string lang)
+        {
+            var user = await _unitOfWork.Users.GetByIdAsync(userId);
+            if (user == null)
+                throw new Exception("User not found");
 
+            user.PreferredLanguage = lang;
+            _unitOfWork.Users.Update(user);
+            await _unitOfWork.CompleteAsync();
+        }
         ///*** Authentication ***///
         public async Task<User> RegisterUserAsync(RegisterDto registerDto)
         {

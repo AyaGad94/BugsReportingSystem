@@ -27,25 +27,67 @@ namespace BRS.WebFramework.Controllers
         public async Task<IActionResult> GetAll()
         {
             var attachments = await _service.GetAllAsync();
-            return LocalizedResponse(attachments, "BugAttachmentsFetchedSuccess", "BugAttachmentsNotFound");
+
+            if (attachments == null || !attachments.Any())
+            {
+                // Return 200 with empty list + "not found" message
+                return Ok(new
+                {
+                    data = new List<object>(),
+                    message = _localizer["BugAttachmentsNotFound"]
+                });
+            }
+
+            return Ok(new
+            {
+                data = attachments,
+                message = _localizer["BugAttachmentsFetchedSuccess"]
+            });
         }
 
         [HttpGet("{id}")]
         [Authorize(Policy = "AdminOnly")]
+  
+       
         public async Task<IActionResult> GetById(int id)
         {
             var attachment = await _service.GetByIdAsync(id);
-            if (attachment == null)
-                return LocalizedResponse<BugAttachmentDto?>(null, "BugAttachmentNotFound", "BugAttachmentNotFound");
 
-            return LocalizedResponse(attachment, "BugAttachmentFetchedSuccess", "BugAttachmentNotFound");
+            if (attachment == null)
+            {
+                return Ok(new
+                {
+                    data = (object?)null,
+                    message = _localizer["BugAttachmentNotFound"]
+                });
+            }
+
+            return Ok(new
+            {
+                data = attachment,
+                message = _localizer["BugAttachmentFetchedSuccess"]
+            });
         }
 
         [HttpGet("bug/{bugId}")]
         public async Task<IActionResult> GetByBugId(int bugId)
         {
             var attachments = await _service.GetByBugIdAsync(bugId);
-            return LocalizedResponse(attachments, "BugAttachmentsFetchedSuccess", "BugAttachmentsNotFound");
+
+            if (attachments == null || !attachments.Any())
+            {
+                return Ok(new
+                {
+                    data = new List<object>(),
+                    message = _localizer["BugAttachmentsNotFound"]
+                });
+            }
+
+            return Ok(new
+            {
+                data = attachments,
+                message = _localizer["BugAttachmentsFetchedSuccess"]
+            });
         }
 
         [HttpPost]
