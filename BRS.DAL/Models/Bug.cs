@@ -9,7 +9,8 @@ namespace BRS.DAL.Models
        public int? ProjectId { get; set; }   
         public Project? Project { get; set; }
         public int ReportedBy { get; set; }
-        public int AssignedTo { get; set; }
+  
+        public int? AssignedTo { get; set; }
         public int StatusId { get; set; }
         public int SeverityId { get; set; }
         public int PriorityId { get; set; }
