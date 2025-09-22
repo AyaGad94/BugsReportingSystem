@@ -588,4 +588,55 @@
 	<data name="BugsNotFound" xml:space="preserve">
   <value>لم يتم العثور على بلاغات</value>
 </data>
+	<data name="DashboardDataRetrievedSuccess" xml:space="preserve">
+  <value>تم جلب بيانات لوحة التحكم بنجاح</value>
+</data>
+	<data name="DashboardDataRetrievalFailed" xml:space="preserve">
+  <value>فشل في جلب بيانات لوحة التحكم</value>
+</data>
+	<data name="SummaryMetricsRetrievedSuccess" xml:space="preserve">
+  <value>تم جلب ملخص المؤشرات بنجاح</value>
+</data>
+	<data name="SummaryMetricsRetrievalFailed" xml:space="preserve">
+  <value>فشل في جلب ملخص المؤشرات</value>
+</data>
+	<data name="ProjectOverviewsRetrievedSuccess" xml:space="preserve">
+  <value>تم جلب نظرة عامة على المشاريع بنجاح</value>
+</data>
+	<data name="ProjectOverviewsRetrievalFailed" xml:space="preserve">
+  <value>فشل في جلب نظرة عامة على المشاريع</value>
+</data>
+	<data name="ProjectProgressRetrievedSuccess" xml:space="preserve">
+  <value>تم جلب تقدم المشروع بنجاح</value>
+</data>
+	<data name="ProjectProgressRetrievalFailed" xml:space="preserve">
+  <value>فشل في جلب تقدم المشروع</value>
+</data>
+	<data name="RecentActivitiesRetrievedSuccess" xml:space="preserve">
+  <value>تم جلب الأنشطة الأخيرة بنجاح</value>
+</data>
+	<data name="RecentActivitiesRetrievalFailed" xml:space="preserve">
+  <value>فشل في جلب الأنشطة الأخيرة</value>
+</data>
+	<data name="MyProjectsRetrievedSuccess" xml:space="preserve">
+  <value>تم جلب مشاريعي بنجاح</value>
+</data>
+	<data name="MyProjectsRetrievalFailed" xml:space="preserve">
+  <value>فشل في جلب مشاريعي</value>
+</data>
+	<data name="SearchResultsRetrievedSuccess" xml:space="preserve">
+  <value>تم جلب نتائج البحث بنجاح</value>
+</data>
+	<data name="SearchFailed" xml:space="preserve">
+  <value>فشل البحث</value>
+</data>
+	<data name="Unauthorized" xml:space="preserve">
+  <value>المستخدم غير مصرح</value>
+</data>
+	<data name="NotificationsRetrievedSuccess" xml:space="preserve">
+  <value>تم جلب الإشعارات بنجاح</value>
+</data>
+	<data name="NotificationsRetrievedFailed" xml:space="preserve">
+  <value>فشل في جلب الإشعارات</value>
+</data>
 </root>

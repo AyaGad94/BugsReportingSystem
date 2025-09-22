@@ -10,6 +10,7 @@ namespace BRS.DAL.Interfaces.Users
 {
     public interface IUserRepository : IGenericRepository<User>
     {
+        void Update(User user);
         Task<User?> GetByUsernameAsync(string username);
         Task<User?> GetByEmailAsync(string email);
         Task<bool> IsEmailExistsAsync(string email);

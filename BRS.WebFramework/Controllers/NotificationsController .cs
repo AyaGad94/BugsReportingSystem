@@ -29,6 +29,24 @@ namespace BRS.WebFramework.Controllers
             throw new UnauthorizedAccessException(_localizer["UnauthorizedUser"]);
         }
 
+        //[HttpGet("mine")]
+        //public async Task<IActionResult> GetMine([FromQuery] int page = 1, [FromQuery] int pageSize = 20, [FromQuery] bool? isRead = null)
+        //{
+        //    try
+        //    {
+        //        var userId = GetCurrentUserId();
+        //        var items = await _service.GetForUserAsync(userId, page, pageSize, isRead);
+        //        return Ok(new
+        //        {
+        //            message = _localizer["NotificationsRetrieved"],
+        //            data = items
+        //        });
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        return BadRequest(ex.Message);
+        //    }
+        //}
         [HttpGet("mine")]
         public async Task<IActionResult> GetMine([FromQuery] int page = 1, [FromQuery] int pageSize = 20, [FromQuery] bool? isRead = null)
         {
@@ -36,15 +54,16 @@ namespace BRS.WebFramework.Controllers
             {
                 var userId = GetCurrentUserId();
                 var items = await _service.GetForUserAsync(userId, page, pageSize, isRead);
+
                 return Ok(new
                 {
                     message = _localizer["NotificationsRetrieved"],
                     data = items
                 });
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                return BadRequest(ex.Message);
+                return BadRequest(new { message = _localizer["NotificationsRetrievedFailed"] });
             }
         }
 

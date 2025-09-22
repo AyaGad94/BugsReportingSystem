@@ -16,6 +16,10 @@ namespace BRS.DAL.Repositories.Users
         //        .Include(u => u.Role)
         //        .FirstOrDefaultAsync(u => u.Id == (int)id && !u.IsDeleted);
         //}
+        public void Update(User user)
+        {
+            _context.Users.Update(user);
+        }
         public async Task<User?> GetByEmailAsync(string email)
         {
             return await _context.Users

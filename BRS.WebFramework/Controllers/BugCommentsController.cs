@@ -47,7 +47,21 @@ namespace BRS.WebFramework.Controllers
         public async Task<IActionResult> GetThreadedByBugId(int bugId)
         {
             var comments = await _service.GetThreadedCommentsByBugIdAsync(bugId);
-            return LocalizedResponse(comments, "CommentsFetchedSuccess", "CommentsNotFound");
+
+            if (comments == null || !comments.Any())
+            {
+                return Ok(new
+                {
+                    data = Array.Empty<object>(),
+                    message = _localizer["CommentsNotFound"].Value
+                });
+            }
+
+            return Ok(new
+            {
+                data = comments,
+                message = _localizer["CommentsFetchedSuccess"].Value
+            });
         }
 
         [HttpGet("{id}")]

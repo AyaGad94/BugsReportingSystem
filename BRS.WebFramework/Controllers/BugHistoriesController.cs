@@ -37,11 +37,26 @@ namespace BRS.WebFramework.Controllers
             return LocalizedResponse(result, "BugHistoryFetchedSuccess", "BugHistoryNotFound");
         }
 
+       
         [HttpGet("ByBug/{bugId}")]
         public async Task<IActionResult> GetByBugId(int bugId)
         {
             var result = await _service.GetByBugIdAsync(bugId);
-            return LocalizedResponse(result, "BugHistoriesFetchedSuccess", "BugHistoriesNotFound");
+
+            if (result == null || !result.Any())
+            {
+                return Ok(new
+                {
+                    data = Array.Empty<object>(),
+                    message = _localizer["BugHistoriesNotFound"].Value
+                });
+            }
+
+            return Ok(new
+            {
+                data = result,
+                message = _localizer["BugHistoriesFetchedSuccess"].Value
+            });
         }
 
         [HttpPost]

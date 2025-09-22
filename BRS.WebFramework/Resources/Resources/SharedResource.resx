@@ -618,4 +618,61 @@
 	<data name="NoNotificationsToMarkAsRead" xml:space="preserve">
   <value>No notifications to mark as read.</value>
 </data>
+	<data name="DashboardDataRetrievedSuccess" xml:space="preserve">
+  <value>Dashboard data retrieved successfully</value>
+</data>
+	<data name="DashboardDataRetrievalFailed" xml:space="preserve">
+  <value>Failed to retrieve dashboard data</value>
+</data>
+	<data name="SummaryMetricsRetrievedSuccess" xml:space="preserve">
+  <value>Summary metrics retrieved successfully</value>
+</data>
+	<data name="SummaryMetricsRetrievalFailed" xml:space="preserve">
+  <value>Failed to retrieve summary metrics</value>
+</data>
+	<data name="ProjectOverviewsRetrievedSuccess" xml:space="preserve">
+  <value>Project overviews retrieved successfully</value>
+</data>
+	<data name="ProjectOverviewsRetrievalFailed" xml:space="preserve">
+  <value>Failed to retrieve project overviews</value>
+</data>
+	<data name="ProjectProgressRetrievedSuccess" xml:space="preserve">
+  <value>Project progress retrieved successfully</value>
+</data>
+	<data name="ProjectProgressRetrievalFailed" xml:space="preserve">
+  <value>Failed to retrieve project progress</value>
+</data>
+	<data name="RecentActivitiesRetrievedSuccess" xml:space="preserve">
+  <value>Recent activities retrieved successfully</value>
+</data>
+	<data name="RecentActivitiesRetrievalFailed" xml:space="preserve">
+  <value>Failed to retrieve recent activities</value>
+</data>
+	<data name="MyProjectsRetrievedSuccess" xml:space="preserve">
+  <value>My projects retrieved successfully</value>
+</data>
+	<data name="MyProjectsRetrievalFailed" xml:space="preserve">
+  <value>Failed to retrieve projects</value>
+</data>
+	<data name="SearchResultsRetrievedSuccess" xml:space="preserve">
+  <value>Search results retrieved successfully</value>
+</data>
+	<data name="SearchFailed" xml:space="preserve">
+  <value>Search failed</value>
+</data>
+	<data name="Unauthorized" xml:space="preserve">
+  <value>User not authorized</value>
+</data>
+	<data name="NotificationsRetrievedSuccess" xml:space="preserve">
+  <value>Notifications retrieved successfully</value>
+</data>
+	<data name="NotificationsRetrievedFailed" xml:space="preserve">
+  <value>Failed to retrieve notifications</value>
+</data>
+	<data name="NotificationsRetrievedSuccess" xml:space="preserve">
+  <value>Notifications retrieved successfully</value>
+</data>
+	<data name="NotificationsRetrievedFailed" xml:space="preserve">
+  <value>Failed to retrieve notifications</value>
+</data>
 </root>

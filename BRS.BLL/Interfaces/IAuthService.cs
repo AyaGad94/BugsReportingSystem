@@ -10,6 +10,7 @@ namespace BRS.BLL.Interfaces
 {
     public interface IAuthService
     {
+        Task UpdatePreferredLanguageAsync(int userId, string lang);
         // Authentication
         Task<User> RegisterUserAsync(RegisterDto registerDto);
         Task<bool> EmailExistsAsync(string email);

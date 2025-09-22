@@ -76,7 +76,7 @@ namespace BRS.WebFramework.Controllers
         }
 
         [HttpPost("login")]
-        public async Task<IActionResult> Login([FromBody] LoginDto loginDto)
+        public async Task<IActionResult> Login([FromBody] LoginDto loginDto, [FromQuery] string? lang)
         {
             try
             {
@@ -84,8 +84,26 @@ namespace BRS.WebFramework.Controllers
 
                 if (user == null)
                     return BadRequest(new { message = _localizer["InvalidCredentials"] });
-                var userLang = user.PreferredLanguage ?? "en";
-                var culture = new CultureInfo(userLang);
+
+                // If lang provided → use it & save in DB, otherwise fallback to user's saved lang
+                string finalLang;
+                if (!string.IsNullOrWhiteSpace(lang))
+                {
+                    finalLang = lang;
+
+                    if (user.PreferredLanguage != lang)
+                    {
+                        user.PreferredLanguage = lang;
+                        await _authService.UpdatePreferredLanguageAsync(user.Id, lang);
+                    }
+                }
+                else
+                {
+                    finalLang = user.PreferredLanguage ?? "en";
+                }
+
+                // Apply culture
+                var culture = new CultureInfo(finalLang);
                 CultureInfo.CurrentCulture = culture;
                 CultureInfo.CurrentUICulture = culture;
 
@@ -101,11 +119,20 @@ namespace BRS.WebFramework.Controllers
                     UserName = $"{user.FirstName} {user.LastName}",
                     Role_Id = user.RoleId,
                     ExpiresAt = _authService.GetTokenExpirationDate(token),
-                    PreferredLang = userLang
+                    PreferredLang = finalLang
                 };
 
-               
-                return Ok(new { data = response, message = _localizer["LoginSuccess"] });
+                return Ok(new
+                {
+                    data = response,
+                    message = new
+                    {
+                        name = "LoginSuccess",
+                        value = _localizer["LoginSuccess"], // localized text in finalLang
+                        resourceNotFound = false,
+                        searchedLocation = "BRS.WebFramework.Resources.Resources.SharedResource"
+                    }
+                });
             }
             catch (Exception ex)
             {
