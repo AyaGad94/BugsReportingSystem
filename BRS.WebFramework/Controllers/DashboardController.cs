@@ -1,5 +1,6 @@
 ﻿using BRS.BLL.DTOs.Dashboard;
 using BRS.BLL.Interfaces;
+using BRS.DAL.Models;
 using BRS.WebFramework.Resources;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -35,12 +36,18 @@ namespace BRS.WebFramework.Controllers
         /// Returns all dashboard sections: summary, project overviews, progress, activities, and my projects
         /// </summary>
         [HttpGet]
-        public async Task<IActionResult> GetDashboard()
+        public async Task<IActionResult> GetDashboard([FromQuery] bool retrieve_all)
         {
             try
             {
                 var (userId, userRole) = await GetUserInfo();
-                var dashboardData = await _dashboardService.GetDashboardDataAsync(userId, userRole);
+                bool actualRetrieveAll = userRole == 1 && retrieve_all;
+                var request = new DashboardRequestDto
+                {
+                    RetrieveAllProjects = actualRetrieveAll
+                };
+
+                var dashboardData = await _dashboardService.GetDashboardDataAsync(userId, userRole, request);
 
                 return LocalizedResponse(dashboardData, "DashboardDataRetrievedSuccess", "DashboardDataRetrievalFailed");
             }
@@ -57,10 +64,11 @@ namespace BRS.WebFramework.Controllers
         /// </summary>
   
         [HttpGet("summary")]
-        public async Task<IActionResult> GetSummaryMetrics()
+        public async Task<IActionResult> GetSummaryMetrics([FromQuery] bool retrieve_all = false)
         {
             var (userId, userRole) = await GetUserInfo();
-            var summary = await _dashboardService.GetSummaryMetricsAsync(userId, userRole);
+            bool actualRetrieveAll = userRole == 1 && retrieve_all;
+            var summary = await _dashboardService.GetSummaryMetricsAsync(userId, userRole, actualRetrieveAll);
 
             return LocalizedResponse(summary, "SummaryMetricsRetrievedSuccess", "SummaryMetricsRetrievalFailed");
         }
@@ -70,12 +78,13 @@ namespace BRS.WebFramework.Controllers
         /// Role-based filtering applied automatically
         /// </summary>
         [HttpGet("project-overviews")]
-        public async Task<IActionResult> GetProjectOverviews()
+        public async Task<IActionResult> GetProjectOverviews([FromQuery] bool retrieve_all = false)
         {
             try
             {
                 var (userId, userRole) = await GetUserInfo();
-                var overviews = await _dashboardService.GetProjectOverviewsAsync(userId, userRole);
+                bool actualRetrieveAll = userRole == 1 && retrieve_all;
+                var overviews = await _dashboardService.GetProjectOverviewsAsync(userId, userRole, actualRetrieveAll);
 
                 return LocalizedSuccess("ProjectOverviewsRetrievedSuccess", overviews);
             }
@@ -94,12 +103,13 @@ namespace BRS.WebFramework.Controllers
         /// </summary>
         /// <param name="projectId">Optional: filter by specific project</param>
         [HttpGet("project-progress")]
-        public async Task<IActionResult> GetProjectProgress([FromQuery] int? projectId = null)
+        public async Task<IActionResult> GetProjectProgress([FromQuery] bool retrieve_all = false, [FromQuery] int? projectId = null)
         {
             try
             {
                 var (userId, userRole) = await GetUserInfo();
-                var progress = await _dashboardService.GetProjectProgressAsync(userId, userRole, projectId);
+                bool actualRetrieveAll = userRole == 1 && retrieve_all;
+                var progress = await _dashboardService.GetProjectProgressAsync(userId, userRole, actualRetrieveAll, projectId);
 
                 return LocalizedSuccess("ProjectProgressRetrievedSuccess", progress);
             }
