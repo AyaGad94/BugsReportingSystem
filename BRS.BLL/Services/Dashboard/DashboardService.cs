@@ -36,7 +36,6 @@ namespace BRS.BLL.Services.Dashboard
 
             return response;
         }
-        //done
         public async Task<DashboardSummaryDto> GetSummaryMetricsAsync(int userId, int roleId, bool shouldRetrieveAll)
         {
             var summary = new DashboardSummaryDto();
@@ -60,19 +59,15 @@ namespace BRS.BLL.Services.Dashboard
                 var userProjectIds = await GetUserProjectIds(userId);
                 summary.TotalProjects = userProjectIds.Count;
 
-                var userTasks = await _unitOfWork.Tasks.FindAsync(t => !excludedStatuses.Contains(t.StatusId));
+                var userTasks = await _unitOfWork.Tasks.FindAsync(t => t.UserId == userId && !excludedStatuses.Contains(t.StatusId));
                 summary.TasksOverdue = userTasks.Count();
 
-                var userBugs = await _unitOfWork.Bugs.FindAsync(b =>
-                    (b.AssignedTo == userId || b.ReportedBy == userId) &&
-                    !excludedStatuses.Contains(b.StatusId));
+                var userBugs = await _unitOfWork.Bugs.FindAsync(b => (b.AssignedTo == userId || b.ReportedBy == userId) && !excludedStatuses.Contains(b.StatusId));
                 summary.BugsOverdue = userBugs.Count();
             }
 
             return summary; 
         }
-        
-        //Done
         public async Task<List<ProjectOverviewDto>> GetProjectOverviewsAsync(int userId, int roleId, bool shouldRetrieveAll) 
         {
             var projects = shouldRetrieveAll
@@ -108,7 +103,6 @@ namespace BRS.BLL.Services.Dashboard
             }       
             return overviews;
         }
-        //Done
         public async Task<List<ProjectProgressDto>> GetProjectProgressAsync(int userId, int roleId, bool shouldRetrieveAll, int? projectId = null)
         {
             var projects = projectId.HasValue
@@ -200,7 +194,6 @@ namespace BRS.BLL.Services.Dashboard
 
             return myProjects;
         }
-        
         public async Task<SearchResultDto> SearchAsync(int userId, int roleId, string keyword, string? filter = null)
         {
             var result = new SearchResultDto();
@@ -275,13 +268,11 @@ namespace BRS.BLL.Services.Dashboard
             return result;
         }
 
-
         private async Task<List<int>> GetUserProjectIds(int userId)
         {
             var projectMembers = await _unitOfWork.ProjectMembers.FindAsync(pm => pm.UserId == userId);
             return projectMembers.Select(pm => pm.ProjectId).ToList();
         }
-
         private async Task<IEnumerable<Project>> GetUserProjects(int userId)
         {
             var projectIds = await GetUserProjectIds(userId);
@@ -330,7 +321,6 @@ namespace BRS.BLL.Services.Dashboard
                 return "Unknown";
             }
         }
-
         private async Task<string> GetProjectNameByTask(int taskId)
         {
             var task = await _unitOfWork.Tasks.GetQueryable()
@@ -339,7 +329,6 @@ namespace BRS.BLL.Services.Dashboard
                 .FirstOrDefaultAsync(t => t.Id == taskId);
             return task?.Story?.Project?.Name ?? "Unknown";
         }
-
         private async Task<string> GetProjectNameByBug(int bugId)
         {
             var bug = await _unitOfWork.Bugs.GetQueryable()
