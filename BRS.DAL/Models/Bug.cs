@@ -9,7 +9,6 @@ namespace BRS.DAL.Models
        public int? ProjectId { get; set; }   
         public Project? Project { get; set; }
         public int ReportedBy { get; set; }
-  
         public int? AssignedTo { get; set; }
         public int StatusId { get; set; }
         public int SeverityId { get; set; }
@@ -18,7 +17,7 @@ namespace BRS.DAL.Models
         public string ActualResult { get; set; }
         public string Title { get; set; }
         public string Description { get; set; }
-        public bool IsDeleted { get; set; }
+        public bool IsDeleted { get; private set; } = false;
         public User ReportedByUser { get; set; }
         public User AssignedToUser { get; set; }
         public BugsStatus? Status { get; set; }

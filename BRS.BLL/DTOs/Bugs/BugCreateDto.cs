@@ -8,7 +8,7 @@ namespace BRS.BLL.DTOs.Bugs
     {
         [Required]
         public string Title { get; set; }
-        [Required]
+        
         public string Description { get; set; }
         [Required]
         public int StoryId { get; set; }
@@ -18,15 +18,14 @@ namespace BRS.BLL.DTOs.Bugs
         public int SeverityId { get; set; }
         [Required]
         public int StatusId { get; set; }
-       
-        public int AssignedTo { get; set; }
+
+        public int? AssignedTo { get; set; }
         [Required]
         public string ExpectedResult { get; set; }
         [Required]
         public string ActualResult { get; set; }
         [Required]
-        public bool IsDeleted { get; set; }
-       
-        
+        public bool IsDeleted { get; private set; } = false;
+
     }
 }

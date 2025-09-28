@@ -432,6 +432,10 @@ namespace BRS.DAL.Data
                       .WithMany()
                       .HasForeignKey(b => b.PriorityId)
                       .OnDelete(DeleteBehavior.Restrict);
+                
+               entity.Property(b => b.IsDeleted)
+                    .HasDefaultValue(false)     
+                    .ValueGeneratedNever();     // EF won’t try to auto-update
             });
 
                  modelBuilder.Entity<BugHistory>()
