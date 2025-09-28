@@ -95,7 +95,7 @@ namespace BRS.BLL.Services.Bugs
             // Fetch all comments for the bug, including User and Votes
             var comments = await _unitOfWork.BugComments.GetCommentsByBugIdAsync(bugId);
 
-            // Create a lookup dictionary for easy parent-child mapping
+            
             var lookup = comments.ToDictionary(c => c.Id);
             var roots = new List<BugComment>();
 
