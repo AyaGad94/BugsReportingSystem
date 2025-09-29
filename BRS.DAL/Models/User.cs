@@ -42,5 +42,7 @@ namespace BRS.DAL.Models
         public new int Id { get; set; }
 
         public string PreferredLanguage { get; set; } = "en";
+        public int TenantId { get; set; }
+        public Tenant Tenant { get; set; }
     }
 }

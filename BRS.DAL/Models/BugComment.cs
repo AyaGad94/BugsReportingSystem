@@ -18,6 +18,8 @@ namespace BRS.DAL.Models
 
         public ICollection<BugComment> Replies { get; set; } = new List<BugComment>();
         public ICollection<BugCommentVote> Votes { get; set; } = new List<BugCommentVote>();
+        public int TenantId { get; set; }
+        public Tenant Tenant { get; set; }
 
     }
 }
