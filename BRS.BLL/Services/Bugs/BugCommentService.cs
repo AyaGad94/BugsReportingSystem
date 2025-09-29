@@ -85,12 +85,17 @@ namespace BRS.BLL.Services.Bugs
             return comment.Votes.Count(v => !v.IsUpvote);
         }
 
-        // Get threaded comments: root comments with replies only
+
+
+
+
+
         public async Task<IEnumerable<BugCommentDto>> GetThreadedCommentsByBugIdAsync(int bugId)
         {
-            // fetch comments with User included
+            // Fetch all comments for the bug, including User and Votes
             var comments = await _unitOfWork.BugComments.GetCommentsByBugIdAsync(bugId);
 
+            
             var lookup = comments.ToDictionary(c => c.Id);
             var roots = new List<BugComment>();
 
@@ -115,24 +120,34 @@ namespace BRS.BLL.Services.Bugs
                 }
             }
 
-            //  AutoMapper will map User.Username → UserName
+            // Map roots to DTOs
             var rootDtos = _mapper.Map<List<BugCommentDto>>(roots);
 
-            // Keep only 2 levels (root + replies)
-            foreach (var root in rootDtos)
+            // Compute Upvotes/Downvotes for root and replies
+            foreach (var rootDto in rootDtos)
             {
-                if (root.Replies != null)
+                var originalRoot = roots.First(r => r.Id == rootDto.Id);
+                rootDto.Upvotes = originalRoot.Votes?.Count(v => v.IsUpvote) ?? 0;
+                rootDto.Downvotes = originalRoot.Votes?.Count(v => !v.IsUpvote) ?? 0;
+
+                if (rootDto.Replies != null)
                 {
-                    foreach (var reply in root.Replies)
+                    foreach (var replyDto in rootDto.Replies)
                     {
-                        reply.Replies = null;
+                        var originalReply = originalRoot.Replies.First(r => r.Id == replyDto.Id);
+                        replyDto.Upvotes = originalReply.Votes?.Count(v => v.IsUpvote) ?? 0;
+                        replyDto.Downvotes = originalReply.Votes?.Count(v => !v.IsUpvote) ?? 0;
+
+                        // Keep only 2 levels
+                        replyDto.Replies = null;
                     }
                 }
             }
 
             return rootDtos;
         }
-    
+
+
         public async Task<BugCommentDto?> GetByIdAsync(int id)
         {
             var comment = await _unitOfWork.BugComments.GetByIdWithVotesAsync(id);
