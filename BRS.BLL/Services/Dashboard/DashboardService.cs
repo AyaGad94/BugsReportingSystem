@@ -22,61 +22,60 @@ namespace BRS.BLL.Services.Dashboard
             _unitOfWork = unitOfWork;
             _mapper = mapper;
         }
-        public async Task<DashboardResponseDto> GetDashboardDataAsync(int userId, int roleId)
+        public async Task<DashboardResponseDto> GetDashboardDataAsync(int userId, int roleId, DashboardRequestDto request)
         {
+            bool shouldRetrieveAll = roleId == 1 && request.RetrieveAllProjects;
             var response = new DashboardResponseDto
             {
-                Summary = await GetSummaryMetricsAsync(userId, roleId),
-                ProjectOverviews = await GetProjectOverviewsAsync(userId, roleId),
-                ProjectProgress = await GetProjectProgressAsync(userId, roleId),
+                Summary = await GetSummaryMetricsAsync(userId, roleId, shouldRetrieveAll),
+                ProjectOverviews = await GetProjectOverviewsAsync(userId, roleId, shouldRetrieveAll),
+                ProjectProgress = await GetProjectProgressAsync(userId, roleId, shouldRetrieveAll),
                 RecentActivities = await GetRecentActivitiesAsync(userId),
                 MyProjects = await GetMyProjectsAsync(userId)
             };
 
             return response;
         }
-        public async Task<DashboardSummaryDto> GetSummaryMetricsAsync(int userId, int roleId)
+        public async Task<DashboardSummaryDto> GetSummaryMetricsAsync(int userId, int roleId, bool shouldRetrieveAll)
         {
             var summary = new DashboardSummaryDto();
             var excludedStatuses = new[] { 3, 4 };
-            if (roleId == 1)
+
+            if (shouldRetrieveAll)
             {
+                // Admin requesting all projects
                 var allProjects = await _unitOfWork.Projects.GetAllAsync();
                 summary.TotalProjects = allProjects.Count();
 
                 var allTasks = await _unitOfWork.Tasks.GetAllAsync();
                 summary.TasksOverdue = allTasks.Count(t => !excludedStatuses.Contains(t.StatusId));
-                //1 -> "To Do", 2 -> "In Progress", 3 -> "In Review", 4 -> "Done"
 
                 var allBugs = await _unitOfWork.Bugs.GetAllAsync();
                 summary.BugsOverdue = allBugs.Count(b => !excludedStatuses.Contains(b.StatusId));
-                // 1 -> "ToDo", 2 -> "In Review", 3 -> "Done"
             }
             else
             {
-                // Developer/Tester -> sees only assigned projects
+                // Admin requesting assigned projects only, or non-admin user
                 var userProjectIds = await GetUserProjectIds(userId);
                 summary.TotalProjects = userProjectIds.Count;
 
-                // want to manage here tasks that don't have status Done (4)
-                //var userTasks = await _unitOfWork.Tasks.FindAsync(t => !IsDoneTaskStatus(t.StatusId) && !IsInReviewTaskStatus(t.StatusId));
-
-                var userTasks = await _unitOfWork.Tasks.FindAsync(t => !excludedStatuses.Contains(t.StatusId));
-                // .FindAsync(t => t.StatusId != 3 && t.StatusId != 4);
+                var userTasks = await _unitOfWork.Tasks.FindAsync(t => t.UserId == userId && !excludedStatuses.Contains(t.StatusId));
                 summary.TasksOverdue = userTasks.Count();
 
-                // want to manage here bugs that don't have status Done (3)
                 var userBugs = await _unitOfWork.Bugs.FindAsync(b => (b.AssignedTo == userId || b.ReportedBy == userId) && !excludedStatuses.Contains(b.StatusId));
                 summary.BugsOverdue = userBugs.Count();
             }
 
-            return summary;
+            return summary; 
         }
-        public async Task<List<ProjectOverviewDto>> GetProjectOverviewsAsync(int userId, int roleId) 
+        public async Task<List<ProjectOverviewDto>> GetProjectOverviewsAsync(int userId, int roleId, bool shouldRetrieveAll) 
         {
-            var projects = roleId == 1 ? await _unitOfWork.Projects.GetAllAsync() : await GetUserProjects(userId);
+            var projects = shouldRetrieveAll
+                ? await _unitOfWork.Projects.GetAllAsync()
+                : await GetUserProjects(userId);
+
             var overviews = new List<ProjectOverviewDto>();
-            
+
             foreach (var project in projects)
             {
                 var tasks = await _unitOfWork.Tasks.FindAsync(t =>
@@ -86,7 +85,6 @@ namespace BRS.BLL.Services.Dashboard
                     b.ProjectId == project.Id && !b.IsDeleted);
 
                 var excludedStatuses = 3;
-                // adjust this
                 var openBugs = bugs.Count(b => b.StatusId != excludedStatuses);
                 var closedBugs = bugs.Count(b => b.StatusId == excludedStatuses);
                 var totalBugs = openBugs + closedBugs;
@@ -102,14 +100,14 @@ namespace BRS.BLL.Services.Dashboard
                     OpenBugs = openBugs,
                     ClosedBugs = closedBugs
                 });
-            }
+            }       
             return overviews;
         }
-        public async Task<List<ProjectProgressDto>> GetProjectProgressAsync(int userId, int roleId, int? projectId = null)
+        public async Task<List<ProjectProgressDto>> GetProjectProgressAsync(int userId, int roleId, bool shouldRetrieveAll, int? projectId = null)
         {
             var projects = projectId.HasValue
                 ? new[] { await _unitOfWork.Projects.GetByIdAsync(projectId.Value) }.Where(p => p != null)
-                : roleId == 1 ? await _unitOfWork.Projects.GetAllAsync() : await GetUserProjects(userId);
+                : shouldRetrieveAll ? await _unitOfWork.Projects.GetAllAsync() : await GetUserProjects(userId);
 
             var progressList = new List<ProjectProgressDto>();
 
@@ -196,7 +194,6 @@ namespace BRS.BLL.Services.Dashboard
 
             return myProjects;
         }
-        
         public async Task<SearchResultDto> SearchAsync(int userId, int roleId, string keyword, string? filter = null)
         {
             var result = new SearchResultDto();
@@ -271,13 +268,11 @@ namespace BRS.BLL.Services.Dashboard
             return result;
         }
 
-
         private async Task<List<int>> GetUserProjectIds(int userId)
         {
             var projectMembers = await _unitOfWork.ProjectMembers.FindAsync(pm => pm.UserId == userId);
             return projectMembers.Select(pm => pm.ProjectId).ToList();
         }
-
         private async Task<IEnumerable<Project>> GetUserProjects(int userId)
         {
             var projectIds = await GetUserProjectIds(userId);
@@ -326,7 +321,6 @@ namespace BRS.BLL.Services.Dashboard
                 return "Unknown";
             }
         }
-
         private async Task<string> GetProjectNameByTask(int taskId)
         {
             var task = await _unitOfWork.Tasks.GetQueryable()
@@ -335,7 +329,6 @@ namespace BRS.BLL.Services.Dashboard
                 .FirstOrDefaultAsync(t => t.Id == taskId);
             return task?.Story?.Project?.Name ?? "Unknown";
         }
-
         private async Task<string> GetProjectNameByBug(int bugId)
         {
             var bug = await _unitOfWork.Bugs.GetQueryable()
