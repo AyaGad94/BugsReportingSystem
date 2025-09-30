@@ -11,4 +11,5 @@ public class Story : BaseEntity
     public StoryStatus Status { get; set; } = null!;
     public ICollection<Bug> Bugs { get; set; }
     public ICollection<TaskEntity> Tasks { get; set; } = new List<TaskEntity>();
+
 }

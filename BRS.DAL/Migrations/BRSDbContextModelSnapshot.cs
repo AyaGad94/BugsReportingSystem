@@ -34,7 +34,7 @@ namespace BRS.DAL.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("AssignedTo")
+                    b.Property<int?>("AssignedTo")
                         .HasColumnType("int");
 
                     b.Property<DateTime>("CreatedAt")
@@ -52,7 +52,8 @@ namespace BRS.DAL.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<bool>("IsDeleted")
-                        .HasColumnType("bit");
+                        .HasColumnType("bit")
+                        .HasDefaultValue(false);
 
                     b.Property<int>("PriorityId")
                         .HasColumnType("int");
@@ -72,9 +73,12 @@ namespace BRS.DAL.Migrations
                     b.Property<int?>("StoryId")
                         .HasColumnType("int");
 
+                    b.Property<int>("TenantId")
+                        .HasColumnType("int");
+
                     b.Property<string>("Title")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("nvarchar(450)");
 
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");
@@ -97,6 +101,9 @@ namespace BRS.DAL.Migrations
                     b.HasIndex("StatusId");
 
                     b.HasIndex("StoryId");
+
+                    b.HasIndex("TenantId", "Title")
+                        .IsUnique();
 
                     b.ToTable("Bugs", (string)null);
                 });
@@ -170,6 +177,9 @@ namespace BRS.DAL.Migrations
                     b.Property<int?>("ParentCommentId")
                         .HasColumnType("int");
 
+                    b.Property<int>("TenantId")
+                        .HasColumnType("int");
+
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");
 
@@ -186,6 +196,8 @@ namespace BRS.DAL.Migrations
                     b.HasIndex("CreatedBy");
 
                     b.HasIndex("ParentCommentId");
+
+                    b.HasIndex("TenantId");
 
                     b.HasIndex("UserId");
 
@@ -311,25 +323,25 @@ namespace BRS.DAL.Migrations
                         new
                         {
                             Id = 1,
-                            CreatedAt = new DateTime(2025, 9, 9, 20, 41, 23, 957, DateTimeKind.Utc).AddTicks(5320),
+                            CreatedAt = new DateTime(2025, 9, 29, 11, 17, 2, 258, DateTimeKind.Utc).AddTicks(2311),
                             Name = "Critical"
                         },
                         new
                         {
                             Id = 2,
-                            CreatedAt = new DateTime(2025, 9, 9, 20, 41, 23, 957, DateTimeKind.Utc).AddTicks(5325),
+                            CreatedAt = new DateTime(2025, 9, 29, 11, 17, 2, 258, DateTimeKind.Utc).AddTicks(2315),
                             Name = "High"
                         },
                         new
                         {
                             Id = 3,
-                            CreatedAt = new DateTime(2025, 9, 9, 20, 41, 23, 957, DateTimeKind.Utc).AddTicks(5326),
+                            CreatedAt = new DateTime(2025, 9, 29, 11, 17, 2, 258, DateTimeKind.Utc).AddTicks(2316),
                             Name = "Medium"
                         },
                         new
                         {
                             Id = 4,
-                            CreatedAt = new DateTime(2025, 9, 9, 20, 41, 23, 957, DateTimeKind.Utc).AddTicks(5327),
+                            CreatedAt = new DateTime(2025, 9, 29, 11, 17, 2, 258, DateTimeKind.Utc).AddTicks(2317),
                             Name = "Low"
                         });
                 });
@@ -366,19 +378,19 @@ namespace BRS.DAL.Migrations
                         new
                         {
                             Id = 1,
-                            CreatedAt = new DateTime(2025, 9, 9, 20, 41, 23, 957, DateTimeKind.Utc).AddTicks(5377),
+                            CreatedAt = new DateTime(2025, 9, 29, 11, 17, 2, 258, DateTimeKind.Utc).AddTicks(2372),
                             Name = "ToDo"
                         },
                         new
                         {
                             Id = 2,
-                            CreatedAt = new DateTime(2025, 9, 9, 20, 41, 23, 957, DateTimeKind.Utc).AddTicks(5378),
+                            CreatedAt = new DateTime(2025, 9, 29, 11, 17, 2, 258, DateTimeKind.Utc).AddTicks(2374),
                             Name = "In Review"
                         },
                         new
                         {
                             Id = 3,
-                            CreatedAt = new DateTime(2025, 9, 9, 20, 41, 23, 957, DateTimeKind.Utc).AddTicks(5379),
+                            CreatedAt = new DateTime(2025, 9, 29, 11, 17, 2, 258, DateTimeKind.Utc).AddTicks(2375),
                             Name = "Done"
                         });
                 });
@@ -488,9 +500,12 @@ namespace BRS.DAL.Migrations
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("nvarchar(450)");
 
                     b.Property<int>("ProjectStatusId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TenantId")
                         .HasColumnType("int");
 
                     b.Property<DateTime?>("UpdatedAt")
@@ -506,6 +521,9 @@ namespace BRS.DAL.Migrations
                     b.HasIndex("ProjectStatusId");
 
                     b.HasIndex("UpdatedBy");
+
+                    b.HasIndex("TenantId", "Name")
+                        .IsUnique();
 
                     b.ToTable("Projects");
                 });
@@ -782,9 +800,12 @@ namespace BRS.DAL.Migrations
                     b.Property<int>("StoryId")
                         .HasColumnType("int");
 
+                    b.Property<int>("TenantId")
+                        .HasColumnType("int");
+
                     b.Property<string>("Title")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("nvarchar(450)");
 
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");
@@ -793,6 +814,9 @@ namespace BRS.DAL.Migrations
                         .HasColumnType("int");
 
                     b.Property<int?>("UserId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("UserId1")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
@@ -804,6 +828,11 @@ namespace BRS.DAL.Migrations
                     b.HasIndex("StoryId");
 
                     b.HasIndex("UserId");
+
+                    b.HasIndex("UserId1");
+
+                    b.HasIndex("TenantId", "Title")
+                        .IsUnique();
 
                     b.ToTable("Tasks");
                 });
@@ -883,6 +912,45 @@ namespace BRS.DAL.Migrations
                     b.ToTable("TaskStatuses");
                 });
 
+            modelBuilder.Entity("BRS.DAL.Models.Tenant", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("GETUTCDATE()");
+
+                    b.Property<int?>("CreatedBy")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("SubscriptionStatus")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("GETUTCDATE()");
+
+                    b.Property<int?>("UpdatedBy")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Tenants", (string)null);
+                });
+
             modelBuilder.Entity("BRS.DAL.Models.User", b =>
                 {
                     b.Property<int>("Id")
@@ -941,6 +1009,9 @@ namespace BRS.DAL.Migrations
                         .HasColumnType("int")
                         .HasColumnName("role_id");
 
+                    b.Property<int>("TenantId")
+                        .HasColumnType("int");
+
                     b.Property<int>("TokenVersion")
                         .HasColumnType("int");
 
@@ -962,6 +1033,8 @@ namespace BRS.DAL.Migrations
 
                     b.HasIndex("RoleId");
 
+                    b.HasIndex("TenantId");
+
                     b.HasIndex(new[] { "Email" }, "UQ_Users_Email")
                         .IsUnique();
 
@@ -979,6 +1052,7 @@ namespace BRS.DAL.Migrations
                             Password = "O04maomAXJ0CD5rKZjitY+hwH8jHXAyhlS0UBU0fEM8=!",
                             PreferredLanguage = "en",
                             RoleId = 1,
+                            TenantId = 0,
                             TokenVersion = 1,
                             Username = "Admin 1"
                         },
@@ -993,6 +1067,7 @@ namespace BRS.DAL.Migrations
                             Password = "O04maomAXJ0CD5rKZjitY+hwH8jHXAyhlS0UBU0fEM8=",
                             PreferredLanguage = "en",
                             RoleId = 1,
+                            TenantId = 0,
                             TokenVersion = 1,
                             Username = "Admin 2"
                         },
@@ -1007,6 +1082,7 @@ namespace BRS.DAL.Migrations
                             Password = "O04maomAXJ0CD5rKZjitY+hwH8jHXAyhlS0UBU0fEM8=",
                             PreferredLanguage = "en",
                             RoleId = 1,
+                            TenantId = 0,
                             TokenVersion = 1,
                             Username = "Admin 3"
                         },
@@ -1021,6 +1097,7 @@ namespace BRS.DAL.Migrations
                             Password = "O04maomAXJ0CD5rKZjitY+hwH8jHXAyhlS0UBU0fEM8=",
                             PreferredLanguage = "en",
                             RoleId = 1,
+                            TenantId = 0,
                             TokenVersion = 1,
                             Username = "Frontend Admin"
                         });
@@ -1074,8 +1151,7 @@ namespace BRS.DAL.Migrations
                     b.HasOne("BRS.DAL.Models.User", "AssignedToUser")
                         .WithMany()
                         .HasForeignKey("AssignedTo")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("BRS.DAL.Models.Priority", "Priority")
                         .WithMany()
@@ -1110,6 +1186,12 @@ namespace BRS.DAL.Migrations
                         .HasForeignKey("StoryId")
                         .OnDelete(DeleteBehavior.Restrict);
 
+                    b.HasOne("BRS.DAL.Models.Tenant", "Tenant")
+                        .WithMany("Bugs")
+                        .HasForeignKey("TenantId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.Navigation("AssignedToUser");
 
                     b.Navigation("Priority");
@@ -1123,6 +1205,8 @@ namespace BRS.DAL.Migrations
                     b.Navigation("Status");
 
                     b.Navigation("Story");
+
+                    b.Navigation("Tenant");
                 });
 
             modelBuilder.Entity("BRS.DAL.Models.BugAttachment", b =>
@@ -1153,6 +1237,12 @@ namespace BRS.DAL.Migrations
                         .WithMany("Replies")
                         .HasForeignKey("ParentCommentId");
 
+                    b.HasOne("BRS.DAL.Models.Tenant", "Tenant")
+                        .WithMany("BugComments")
+                        .HasForeignKey("TenantId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.HasOne("BRS.DAL.Models.User", "User")
                         .WithMany("BugComments")
                         .HasForeignKey("UserId")
@@ -1164,6 +1254,8 @@ namespace BRS.DAL.Migrations
                     b.Navigation("CreatedByUser");
 
                     b.Navigation("ParentComment");
+
+                    b.Navigation("Tenant");
 
                     b.Navigation("User");
                 });
@@ -1236,6 +1328,12 @@ namespace BRS.DAL.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("BRS.DAL.Models.Tenant", "Tenant")
+                        .WithMany("Projects")
+                        .HasForeignKey("TenantId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.HasOne("BRS.DAL.Models.User", "UpdatedByUser")
                         .WithMany()
                         .HasForeignKey("UpdatedBy")
@@ -1244,6 +1342,8 @@ namespace BRS.DAL.Migrations
                     b.Navigation("CreatedByUser");
 
                     b.Navigation("ProjectStatus");
+
+                    b.Navigation("Tenant");
 
                     b.Navigation("UpdatedByUser");
                 });
@@ -1299,16 +1399,28 @@ namespace BRS.DAL.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("BRS.DAL.Models.Tenant", "Tenant")
+                        .WithMany("Tasks")
+                        .HasForeignKey("TenantId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.HasOne("BRS.DAL.Models.User", "User")
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("BRS.DAL.Models.User", null)
+                        .WithMany("Tasks")
+                        .HasForeignKey("UserId1");
 
                     b.Navigation("Priority");
 
                     b.Navigation("Status");
 
                     b.Navigation("Story");
+
+                    b.Navigation("Tenant");
 
                     b.Navigation("User");
                 });
@@ -1353,7 +1465,15 @@ namespace BRS.DAL.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("BRS.DAL.Models.Tenant", "Tenant")
+                        .WithMany("Users")
+                        .HasForeignKey("TenantId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.Navigation("Role");
+
+                    b.Navigation("Tenant");
                 });
 
             modelBuilder.Entity("Story", b =>
@@ -1404,6 +1524,19 @@ namespace BRS.DAL.Migrations
                     b.Navigation("Users");
                 });
 
+            modelBuilder.Entity("BRS.DAL.Models.Tenant", b =>
+                {
+                    b.Navigation("BugComments");
+
+                    b.Navigation("Bugs");
+
+                    b.Navigation("Projects");
+
+                    b.Navigation("Tasks");
+
+                    b.Navigation("Users");
+                });
+
             modelBuilder.Entity("BRS.DAL.Models.User", b =>
                 {
                     b.Navigation("BugComments");
@@ -1411,6 +1544,8 @@ namespace BRS.DAL.Migrations
                     b.Navigation("ProjectMembers");
 
                     b.Navigation("RefreshTokens");
+
+                    b.Navigation("Tasks");
                 });
 
             modelBuilder.Entity("Story", b =>

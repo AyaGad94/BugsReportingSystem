@@ -24,6 +24,8 @@ namespace BRS.DAL.Models
         public BugsSeverity Severity { get; set; }
         public Priority Priority { get; set; }
         public ICollection<BugComment> BugComments { get; set; }
+        public int TenantId { get; set; }
+        public Tenant Tenant { get; set; }
 
     }
 }

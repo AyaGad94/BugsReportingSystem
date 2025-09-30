@@ -13,5 +13,7 @@ namespace BRS.DAL.Models
         public ProjectStatus ProjectStatus { get; set; } = null!;
         public ICollection<Story> Stories { get; set; } = new List<Story>();
         public ICollection<ProjectMember> ProjectMembers { get; set; } = new List<ProjectMember>();
+        public int TenantId { get; set; }
+        public Tenant Tenant { get; set; }
     }
 }

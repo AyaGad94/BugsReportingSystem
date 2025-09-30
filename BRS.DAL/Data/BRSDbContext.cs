@@ -22,6 +22,7 @@ namespace BRS.DAL.Data
         public virtual DbSet<Role> Roles { get; set; } = null!;
         public virtual DbSet<User> Users { get; set; }
         public DbSet<Project> Projects { get; set; }
+        public DbSet<Tenant> Tenants { get; set; }
         public DbSet<ProjectMember> ProjectMembers { get; set; } = null!;
         public DbSet<ProjectStatus> ProjectStatuses { get; set; }
         public DbSet<StoryStatus> StoryStatuses { get; set; }
@@ -41,7 +42,16 @@ namespace BRS.DAL.Data
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
-
+            //  MULTITENANCY CONFIG
+            modelBuilder.Entity<Tenant>(entity =>
+            {
+                entity.ToTable("Tenants");
+                entity.HasKey(t => t.Id);
+                entity.Property(t => t.Name).IsRequired().HasMaxLength(200);
+                entity.Property(t => t.SubscriptionStatus).IsRequired().HasMaxLength(50);
+                entity.Property(t => t.CreatedAt).HasDefaultValueSql("GETUTCDATE()");
+                entity.Property(t => t.UpdatedAt).HasDefaultValueSql("GETUTCDATE()");
+            });
 
             modelBuilder.Entity<Notification>(e =>
             {
@@ -54,8 +64,6 @@ namespace BRS.DAL.Data
                     .HasForeignKey(n => n.UserId)
                     .OnDelete(DeleteBehavior.Cascade);
             });
-
-
             modelBuilder.Entity<BugComment>(entity =>
             {
                 entity.HasKey(bc => bc.Id);
@@ -139,6 +147,10 @@ namespace BRS.DAL.Data
                 entity.HasOne(e => e.Role)
                 .WithMany(r => r.Users)
                 .HasForeignKey(e => e.RoleId);
+                entity.HasOne(u => u.Tenant)
+                      .WithMany(t => t.Users)
+                      .HasForeignKey(u => u.TenantId)
+                      .OnDelete(DeleteBehavior.Restrict);
 
                 entity.HasData(
                     new User
@@ -256,6 +268,13 @@ namespace BRS.DAL.Data
             });
             modelBuilder.Entity<BugComment>(entity =>
             {
+
+
+                entity.HasOne(c => c.Tenant)
+                 .WithMany(t => t.BugComments) 
+                      .HasForeignKey(c => c.TenantId)
+                      .OnDelete(DeleteBehavior.Restrict);
+
                 entity.HasMany(c => c.Votes)
                       .WithOne(v => v.BugComment)
                       .HasForeignKey(v => v.BugCommentId);
@@ -293,6 +312,11 @@ namespace BRS.DAL.Data
 
             modelBuilder.Entity<TaskEntity>(entity =>
             {
+                entity.HasIndex(t => new { t.TenantId, t.Title }).IsUnique();
+                entity.HasOne(t => t.Tenant)
+                      .WithMany(te => te.Tasks)
+                      .HasForeignKey(t => t.TenantId)
+                      .OnDelete(DeleteBehavior.Restrict);
                 entity.HasOne(t => t.Story)
                       .WithMany(s => s.Tasks) // #AA
                       .HasForeignKey(t => t.StoryId)
@@ -374,6 +398,12 @@ namespace BRS.DAL.Data
 
             modelBuilder.Entity<Project>(entity =>
             {
+                entity.HasIndex(p => new { p.TenantId, p.Name }).IsUnique();
+                entity.HasOne(p => p.Tenant)
+                      .WithMany(t => t.Projects)
+                      .HasForeignKey(p => p.TenantId)
+                      .OnDelete(DeleteBehavior.Restrict);
+
                 entity.HasOne(p => p.CreatedByUser)
                       .WithMany()
                       .HasForeignKey(p => p.CreatedBy)
@@ -401,6 +431,13 @@ namespace BRS.DAL.Data
 
             modelBuilder.Entity<Bug>(entity =>
             {
+
+                entity.HasIndex(b => new { b.TenantId, b.Title }).IsUnique();
+                entity.HasOne(b => b.Tenant)
+                      .WithMany(t => t.Bugs)
+                      .HasForeignKey(b => b.TenantId)
+                      .OnDelete(DeleteBehavior.Restrict);
+
                 entity.ToTable("Bugs");
 
                 entity.HasOne(b => b.Story)

@@ -21,5 +21,8 @@ namespace BRS.DAL.Models
         public string Description { get; set; }
 
         public DateTime DurationDate { get; set; }
+        public int TenantId { get; set; }
+
+        public Tenant Tenant { get; set; }
     }
 }
