@@ -133,13 +133,13 @@
     <value>Bug not found</value>
   </data>
   <data name="ProjectCreatedSuccess" xml:space="preserve">
-    <value>Project created successfully</value>
+    <value>Project created successfully.</value>
   </data>
   <data name="ProjectDeletedSuccess" xml:space="preserve">
-    <value>Project deleted successfully</value>
+    <value>Project deleted successfully.</value>
   </data>
   <data name="ProjectNotFound" xml:space="preserve">
-    <value>Project not found</value>
+    <value>Project not found.</value>
   </data>
   <data name="ProjectStatusCreatedSuccess" xml:space="preserve">
     <value>Project status created successfully</value>
@@ -216,463 +216,388 @@
   <data name="LogoutFailed" xml:space="preserve">
     <value>Failed to logout</value>
   </data>
-	
-	
-	<data name="BugAttachmentsFetchedSuccess" xml:space="preserve">
-  <value>Bug attachments fetched successfully</value>
-</data>
-<data name="BugAttachmentsNotFound" xml:space="preserve">
-  <value>No attachments found</value>
-</data>
-<data name="BugAttachmentFetchedSuccess" xml:space="preserve">
-  <value>Bug attachment fetched successfully</value>
-</data>
-<data name="BugAttachmentNotFound" xml:space="preserve">
-  <value>Attachment not found</value>
-</data>
-<data name="BugAttachmentCreatedSuccess" xml:space="preserve">
-  <value>Bug attachment created successfully</value>
-</data>
-<data name="BugAttachmentCreationFailed" xml:space="preserve">
-  <value>Failed to create bug attachment</value>
-</data>
-<data name="BugAttachmentUpdatedSuccess" xml:space="preserve">
-  <value>Bug attachment updated successfully</value>
-</data>
-<data name="BugAttachmentUpdateFailed" xml:space="preserve">
-  <value>Failed to update bug attachment</value>
-</data>
-<data name="BugAttachmentDeletedSuccess" xml:space="preserve">
-  <value>Bug attachment deleted successfully</value>
-</data>
-<data name="BugAttachmentDeleteFailed" xml:space="preserve">
-  <value>Failed to delete bug attachment</value>
-</data>
-<data name="InvalidAttachmentId" xml:space="preserve">
-  <value>Invalid attachment ID</value>
-</data>
-	<data name="BugAttachmentsFetchedSuccess" xml:space="preserve">
-  <value>Bug attachments fetched successfully</value>
-</data>
-	<data name="BugAttachmentsNotFound" xml:space="preserve">
-  <value>No attachments found</value>
-</data>
-	<data name="BugAttachmentFetchedSuccess" xml:space="preserve">
-  <value>Bug attachment fetched successfully</value>
-</data>
-	<data name="BugAttachmentNotFound" xml:space="preserve">
-  <value>Attachment not found</value>
-</data>
-	<data name="BugAttachmentCreatedSuccess" xml:space="preserve">
-  <value>Bug attachment created successfully</value>
-</data>
-	<data name="BugAttachmentCreationFailed" xml:space="preserve">
-  <value>Failed to create bug attachment</value>
-</data>
-	<data name="BugAttachmentUpdatedSuccess" xml:space="preserve">
-  <value>Bug attachment updated successfully</value>
-</data>
-	<data name="BugAttachmentUpdateFailed" xml:space="preserve">
-  <value>Failed to update bug attachment</value>
-</data>
-	<data name="BugAttachmentDeletedSuccess" xml:space="preserve">
-  <value>Bug attachment deleted successfully</value>
-</data>
-	<data name="BugAttachmentDeleteFailed" xml:space="preserve">
-  <value>Failed to delete bug attachment</value>
-</data>
-	<data name="InvalidAttachmentId" xml:space="preserve">
-  <value>Invalid attachment ID</value>
-</data>
-	<data name="CommentUpvotedSuccess" xml:space="preserve">
-  <value>Comment upvoted successfully</value>
-</data>
-	<data name="CommentDownvotedSuccess" xml:space="preserve">
-  <value>Comment downvoted successfully</value>
-</data>
-	<data name="CommentsFetchedSuccess" xml:space="preserve">
-  <value>Comments fetched successfully</value>
-</data>
-	<data name="CommentsNotFound" xml:space="preserve">
-  <value>No comments found</value>
-</data>
-	<data name="CommentFetchedSuccess" xml:space="preserve">
-  <value>Comment fetched successfully</value>
-</data>
-	<data name="CommentNotFound" xml:space="preserve">
-  <value>Comment not found</value>
-</data>
-	<data name="CommentAddedSuccess" xml:space="preserve">
-  <value>Comment added successfully</value>
-</data>
-	<data name="CommentCreationFailed" xml:space="preserve">
-  <value>Failed to create comment</value>
-</data>
-	<data name="ReplyAddedSuccess" xml:space="preserve">
-  <value>Reply added successfully</value>
-</data>
-	<data name="ReplyCreationFailed" xml:space="preserve">
-  <value>Failed to create reply</value>
-</data>
-	<data name="CommentUpdatedSuccess" xml:space="preserve">
-  <value>Comment updated successfully</value>
-</data>
-	<data name="CommentDeletedSuccess" xml:space="preserve">
-  <value>Comment deleted successfully</value>
-</data>
-	<data name="CommentNotFound" xml:space="preserve">
-  <value>Comment not found</value>
-</data>
-
-	<data name="CommentUpdatedSuccess" xml:space="preserve">
-  <value>Comment updated successfully</value>
-</data>
-
-	<data name="CommentUpdatedFailed" xml:space="preserve">
-  <value>Failed to update comment</value>
-</data>
-
-	<data name="ParentCommentNotFound" xml:space="preserve">
-  <value>Parent comment not found</value>
-</data>
-
-	<data name="ReplyDepthNotAllowed" xml:space="preserve">
-  <value>Cannot reply to a reply. Replies are allowed only on root comments.</value>
-</data>
-	<data name="BugHistoriesFetchedSuccess" xml:space="preserve">
-  <value>Bug histories retrieved successfully.</value>
-</data>
-	<data name="BugHistoriesNotFound" xml:space="preserve">
-  <value>No bug histories found.</value>
-</data>
-	<data name="BugHistoryFetchedSuccess" xml:space="preserve">
-  <value>Bug history retrieved successfully.</value>
-</data>
-	<data name="BugHistoryNotFound" xml:space="preserve">
-  <value>Bug history not found.</value>
-</data>
-	<data name="BugHistoryCreatedSuccess" xml:space="preserve">
-  <value>Bug history created successfully.</value>
-</data>
-	<data name="BugHistoryCreationFailed" xml:space="preserve">
-  <value>Failed to create bug history.</value>
-</data>
-	<data name="BugHistoryUpdatedSuccess" xml:space="preserve">
-  <value>Bug history updated successfully.</value>
-</data>
-	<data name="BugHistoryUpdateFailed" xml:space="preserve">
-  <value>Failed to update bug history.</value>
-</data>
-	<data name="BugHistoryDeletedSuccess" xml:space="preserve">
-  <value>Bug history deleted successfully.</value>
-</data>
-	<data name="ProjectsFetchedSuccess" xml:space="preserve">
-  <value>Projects retrieved successfully.</value>
-</data>
-	<data name="ProjectsNotFound" xml:space="preserve">
-  <value>No projects found.</value>
-</data>
-	<data name="ProjectFetchedSuccess" xml:space="preserve">
-  <value>Project retrieved successfully.</value>
-</data>
-	<data name="ProjectNotFound" xml:space="preserve">
-  <value>Project not found.</value>
-</data>
-	<data name="ProjectCreatedSuccess" xml:space="preserve">
-  <value>Project created successfully.</value>
-</data>
-	<data name="ProjectCreationFailed" xml:space="preserve">
-  <value>Failed to create project.</value>
-</data>
-	<data name="ProjectUpdatedSuccess" xml:space="preserve">
-  <value>Project updated successfully.</value>
-</data>
-	<data name="ProjectUpdateFailed" xml:space="preserve">
-  <value>Failed to update project.</value>
-</data>
-	<data name="ProjectDeletedSuccess" xml:space="preserve">
-  <value>Project deleted successfully.</value>
-</data>
-	<data name="ProjectIdMismatch" xml:space="preserve">
-  <value>Project ID mismatch.</value>
-</data>
-	<data name="ProjectMembersFetchedSuccess" xml:space="preserve">
-  <value>Project members retrieved successfully.</value>
-</data>
-	<data name="ProjectMembersNotFound" xml:space="preserve">
-  <value>No project members found.</value>
-</data>
-	<data name="UsersFetchedForProjectSuccess" xml:space="preserve">
-  <value>Users for this project retrieved successfully.</value>
-</data>
-	<data name="UsersNotFoundForProject" xml:space="preserve">
-  <value>No users found for this project.</value>
-</data>
-	<data name="UserAssignedToProjectSuccess" xml:space="preserve">
-  <value>User assigned to project successfully.</value>
-</data>
-	<data name="UserAssignmentFailed" xml:space="preserve">
-  <value>Failed to assign user to project.</value>
-</data>
-	<data name="UserRemovedFromProjectSuccess" xml:space="preserve">
-  <value>User removed from project successfully.</value>
-</data>
-	<data name="UserRemovalFailed" xml:space="preserve">
-  <value>Failed to remove user from project.</value>
-</data>
-	<data name="RolesRetrievedSuccess" xml:space="preserve">
-  <value>Roles retrieved successfully.</value>
-</data>
-	<data name="RoleRetrievedSuccess" xml:space="preserve">
-  <value>Role retrieved successfully.</value>
-</data>
-	<data name="RoleNotFound" xml:space="preserve">
-  <value>Role not found.</value>
-</data>
-	<data name="InvalidRoleData" xml:space="preserve">
-  <value>Invalid role data.</value>
-</data>
-	<data name="RoleIdMismatch" xml:space="preserve">
-  <value>Role ID mismatch.</value>
-</data>
-	<data name="RoleCreatedSuccess" xml:space="preserve">
-  <value>Role created successfully.</value>
-</data>
-	<data name="RoleUpdatedSuccess" xml:space="preserve">
-  <value>Role updated successfully.</value>
-</data>
-	<data name="RoleDeletedSuccess" xml:space="preserve">
-  <value>Role deleted successfully.</value>
-</data>
-	<data name="StoriesRetrievedSuccess" xml:space="preserve">
-  <value>Stories retrieved successfully</value>
-</data>
-	<data name="StoryRetrievedSuccess" xml:space="preserve">
-  <value>Story retrieved successfully</value>
-</data>
-	<data name="StoryNotFound" xml:space="preserve">
-  <value>Story not found</value>
-</data>
-	<data name="InvalidStoryData" xml:space="preserve">
-  <value>Invalid story data</value>
-</data>
-	<data name="StoryCreatedSuccess" xml:space="preserve">
-  <value>Story created successfully</value>
-</data>
-	<data name="StoryUpdatedSuccess" xml:space="preserve">
-  <value>Story updated successfully</value>
-</data>
-	<data name="StoryStatusUpdatedSuccess" xml:space="preserve">
-  <value>Story status updated successfully</value>
-</data>
-	<data name="StoryStatusUpdateFailed" xml:space="preserve">
-  <value>Failed to update story status</value>
-</data>
-	<data name="StoryDeletedSuccess" xml:space="preserve">
-  <value>Story deleted successfully</value>
-</data>
-	<data name="StoryDeletionFailed" xml:space="preserve">
-  <value>Failed to delete story</value>
-</data>
-	<data name="StoriesRetrievedByProjectSuccess" xml:space="preserve">
-  <value>Stories retrieved successfully by project</value>
-</data>
-	<data name="TasksRetrievedSuccess" xml:space="preserve">
+  <data name="BugAttachmentsFetchedSuccess" xml:space="preserve">
+    <value>Bug attachments fetched successfully</value>
+  </data>
+  <data name="BugAttachmentsNotFound" xml:space="preserve">
+    <value>No attachments found</value>
+  </data>
+  <data name="BugAttachmentFetchedSuccess" xml:space="preserve">
+    <value>Bug attachment fetched successfully</value>
+  </data>
+  <data name="BugAttachmentNotFound" xml:space="preserve">
+    <value>Attachment not found</value>
+  </data>
+  <data name="BugAttachmentCreatedSuccess" xml:space="preserve">
+    <value>Bug attachment created successfully</value>
+  </data>
+  <data name="BugAttachmentCreationFailed" xml:space="preserve">
+    <value>Failed to create bug attachment</value>
+  </data>
+  <data name="BugAttachmentUpdatedSuccess" xml:space="preserve">
+    <value>Bug attachment updated successfully</value>
+  </data>
+  <data name="BugAttachmentUpdateFailed" xml:space="preserve">
+    <value>Failed to update bug attachment</value>
+  </data>
+  <data name="BugAttachmentDeletedSuccess" xml:space="preserve">
+    <value>Bug attachment deleted successfully</value>
+  </data>
+  <data name="BugAttachmentDeleteFailed" xml:space="preserve">
+    <value>Failed to delete bug attachment</value>
+  </data>
+  <data name="InvalidAttachmentId" xml:space="preserve">
+    <value>Invalid attachment ID</value>
+  </data>
+  <data name="CommentUpvotedSuccess" xml:space="preserve">
+    <value>Comment upvoted successfully</value>
+  </data>
+  <data name="CommentDownvotedSuccess" xml:space="preserve">
+    <value>Comment downvoted successfully</value>
+  </data>
+  <data name="CommentsFetchedSuccess" xml:space="preserve">
+    <value>Comments fetched successfully</value>
+  </data>
+  <data name="CommentsNotFound" xml:space="preserve">
+    <value>No comments found</value>
+  </data>
+  <data name="CommentFetchedSuccess" xml:space="preserve">
+    <value>Comment fetched successfully</value>
+  </data>
+  <data name="CommentCreationFailed" xml:space="preserve">
+    <value>Failed to create comment</value>
+  </data>
+  <data name="ReplyAddedSuccess" xml:space="preserve">
+    <value>Reply added successfully</value>
+  </data>
+  <data name="ReplyCreationFailed" xml:space="preserve">
+    <value>Failed to create reply</value>
+  </data>
+  <data name="CommentUpdatedFailed" xml:space="preserve">
+    <value>Failed to update comment</value>
+  </data>
+  <data name="ParentCommentNotFound" xml:space="preserve">
+    <value>Parent comment not found</value>
+  </data>
+  <data name="ReplyDepthNotAllowed" xml:space="preserve">
+    <value>Cannot reply to a reply. Replies are allowed only on root comments.</value>
+  </data>
+  <data name="BugHistoriesFetchedSuccess" xml:space="preserve">
+    <value>Bug histories retrieved successfully.</value>
+  </data>
+  <data name="BugHistoriesNotFound" xml:space="preserve">
+    <value>No bug histories found.</value>
+  </data>
+  <data name="BugHistoryFetchedSuccess" xml:space="preserve">
+    <value>Bug history retrieved successfully.</value>
+  </data>
+  <data name="BugHistoryNotFound" xml:space="preserve">
+    <value>Bug history not found.</value>
+  </data>
+  <data name="BugHistoryCreatedSuccess" xml:space="preserve">
+    <value>Bug history created successfully.</value>
+  </data>
+  <data name="BugHistoryCreationFailed" xml:space="preserve">
+    <value>Failed to create bug history.</value>
+  </data>
+  <data name="BugHistoryUpdatedSuccess" xml:space="preserve">
+    <value>Bug history updated successfully.</value>
+  </data>
+  <data name="BugHistoryUpdateFailed" xml:space="preserve">
+    <value>Failed to update bug history.</value>
+  </data>
+  <data name="BugHistoryDeletedSuccess" xml:space="preserve">
+    <value>Bug history deleted successfully.</value>
+  </data>
+  <data name="ProjectsFetchedSuccess" xml:space="preserve">
+    <value>Projects retrieved successfully.</value>
+  </data>
+  <data name="ProjectsNotFound" xml:space="preserve">
+    <value>No projects found.</value>
+  </data>
+  <data name="ProjectFetchedSuccess" xml:space="preserve">
+    <value>Project retrieved successfully.</value>
+  </data>
+  <data name="ProjectCreationFailed" xml:space="preserve">
+    <value>Failed to create project.</value>
+  </data>
+  <data name="ProjectUpdatedSuccess" xml:space="preserve">
+    <value>Project updated successfully.</value>
+  </data>
+  <data name="ProjectUpdateFailed" xml:space="preserve">
+    <value>Failed to update project.</value>
+  </data>
+  <data name="ProjectIdMismatch" xml:space="preserve">
+    <value>Project ID mismatch.</value>
+  </data>
+  <data name="ProjectMembersFetchedSuccess" xml:space="preserve">
+    <value>Project members retrieved successfully.</value>
+  </data>
+  <data name="ProjectMembersNotFound" xml:space="preserve">
+    <value>No project members found.</value>
+  </data>
+  <data name="UsersFetchedForProjectSuccess" xml:space="preserve">
+    <value>Users for this project retrieved successfully.</value>
+  </data>
+  <data name="UsersNotFoundForProject" xml:space="preserve">
+    <value>No users found for this project.</value>
+  </data>
+  <data name="UserAssignedToProjectSuccess" xml:space="preserve">
+    <value>User assigned to project successfully.</value>
+  </data>
+  <data name="UserAssignmentFailed" xml:space="preserve">
+    <value>Failed to assign user to project.</value>
+  </data>
+  <data name="UserRemovedFromProjectSuccess" xml:space="preserve">
+    <value>User removed from project successfully.</value>
+  </data>
+  <data name="UserRemovalFailed" xml:space="preserve">
+    <value>Failed to remove user from project.</value>
+  </data>
+  <data name="RolesRetrievedSuccess" xml:space="preserve">
+    <value>Roles retrieved successfully.</value>
+  </data>
+  <data name="RoleRetrievedSuccess" xml:space="preserve">
+    <value>Role retrieved successfully.</value>
+  </data>
+  <data name="RoleNotFound" xml:space="preserve">
+    <value>Role not found.</value>
+  </data>
+  <data name="InvalidRoleData" xml:space="preserve">
+    <value>Invalid role data.</value>
+  </data>
+  <data name="RoleIdMismatch" xml:space="preserve">
+    <value>Role ID mismatch.</value>
+  </data>
+  <data name="RoleCreatedSuccess" xml:space="preserve">
+    <value>Role created successfully.</value>
+  </data>
+  <data name="RoleUpdatedSuccess" xml:space="preserve">
+    <value>Role updated successfully.</value>
+  </data>
+  <data name="RoleDeletedSuccess" xml:space="preserve">
+    <value>Role deleted successfully.</value>
+  </data>
+  <data name="StoriesRetrievedSuccess" xml:space="preserve">
+    <value>Stories retrieved successfully</value>
+  </data>
+  <data name="StoryRetrievedSuccess" xml:space="preserve">
+    <value>Story retrieved successfully</value>
+  </data>
+  <data name="StoryNotFound" xml:space="preserve">
+    <value>Story not found</value>
+  </data>
+  <data name="InvalidStoryData" xml:space="preserve">
+    <value>Invalid story data</value>
+  </data>
+  <data name="StoryCreatedSuccess" xml:space="preserve">
+    <value>Story created successfully</value>
+  </data>
+  <data name="StoryUpdatedSuccess" xml:space="preserve">
+    <value>Story updated successfully</value>
+  </data>
+  <data name="StoryStatusUpdatedSuccess" xml:space="preserve">
+    <value>Story status updated successfully</value>
+  </data>
+  <data name="StoryStatusUpdateFailed" xml:space="preserve">
+    <value>Failed to update story status</value>
+  </data>
+  <data name="StoryDeletedSuccess" xml:space="preserve">
+    <value>Story deleted successfully</value>
+  </data>
+  <data name="StoryDeletionFailed" xml:space="preserve">
+    <value>Failed to delete story</value>
+  </data>
+  <data name="StoriesRetrievedByProjectSuccess" xml:space="preserve">
+    <value>Stories retrieved successfully by project</value>
+  </data>
+  <data name="TasksRetrievedSuccess" xml:space="preserve">
     <value>Tasks retrieved successfully.</value>
   </data>
-	<data name="TaskRetrievedSuccess" xml:space="preserve">
+  <data name="TaskRetrievedSuccess" xml:space="preserve">
     <value>Task retrieved successfully.</value>
   </data>
-	<data name="TaskNotFound" xml:space="preserve">
+  <data name="TaskNotFound" xml:space="preserve">
     <value>Task not found.</value>
   </data>
-	<data name="NoTasksForStory" xml:space="preserve">
+  <data name="NoTasksForStory" xml:space="preserve">
     <value>No tasks found for this story.</value>
   </data>
-	<data name="InvalidTaskData" xml:space="preserve">
+  <data name="InvalidTaskData" xml:space="preserve">
     <value>Invalid task data.</value>
   </data>
-	<data name="TaskCreatedSuccess" xml:space="preserve">
+  <data name="TaskCreatedSuccess" xml:space="preserve">
     <value>Task created successfully.</value>
   </data>
-	<data name="TaskUpdatedSuccess" xml:space="preserve">
+  <data name="TaskUpdatedSuccess" xml:space="preserve">
     <value>Task updated successfully.</value>
   </data>
-	<data name="TaskStatusUpdateFailed" xml:space="preserve">
+  <data name="TaskStatusUpdateFailed" xml:space="preserve">
     <value>Failed to update task status.</value>
   </data>
-	<data name="TaskStatusUpdatedSuccess" xml:space="preserve">
+  <data name="TaskStatusUpdatedSuccess" xml:space="preserve">
     <value>Task status updated successfully.</value>
   </data>
-	<data name="TaskAssignedSuccess" xml:space="preserve">
+  <data name="TaskAssignedSuccess" xml:space="preserve">
     <value>Task assigned successfully.</value>
   </data>
-	<data name="TaskAssignmentFailed" xml:space="preserve">
+  <data name="TaskAssignmentFailed" xml:space="preserve">
     <value>Failed to assign task.</value>
   </data>
-	<data name="TaskUnassignedSuccess" xml:space="preserve">
+  <data name="TaskUnassignedSuccess" xml:space="preserve">
     <value>Task unassigned successfully.</value>
   </data>
-	<data name="TaskUnassignmentFailed" xml:space="preserve">
+  <data name="TaskUnassignmentFailed" xml:space="preserve">
     <value>Failed to unassign task.</value>
   </data>
-	<data name="TaskDeletedSuccess" xml:space="preserve">
+  <data name="TaskDeletedSuccess" xml:space="preserve">
     <value>Task deleted successfully.</value>
   </data>
-	<data name="OnlyDevelopersCanBeAssigned" xml:space="preserve">
-  <value>Only developers can be assigned to tasks.</value>
-</data>
-	<data name="TasksRetrievedByStorySuccess" xml:space="preserve">
-  <value>Tasks for the story retrieved successfully</value>
-</data>
-	<data name="UserNotAuthenticated" xml:space="preserve">
-  <value>User is not authenticated properly</value>
-</data>
-	<data name="TestEndpointWorking" xml:space="preserve">
-  <value>Test endpoint is working!</value>
-</data>
-	<data name="Unauthorized" xml:space="preserve">
-  <value>Unauthorized access</value>
-</data>
-	<data name="TokenExpired" xml:space="preserve">
-  <value>Token is expired!</value>
-</data>
-	<data name="TokenValid" xml:space="preserve">
-  <value>Token is still valid!</value>
-</data>
-	<data name="TokenCheckError" xml:space="preserve">
-  <value>Error checking token</value>
-</data>
-	<data name="InvalidUser" xml:space="preserve">
-  <value>Invalid user</value>
-</data>
-	<data name="ActiveTokensRetrieved" xml:space="preserve">
-  <value>Current active tokens retrieved</value>
-</data>
-	<data name="ActiveTokensError" xml:space="preserve">
-  <value>Error retrieving current tokens</value>
-</data>
-	<data name="RefreshTokenRequired" xml:space="preserve">
-  <value>Refresh token is required</value>
-</data>
-	<data name="RefreshTokenExpired" xml:space="preserve">
-  <value>Refresh token is expired</value>
-</data>
-	<data name="RefreshTokenValid" xml:space="preserve">
-  <value>Refresh token is still valid</value>
-</data>
-	<data name="UserNotFound" xml:space="preserve">
-		<value>User not found</value>
-	</data>
-	<data name="UserRetrievedSuccess" xml:space="preserve">
-		<value>User retrieved successfully</value>
-	</data>
-	<data name="UserNotAuthenticated" xml:space="preserve">
-		<value>User not authenticated</value>
-	</data>
-	<data name="UserProfileRetrieved" xml:space="preserve">
-		<value>User profile retrieved successfully</value>
-	</data>
-	<data name="UserIdMismatch" xml:space="preserve">
-		<value>User ID mismatch</value>
-	</data>
-	<data name="UserUpdatedSuccess" xml:space="preserve">
-		<value>User updated successfully</value>
-	</data>
-	<data name="PasswordChangeFailed" xml:space="preserve">
-		<value>Password change failed! Please try again</value>
-	</data>
-	<data name="PasswordChangedSuccess" xml:space="preserve">
-		<value>Password changed successfully</value>
-	</data>
-	<data name="UserRoleUpdatedSuccess" xml:space="preserve">
-		<value>User role updated successfully</value>
-	</data>
-	<data name="UserDeletedSuccess" xml:space="preserve">
-		<value>User deleted successfully</value>
-	</data>
-	<data name="TaskHistoryNotFound" xml:space="preserve">
-  <value>No task history found.</value>
-</data>
-	<data name="TaskHistoryRetrieved" xml:space="preserve">
-  <value>Task history retrieved.</value>
-</data>
-	<data name="UnauthorizedUser" xml:space="preserve">
-  <value>Unable to get current user ID.</value>
-</data>
-	<data name="NotificationsRetrieved" xml:space="preserve">
-  <value>Notifications retrieved successfully.</value>
-</data>
-	<data name="UnreadNotificationsCount" xml:space="preserve">
-  <value>Unread notifications count retrieved.</value>
-</data>
-	<data name="NotificationNotFound" xml:space="preserve">
-  <value>Notification not found.</value>
-</data>
-	<data name="NotificationMarkedAsRead" xml:space="preserve">
-  <value>Notification marked as read successfully.</value>
-</data>
-	<data name="AllNotificationsMarkedAsRead" xml:space="preserve">
-  <value>All notifications marked as read successfully.</value>
-</data>
-	<data name="NoNotificationsToMarkAsRead" xml:space="preserve">
-  <value>No notifications to mark as read.</value>
-</data>
-	<data name="DashboardDataRetrievedSuccess" xml:space="preserve">
-  <value>Dashboard data retrieved successfully</value>
-</data>
-	<data name="DashboardDataRetrievalFailed" xml:space="preserve">
-  <value>Failed to retrieve dashboard data</value>
-</data>
-	<data name="SummaryMetricsRetrievedSuccess" xml:space="preserve">
-  <value>Summary metrics retrieved successfully</value>
-</data>
-	<data name="SummaryMetricsRetrievalFailed" xml:space="preserve">
-  <value>Failed to retrieve summary metrics</value>
-</data>
-	<data name="ProjectOverviewsRetrievedSuccess" xml:space="preserve">
-  <value>Project overviews retrieved successfully</value>
-</data>
-	<data name="ProjectOverviewsRetrievalFailed" xml:space="preserve">
-  <value>Failed to retrieve project overviews</value>
-</data>
-	<data name="ProjectProgressRetrievedSuccess" xml:space="preserve">
-  <value>Project progress retrieved successfully</value>
-</data>
-	<data name="ProjectProgressRetrievalFailed" xml:space="preserve">
-  <value>Failed to retrieve project progress</value>
-</data>
-	<data name="RecentActivitiesRetrievedSuccess" xml:space="preserve">
-  <value>Recent activities retrieved successfully</value>
-</data>
-	<data name="RecentActivitiesRetrievalFailed" xml:space="preserve">
-  <value>Failed to retrieve recent activities</value>
-</data>
-	<data name="MyProjectsRetrievedSuccess" xml:space="preserve">
-  <value>My projects retrieved successfully</value>
-</data>
-	<data name="MyProjectsRetrievalFailed" xml:space="preserve">
-  <value>Failed to retrieve projects</value>
-</data>
-	<data name="SearchResultsRetrievedSuccess" xml:space="preserve">
-  <value>Search results retrieved successfully</value>
-</data>
-	<data name="SearchFailed" xml:space="preserve">
-  <value>Search failed</value>
-</data>
-	<data name="Unauthorized" xml:space="preserve">
-  <value>User not authorized</value>
-</data>
-	<data name="NotificationsRetrievedSuccess" xml:space="preserve">
-  <value>Notifications retrieved successfully</value>
-</data>
-	<data name="NotificationsRetrievedFailed" xml:space="preserve">
-  <value>Failed to retrieve notifications</value>
-</data>
-	<data name="NotificationsRetrievedSuccess" xml:space="preserve">
-  <value>Notifications retrieved successfully</value>
-</data>
-	<data name="NotificationsRetrievedFailed" xml:space="preserve">
-  <value>Failed to retrieve notifications</value>
-</data>
+  <data name="OnlyDevelopersCanBeAssigned" xml:space="preserve">
+    <value>Only developers can be assigned to tasks.</value>
+  </data>
+  <data name="TasksRetrievedByStorySuccess" xml:space="preserve">
+    <value>Tasks for the story retrieved successfully</value>
+  </data>
+  <data name="UserNotAuthenticated" xml:space="preserve">
+    <value>User not authenticated</value>
+  </data>
+  <data name="TestEndpointWorking" xml:space="preserve">
+    <value>Test endpoint is working!</value>
+  </data>
+  <data name="Unauthorized" xml:space="preserve">
+    <value>User not authorized</value>
+  </data>
+  <data name="TokenExpired" xml:space="preserve">
+    <value>Token is expired!</value>
+  </data>
+  <data name="TokenValid" xml:space="preserve">
+    <value>Token is still valid!</value>
+  </data>
+  <data name="TokenCheckError" xml:space="preserve">
+    <value>Error checking token</value>
+  </data>
+  <data name="InvalidUser" xml:space="preserve">
+    <value>Invalid user</value>
+  </data>
+  <data name="ActiveTokensRetrieved" xml:space="preserve">
+    <value>Current active tokens retrieved</value>
+  </data>
+  <data name="ActiveTokensError" xml:space="preserve">
+    <value>Error retrieving current tokens</value>
+  </data>
+  <data name="RefreshTokenRequired" xml:space="preserve">
+    <value>Refresh token is required</value>
+  </data>
+  <data name="RefreshTokenExpired" xml:space="preserve">
+    <value>Refresh token is expired</value>
+  </data>
+  <data name="RefreshTokenValid" xml:space="preserve">
+    <value>Refresh token is still valid</value>
+  </data>
+  <data name="UserNotFound" xml:space="preserve">
+    <value>User not found</value>
+  </data>
+  <data name="UserRetrievedSuccess" xml:space="preserve">
+    <value>User retrieved successfully</value>
+  </data>
+  <data name="UserProfileRetrieved" xml:space="preserve">
+    <value>User profile retrieved successfully</value>
+  </data>
+  <data name="UserIdMismatch" xml:space="preserve">
+    <value>User ID mismatch</value>
+  </data>
+  <data name="UserUpdatedSuccess" xml:space="preserve">
+    <value>User updated successfully</value>
+  </data>
+  <data name="PasswordChangeFailed" xml:space="preserve">
+    <value>Password change failed! Please try again</value>
+  </data>
+  <data name="PasswordChangedSuccess" xml:space="preserve">
+    <value>Password changed successfully</value>
+  </data>
+  <data name="UserRoleUpdatedSuccess" xml:space="preserve">
+    <value>User role updated successfully</value>
+  </data>
+  <data name="UserDeletedSuccess" xml:space="preserve">
+    <value>User deleted successfully</value>
+  </data>
+  <data name="TaskHistoryNotFound" xml:space="preserve">
+    <value>No task history found.</value>
+  </data>
+  <data name="TaskHistoryRetrieved" xml:space="preserve">
+    <value>Task history retrieved.</value>
+  </data>
+  <data name="UnauthorizedUser" xml:space="preserve">
+    <value>Unable to get current user ID.</value>
+  </data>
+  <data name="NotificationsRetrieved" xml:space="preserve">
+    <value>Notifications retrieved successfully.</value>
+  </data>
+  <data name="UnreadNotificationsCount" xml:space="preserve">
+    <value>Unread notifications count retrieved.</value>
+  </data>
+  <data name="NotificationNotFound" xml:space="preserve">
+    <value>Notification not found.</value>
+  </data>
+  <data name="NotificationMarkedAsRead" xml:space="preserve">
+    <value>Notification marked as read successfully.</value>
+  </data>
+  <data name="AllNotificationsMarkedAsRead" xml:space="preserve">
+    <value>All notifications marked as read successfully.</value>
+  </data>
+  <data name="NoNotificationsToMarkAsRead" xml:space="preserve">
+    <value>No notifications to mark as read.</value>
+  </data>
+  <data name="DashboardDataRetrievedSuccess" xml:space="preserve">
+    <value>Dashboard data retrieved successfully</value>
+  </data>
+  <data name="DashboardDataRetrievalFailed" xml:space="preserve">
+    <value>Failed to retrieve dashboard data</value>
+  </data>
+  <data name="SummaryMetricsRetrievedSuccess" xml:space="preserve">
+    <value>Summary metrics retrieved successfully</value>
+  </data>
+  <data name="SummaryMetricsRetrievalFailed" xml:space="preserve">
+    <value>Failed to retrieve summary metrics</value>
+  </data>
+  <data name="ProjectOverviewsRetrievedSuccess" xml:space="preserve">
+    <value>Project overviews retrieved successfully</value>
+  </data>
+  <data name="ProjectOverviewsRetrievalFailed" xml:space="preserve">
+    <value>Failed to retrieve project overviews</value>
+  </data>
+  <data name="ProjectProgressRetrievedSuccess" xml:space="preserve">
+    <value>Project progress retrieved successfully</value>
+  </data>
+  <data name="ProjectProgressRetrievalFailed" xml:space="preserve">
+    <value>Failed to retrieve project progress</value>
+  </data>
+  <data name="RecentActivitiesRetrievedSuccess" xml:space="preserve">
+    <value>Recent activities retrieved successfully</value>
+  </data>
+  <data name="RecentActivitiesRetrievalFailed" xml:space="preserve">
+    <value>Failed to retrieve recent activities</value>
+  </data>
+  <data name="MyProjectsRetrievedSuccess" xml:space="preserve">
+    <value>My projects retrieved successfully</value>
+  </data>
+  <data name="MyProjectsRetrievalFailed" xml:space="preserve">
+    <value>Failed to retrieve projects</value>
+  </data>
+  <data name="SearchResultsRetrievedSuccess" xml:space="preserve">
+    <value>Search results retrieved successfully</value>
+  </data>
+  <data name="SearchFailed" xml:space="preserve">
+    <value>Search failed</value>
+  </data>
+  <data name="NotificationsRetrievedSuccess" xml:space="preserve">
+    <value>Notifications retrieved successfully</value>
+  </data>
+  <data name="NotificationsRetrievedFailed" xml:space="preserve">
+    <value>Failed to retrieve notifications</value>
+  </data>
+  <data name="BugsNotFound" xml:space="preserve">
+    <value>Bug not found</value>
+  </data>
 </root>
